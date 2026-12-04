@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdefc0">
+<title>Thiệp mời tốt nghiệp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- Màn hình 1: phong bì -->
+<section id="intro">
+  <p class="intro-top">Gửi <span data-k="guest"></span><br>bạn có một lời mời</p>
+  <button id="env" class="env" type="button" aria-label="Mở thiệp mời">
+    <span class="env-back"></span>
+    <span class="letter"><span class="letter-in"><em>Lễ Tốt Nghiệp</em><b data-k="name"></b><small data-k="year"></small></span></span>
+    <span class="env-front"></span>
+    <span class="flap"></span>
+    <span class="seal" id="seal"></span>
+  </button>
+  <p class="hint">Chạm vào con dấu để mở thiệp</p>
+</section>
+
+<div id="caps" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- Thiệp cuộn -->
+<main id="card" hidden>
+  <section class="band hero">
+    <div class="wrap">
+      <div class="crest" id="crest"></div>
+      <p class="school" data-k="school"></p>
+      <img class="hero-art rv" src="assets/hero.svg" alt="Mũ tốt nghiệp giữa vòng nguyệt quế">
+      <p class="kicker rv">Trân trọng kính mời</p>
+      <p class="guest rv" data-k="guestTitle"></p>
+      <p class="lead rv">đến chung vui trong ngày</p>
+      <h1 class="rv">Lễ Tốt Nghiệp</h1>
+      <p class="who rv" data-k="name"></p>
+      <p class="deg rv" data-k="degree"></p>
+      <p class="down">Cuộn xuống để xem tiếp</p>
+    </div>
+  </section>
+
+  <section class="band memories">
+    <div class="wrap">
+      <h2 class="rv">Những khoảnh khắc</h2>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="band info">
+    <div class="wrap">
+      <h2 class="rv">Thời gian và địa điểm</h2>
+      <div class="date rv"><span id="wd"></span><b id="dd"></b><span id="my"></span></div>
+      <p class="time rv">Từ <span data-k="start"></span> đến <span data-k="end"></span></p>
+      <div class="place rv"><b data-k="venue"></b><span data-k="school"></span><span data-k="address"></span></div>
+      <div class="actions rv">
+        <a id="map" class="btn" target="_blank" rel="noopener">Xem bản đồ</a>
+        <a id="cal" class="btn ghost" target="_blank" rel="noopener">Thêm vào lịch</a>
+      </div>
+      <h3 class="rv">Chương trình</h3>
+      <ol class="sched" id="sched"></ol>
+    </div>
+  </section>
+
+  <section class="band final">
+    <div class="wrap">
+      <img class="final-art rv" src="assets/cap.svg" alt="">
+      <p class="msg rv" data-k="message"></p>
+      <p class="count-title rv">Còn lại</p>
+      <div id="count" class="count rv" role="timer" aria-live="off">
+        <div><b id="c-d">00</b><span>ngày</span></div>
+        <div><b id="c-h">00</b><span>giờ</span></div>
+        <div><b id="c-m">00</b><span>phút</span></div>
+        <div><b id="c-s">00</b><span>giây</span></div>
+      </div>
+      <p id="after" class="after" hidden>Buổi lễ đã diễn ra. Cảm ơn bạn đã luôn đồng hành cùng mình!</p>
+      <p class="sign rv">Rất mong được gặp bạn,<span data-k="name"></span></p>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

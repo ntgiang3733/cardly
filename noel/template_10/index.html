@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141a24">
+<title>Két sắt Giáng sinh 🔐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto+Mono:wght@500;700&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="siren" aria-hidden="true"></div>
+
+<main class="app" id="app">
+  <header class="top">
+    <p class="eyebrow">Két sắt Giáng sinh của <span data-k="from"></span></p>
+    <h1 class="title">Mở két để nhận thiệp</h1>
+  </header>
+  <div class="hintcard">💡 <span id="hint"></span></div>
+
+  <section class="safe" id="safe">
+    <div class="inside">
+      <button class="letter" id="letter" type="button" aria-label="Mở thư">💌</button>
+    </div>
+    <div class="door" id="door">
+      <div class="door-top">
+        <div class="lcd" id="lcd"></div>
+        <div class="dial" id="dial"><i></i><i></i><i></i><b></b></div>
+      </div>
+      <div class="led" id="led"></div>
+      <div class="keypad" id="keypad"></div>
+      <div class="brand">NORTH POLE · SAFE CO.</div>
+    </div>
+  </section>
+
+  <p class="say" id="say">Nhập mật mã để mở két 🔐</p>
+</main>
+
+<script src="xmas-kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

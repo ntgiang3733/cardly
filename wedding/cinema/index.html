@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp cưới – Phim chiếu rạp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Be+Vietnam+Pro:wght@300;400;600;800&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #0d0606; --red: #7a0f17; --red2: #b3202b; --gold: #e2b55a; --gold2: #f7dc95; --cream: #f3e6c8; --muted: #b59d8a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Be Vietnam Pro", sans-serif; color: var(--cream); background: var(--bg); overflow-x: hidden; }
+    body.locked { overflow: hidden; }
+    .serif { font-family: "Playfair Display", serif; }
+    .script { font-family: "Great Vibes", cursive; font-weight: 400; }
+    .goldtext { background: linear-gradient(180deg, var(--gold2), var(--gold) 55%, #a8772c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* ---------- intro ---------- */
+    #intro { position: fixed; inset: 0; z-index: 50; background: #050303; display: grid; place-items: center; transition: opacity .7s; overflow: hidden; }
+    #intro.gone { opacity: 0; pointer-events: none; }
+    #intro::before { content: ""; position: absolute; inset: -50%; pointer-events: none; opacity: .12;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      animation: grain .4s steps(3) infinite; }
+    @keyframes grain { 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } }
+    .leader { position: relative; width: min(64vw, 320px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+      background: conic-gradient(rgba(226,181,90,.32) calc(var(--p, 0) * 1turn), rgba(255,255,255,.04) 0); transition: opacity .3s; }
+    .leader::before, .leader::after { content: ""; position: absolute; background: rgba(243,230,200,.35); }
+    .leader::before { left: 50%; top: -12%; bottom: -12%; width: 1px; }
+    .leader::after { top: 50%; left: -12%; right: -12%; height: 1px; }
+    .leader .ring { position: absolute; inset: 9%; border-radius: 50%; border: 2px solid rgba(243,230,200,.7); box-shadow: 0 0 0 10px rgba(5,3,3,.5), inset 0 0 0 6px rgba(5,3,3,.5), inset 0 0 0 8px rgba(243,230,200,.35); }
+    .leader .num { position: relative; font-family: "Playfair Display", serif; font-weight: 900; font-size: clamp(5rem, 28vw, 10rem); color: var(--cream); line-height: 1; text-shadow: 0 0 30px rgba(226,181,90,.4); }
+    .leader.hide { opacity: 0; }
+    .credits { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; gap: 10px; pointer-events: none; }
+    .credits .ln { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1s ease, letter-spacing 2.4s ease; }
+    .credits .ln.on { opacity: 1; transform: none; }
+    .credits .c1 { font-size: clamp(1.6rem, 6vw, 2.6rem); font-weight: 300; letter-spacing: 6px; text-transform: uppercase; }
+    .credits .c2 { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.3rem; color: var(--muted); }
+    .credits .c3 { font-family: "Playfair Display", serif; font-weight: 900; font-size: clamp(2.2rem, 10vw, 5rem); letter-spacing: 2px; line-height: 1.05; }
+    .credits .c3.on { letter-spacing: 8px; }
+    #skip { position: absolute; right: 18px; bottom: 22px; z-index: 2; background: rgba(255,255,255,.06); color: var(--cream); border: 1px solid rgba(243,230,200,.35); border-radius: 30px; padding: 9px 18px; font: inherit; font-size: .85rem; cursor: pointer; letter-spacing: 1px; }
+    #skip:hover { background: rgba(226,181,90,.2); border-color: var(--gold); }
+
+    /* ---------- poster ---------- */
+    .poster { position: relative; min-height: min(100vh, 1000px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 20px 50px; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(179,32,43,.55), transparent 60%),
+        radial-gradient(ellipse at 50% 120%, rgba(226,181,90,.18), transparent 50%),
+        linear-gradient(180deg, #1c0608, #0d0606 80%); }
+    .beam { position: absolute; top: -10%; width: 34vw; max-width: 380px; height: 120%; pointer-events: none; opacity: .5;
+      background: linear-gradient(180deg, rgba(247,220,149,.28), transparent 75%); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); filter: blur(4px); }
+    .beam.l { left: 4%; transform: rotate(18deg); transform-origin: top; }
+    .beam.r { right: 4%; transform: rotate(-18deg); transform-origin: top; }
+    .curtain { position: absolute; top: 0; bottom: 0; width: 7vw; max-width: 80px; pointer-events: none;
+      background: repeating-linear-gradient(90deg, #4a070c 0 12px, #7a0f17 12px 22px, #3a0509 22px 30px); box-shadow: 0 0 40px rgba(0,0,0,.8); }
+    .curtain.l { left: 0; } .curtain.r { right: 0; }
+    .presents { font-size: .78rem; letter-spacing: 5px; text-transform: uppercase; color: var(--muted); position: relative; }
+    .stars { display: flex; justify-content: center; gap: clamp(10px, 4vw, 40px); margin: 26px 0 18px; position: relative; }
+    .star { width: clamp(130px, 34vw, 230px); }
+    .star .ph { aspect-ratio: 3/4; border-radius: 120px 120px 10px 10px; overflow: hidden; border: 2px solid var(--gold); box-shadow: 0 0 0 6px rgba(13,6,6,.8), 0 0 0 7px rgba(226,181,90,.45), 0 25px 50px rgba(0,0,0,.6); }
+    .star img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.05) saturate(.85); }
+    .star .nm { margin-top: 12px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; font-size: clamp(.8rem, 2.6vw, 1rem); }
+    .star:nth-child(1) { transform: rotate(-3deg); } .star:nth-child(2) { transform: rotate(3deg); }
+    .title { position: relative; font-weight: 900; font-size: clamp(2.6rem, 11vw, 6.4rem); line-height: 1; letter-spacing: 2px; filter: drop-shadow(0 6px 18px rgba(0,0,0,.6)); }
+    .couple { position: relative; font-size: clamp(2.2rem, 8vw, 3.6rem); color: var(--gold2); margin-top: 4px; line-height: 1.2; }
+    .tagline { position: relative; font-family: "Playfair Display", serif; font-style: italic; font-size: clamp(1rem, 3vw, 1.25rem); color: var(--cream); opacity: .9; margin-top: 10px; }
+    .release { position: relative; display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 10px 22px; text-transform: uppercase; letter-spacing: 3px; font-size: .9rem; }
+    .release b { font-family: "Playfair Display", serif; font-size: 1.5rem; letter-spacing: 2px; color: var(--gold2); }
+    .billing { position: relative; max-width: 640px; margin: 22px auto 0; font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); line-height: 1.8; }
+    .billing b { color: var(--cream); font-weight: 800; }
+    .badges { position: relative; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .badge { border: 1px solid rgba(243,230,200,.5); border-radius: 6px; padding: 4px 10px; font-size: .75rem; font-weight: 600; letter-spacing: 1px; }
+    .badge.rate { background: var(--gold); color: #2a0b0b; border-color: var(--gold); font-weight: 800; }
+    .guest-chip { position: relative; margin-top: 22px; background: rgba(226,181,90,.12); border: 1px dashed var(--gold); border-radius: 40px; padding: 10px 22px; font-size: .95rem; }
+    .guest-chip b { color: var(--gold2); }
+    .scroll-cue { position: relative; margin-top: 26px; color: var(--muted); font-size: .8rem; letter-spacing: 3px; text-decoration: none; }
+    .scroll-cue:hover { color: var(--gold); }
+
+    section.blk { max-width: 1040px; margin: 0 auto; padding: 70px 20px 10px; }
+    .h2 { text-align: center; margin-bottom: 34px; }
+    .h2 small { display: block; font-size: .72rem; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .h2 span { font-family: "Playfair Display", serif; font-weight: 900; font-size: clamp(1.8rem, 5vw, 2.6rem); }
+    .h2::after { content: "✦ ✦ ✦"; display: block; color: var(--red2); font-size: .7rem; letter-spacing: 6px; margin-top: 8px; }
+
+    /* countdown */
+    .cd { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .cd div { width: 86px; padding: 14px 6px; border-radius: 12px; background: linear-gradient(180deg, #2a0c0e, #160707); border: 1px solid rgba(226,181,90,.35); text-align: center; }
+    .cd b { display: block; font-family: "Playfair Display", serif; font-size: 2rem; color: var(--gold2); line-height: 1.1; }
+    .cd small { font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+    /* cast */
+    .cast { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .actor { display: flex; gap: 18px; align-items: center; background: linear-gradient(135deg, rgba(122,15,23,.35), rgba(255,255,255,.02)); border: 1px solid rgba(226,181,90,.25); border-radius: 18px; padding: 18px; }
+    .actor img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex: 0 0 auto; }
+    .actor .role { font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+    .actor h3 { font-family: "Playfair Display", serif; font-size: 1.45rem; margin: 2px 0 4px; }
+    .actor p { color: var(--muted); font-size: .9rem; }
+    .producers { margin-top: 26px; text-align: center; border-top: 1px solid rgba(226,181,90,.2); border-bottom: 1px solid rgba(226,181,90,.2); padding: 18px 10px; }
+    .producers .lbl { font-size: .72rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .producers p { font-family: "Playfair Display", serif; font-size: 1.08rem; line-height: 1.7; }
+    .producers p span { color: var(--muted); font-family: "Be Vietnam Pro", sans-serif; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; margin-left: 6px; }
+
+    /* film strip */
+    .strip-wrap { position: relative; }
+    .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 10px; scrollbar-width: thin; scrollbar-color: var(--red2) transparent; }
+    .frame { position: relative; flex: 0 0 280px; scroll-snap-align: start; background: #0a0a0a; padding: 30px 10px; border-right: 2px solid #000; }
+    .frame::before, .frame::after { content: ""; position: absolute; left: 0; right: 0; height: 12px;
+      background: radial-gradient(ellipse 6px 4.5px at 50% 50%, #e9dcc0 96%, transparent 100%) 0 0 / 22px 12px repeat-x; opacity: .85; }
+    .frame::before { top: 9px; } .frame::after { bottom: 9px; }
+    .frame .shot { position: relative; aspect-ratio: 4/3; overflow: hidden; border-radius: 4px; }
+    .frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.25) saturate(1.1) contrast(1.05); transition: transform .5s; }
+    .frame:hover img { transform: scale(1.06); }
+    .frame .scene { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,.65); color: var(--gold2); font-size: .7rem; font-weight: 800; letter-spacing: 2px; padding: 3px 8px; border-radius: 4px; }
+    .frame .cap { padding: 12px 4px 0; min-height: 120px; }
+    .frame .cap small { color: var(--gold); font-weight: 600; letter-spacing: 2px; font-size: .75rem; }
+    .frame .cap h3 { font-family: "Playfair Display", serif; font-size: 1.15rem; margin: 2px 0 4px; }
+    .frame .cap p { font-size: .86rem; color: #cdbba5; line-height: 1.5; }
+    .hint { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 10px; letter-spacing: 1px; }
+
+    /* showtimes */
+    .shows { display: grid; gap: 18px; }
+    .show { display: grid; grid-template-columns: 150px 1fr auto; gap: 20px; align-items: center; padding: 20px 22px; border-radius: 16px; background: linear-gradient(90deg, rgba(122,15,23,.45), rgba(20,8,8,.6)); border: 1px solid rgba(226,181,90,.3); }
+    .show .tm { text-align: center; border-right: 1px dashed rgba(226,181,90,.4); padding-right: 18px; }
+    .show .tm b { display: block; font-family: "Playfair Display", serif; font-size: 2.4rem; color: var(--gold2); line-height: 1; }
+    .show .tm small { font-size: .7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+    .show h3 { font-family: "Playfair Display", serif; font-size: 1.35rem; }
+    .show .meta { font-size: .88rem; color: #d8c6ad; line-height: 1.6; margin-top: 2px; }
+    .show .meta i { color: var(--muted); }
+    .btn { display: inline-block; border: none; cursor: pointer; font: inherit; font-weight: 800; letter-spacing: 1px; text-decoration: none; color: #2a0b0b; background: linear-gradient(180deg, var(--gold2), var(--gold)); padding: 11px 20px; border-radius: 30px; box-shadow: 0 8px 20px rgba(226,181,90,.2); transition: transform .2s, box-shadow .2s; white-space: nowrap; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(226,181,90,.35); }
+    .btn.ghost { background: transparent; color: var(--cream); border: 1px solid rgba(243,230,200,.45); box-shadow: none; }
+
+    /* gallery */
+    .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .gal img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 8px; filter: saturate(.9); transition: transform .3s, filter .3s; }
+    .gal img:hover { transform: scale(1.03); filter: saturate(1.15); }
+
+    /* ticket */
+    .ticket { position: relative; display: grid; grid-template-columns: 1.4fr 1fr; background: linear-gradient(135deg, #f6e8c6, #e9d3a1); color: #2a0b0b; border-radius: 18px; box-shadow: 0 30px 60px rgba(0,0,0,.6); overflow: visible; }
+    .ticket .main { padding: 24px 24px 22px; }
+    .ticket .lbl { font-size: .7rem; letter-spacing: 3px; text-transform: uppercase; color: #8a5a2a; font-weight: 600; }
+    .screen-bar { margin: 8px auto 16px; width: 80%; height: 22px; border-radius: 50% 50% 0 0 / 100% 100% 0 0; border-top: 4px solid var(--red2); text-align: center; font-size: .65rem; letter-spacing: 6px; color: #8a5a2a; padding-top: 4px; }
+    .seats { display: grid; grid-template-columns: 18px repeat(4, 1fr) 14px repeat(4, 1fr); gap: 6px; max-width: 380px; margin: 0 auto; align-items: center; }
+    .seats .rl { font-size: .7rem; font-weight: 800; color: #8a5a2a; text-align: center; }
+    .seat { aspect-ratio: 1; border-radius: 6px 6px 3px 3px; border: none; cursor: pointer; background: #c99a5c; box-shadow: inset 0 -4px 0 rgba(0,0,0,.18); transition: transform .15s, background .2s; font: inherit; font-size: .55rem; color: transparent; }
+    .seat:hover:not(:disabled) { transform: translateY(-2px); background: #b77f3d; }
+    .seat:disabled { background: #6b5444; opacity: .45; cursor: not-allowed; }
+    .seat.sel { background: var(--red2); color: #fff; font-weight: 800; transform: scale(1.12); box-shadow: 0 0 0 2px #2a0b0b, inset 0 -4px 0 rgba(0,0,0,.25); }
+    .legend { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; font-size: .72rem; color: #6a4520; }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; background: #c99a5c; }
+    .legend i.t { background: #6b5444; opacity: .45; } .legend i.s { background: var(--red2); }
+    .ticket .stub { position: relative; padding: 24px 22px; border-left: 2px dashed rgba(42,11,11,.35); display: flex; flex-direction: column; gap: 10px; }
+    .ticket .stub::before, .ticket .stub::after { content: ""; position: absolute; left: -16px; width: 30px; height: 30px; border-radius: 50%; background: var(--bg); }
+    .ticket .stub::before { top: -15px; } .ticket .stub::after { bottom: -15px; }
+    .stub h3 { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.6rem; line-height: 1.1; color: var(--red); }
+    .stub .row { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted rgba(42,11,11,.3); padding-bottom: 6px; font-size: .9rem; }
+    .stub .row span:first-child { color: #8a5a2a; font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; align-self: center; }
+    .stub .row b { text-align: right; }
+    .stub input { width: 100%; border: none; border-bottom: 2px solid rgba(42,11,11,.35); background: transparent; font: inherit; font-weight: 800; font-size: 1.05rem; color: #2a0b0b; padding: 4px 0; outline: none; }
+    .stub input:focus { border-color: var(--red2); }
+    .stub .acts { display: grid; gap: 8px; margin-top: auto; }
+    .stub .btn { text-align: center; }
+    .stub .btn.red { background: linear-gradient(180deg, var(--red2), var(--red)); color: #fff; box-shadow: 0 8px 20px rgba(122,15,23,.35); }
+    .stub .btn.ghost { color: #2a0b0b; border-color: rgba(42,11,11,.4); }
+    .barcode { height: 34px; margin-top: 4px; background: repeating-linear-gradient(90deg, #2a0b0b 0 2px, transparent 2px 4px, #2a0b0b 4px 5px, transparent 5px 8px, #2a0b0b 8px 11px, transparent 11px 12px); opacity: .8; }
+    .done { grid-column: 1 / -1; text-align: center; padding: 34px 24px; position: relative; }
+    .done .stamp { display: inline-block; border: 4px double var(--red2); color: var(--red2); font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.4rem; letter-spacing: 3px; text-transform: uppercase; padding: 8px 18px; transform: rotate(-7deg); margin-bottom: 14px; }
+    .done.pop .stamp { animation: stamp .5s ease-out; }
+    @keyframes stamp { from { transform: rotate(-7deg) scale(2.4); opacity: 0; } }
+    .done p { font-size: 1.05rem; line-height: 1.6; max-width: 460px; margin: 0 auto; }
+    .done button { margin-top: 14px; background: none; border: none; font: inherit; font-size: .8rem; text-decoration: underline; color: #8a5a2a; cursor: pointer; }
+
+    footer { text-align: center; padding: 70px 20px 50px; color: var(--muted); font-size: .8rem; letter-spacing: 2px; }
+    footer .end { font-family: "Playfair Display", serif; font-style: italic; font-size: 2rem; color: var(--gold2); letter-spacing: 1px; margin-bottom: 8px; }
+
+    #music { position: fixed; right: 16px; bottom: 16px; z-index: 20; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--gold); background: rgba(13,6,6,.85); color: var(--gold2); font-size: 1.2rem; cursor: pointer; display: none; }
+    #music.on { animation: spin 4s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .confetti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 60; pointer-events: none; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); opacity: .9; } }
+
+    @media (max-width: 720px) {
+      .cast { grid-template-columns: 1fr; }
+      .show { grid-template-columns: 1fr; text-align: center; gap: 10px; }
+      .show .tm { border-right: none; border-bottom: 1px dashed rgba(226,181,90,.4); padding: 0 0 10px; }
+      .ticket { grid-template-columns: 1fr; }
+      .ticket .stub { border-left: none; border-top: 2px dashed rgba(42,11,11,.35); }
+      .ticket .stub::before { top: -16px; left: -15px; }
+      .ticket .stub::after { top: -16px; bottom: auto; left: auto; right: -15px; }
+      .gal { grid-template-columns: repeat(2, 1fr); }
+      .curtain { width: 18px; }
+      .beam { width: 60vw; }
+    }
+    @media (max-width: 420px) {
+      .actor { padding: 14px; gap: 14px; }
+      .actor img { width: 84px; height: 84px; }
+      .frame { flex-basis: 250px; }
+      .ticket .main { padding: 20px 14px; }
+      .cd div { width: 72px; }
+    }
+  </style>
+</head>
+<body class="locked">
+  <!-- Intro -->
+  <div id="intro">
+    <div class="leader" id="leader"><div class="ring"></div><div class="num" id="num">3</div></div>
+    <div class="credits">
+      <div class="ln c1" id="c1"></div>
+      <div class="ln c2" id="c2">trong</div>
+      <div class="ln c3 goldtext" id="c3">MỘT CHUYỆN TÌNH</div>
+    </div>
+    <button id="skip">Bỏ qua ⏭</button>
+  </div>
+
+  <!-- Poster -->
+  <header class="poster">
+    <div class="curtain l"></div><div class="curtain r"></div>
+    <div class="beam l"></div><div class="beam r"></div>
+    <p class="presents">Gia đình hai họ trân trọng giới thiệu</p>
+    <div class="stars">
+      <div class="star"><div class="ph"><img id="ph-g" alt="Chú rể" /></div><div class="nm" id="nm-g"></div></div>
+      <div class="star"><div class="ph"><img id="ph-b" alt="Cô dâu" /></div><div class="nm" id="nm-b"></div></div>
+    </div>
+    <h1 class="title serif goldtext">MỘT CHUYỆN TÌNH</h1>
+    <p class="couple script" id="couple"></p>
+    <p class="tagline">Hai trái tim. Một lời hẹn. Công chiếu trọn đời.</p>
+    <div class="release">Khởi chiếu <b id="release"></b></div>
+    <p class="billing" id="billing"></p>
+    <div class="badges"><span class="badge rate">P · Mọi lứa tuổi</span><span class="badge">Thể loại: Lãng mạn · Hài hước</span><span class="badge">Thời lượng: Trọn đời</span></div>
+    <p class="guest-chip">🎟 Vé mời dành riêng cho <b id="guest"></b></p>
+    <a class="scroll-cue" href="#cast">▼ CUỘN ĐỂ XEM TIẾP</a>
+  </header>
+
+  <section class="blk">
+    <div class="h2"><small>Đếm ngược</small><span>Buổi công chiếu đầu tiên</span></div>
+    <div class="cd" id="cd"></div>
+  </section>
+
+  <section class="blk" id="cast">
+    <div class="h2"><small>Dàn diễn viên</small><span>Vai chính</span></div>
+    <div class="cast" id="actors"></div>
+    <div class="producers"><div class="lbl">Nhà sản xuất</div><div id="producers"></div></div>
+  </section>
+
+  <section class="blk">
+    <div class="h2"><small>Trích đoạn</small><span>Các cảnh nổi bật</span></div>
+    <div class="strip-wrap"><div class="strip" id="strip"></div></div>
+    <p class="hint">← Vuốt ngang để xem cuộn phim →</p>
+  </section>
+
+  <section class="blk">
+    <div class="h2"><small>Suất chiếu đặc biệt</small><span>Lịch chiếu</span></div>
+    <div class="shows" id="shows"></div>
+  </section>
+
+  <section class="blk" id="gal-sec">
+    <div class="h2"><small>Hậu trường</small><span>Ảnh tư liệu</span></div>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <section class="blk">
+    <div class="h2"><small>Xác nhận tham dự</small><span>Đặt vé</span></div>
+    <div class="ticket" id="ticket"></div>
+  </section>
+
+  <footer>
+    <div class="end">— Hết phần 1 —</div>
+    <p>Phần tiếp theo: “Hạnh phúc mỗi ngày” · đang được ghi hình</p>
+  </footer>
+
+  <button id="music" aria-label="Bật/tắt nhạc">♫</button>
+
+  <script src="../config.js"></script>
+  <script>
+    const W = window.WEDDING, $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const qs = new URLSearchParams(location.search);
+    const guest = (qs.get("to") || "").trim();
+    const KEY = "rsvp-cinema";
+    const G = W.groom, B = W.bride;
+    const d = new Date(W.weddingDate);
+    const pad = (n) => String(n).padStart(2, "0");
+    const dateStr = `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+    const events = W.events || [];
+
+    // ---------- poster ----------
+    $("#ph-g").src = G.photo; $("#ph-b").src = B.photo;
+    $("#nm-g").textContent = G.short; $("#nm-b").textContent = B.short;
+    $("#couple").textContent = `${G.short} & ${B.short}`;
+    $("#release").textContent = dateStr;
+    $("#guest").textContent = guest || "Quý khách";
+    $("#billing").innerHTML = `<b>Gia đình hai họ</b> trình bày · một tác phẩm của <b>Tình Yêu</b> · với sự tham gia của <b>${esc(G.full)}</b> và <b>${esc(B.full)}</b> · kịch bản <b>Duyên Số</b> · âm nhạc <b>Tiếng Cười</b> · khách mời đặc biệt <b>${esc(guest || "Quý khách")}</b>`;
+
+    // ---------- countdown ----------
+    function tick() {
+      const ms = d - Date.now();
+      if (isNaN(ms)) return;
+      if (ms <= 0) { $("#cd").innerHTML = `<p class="tagline">Phim đã công chiếu — cảm ơn bạn đã đến xem! 🎬</p>`; return; }
+      const t = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
+      $("#cd").innerHTML = ["Ngày", "Giờ", "Phút", "Giây"].map((l, i) => `<div><b>${pad(t[i])}</b><small>${l}</small></div>`).join("");
+    }
+    tick(); setInterval(tick, 1000);
+
+    // ---------- cast ----------
+    const actor = (p, role, as) => `
+      <div class="actor"><img src="${esc(p.photo)}" alt="${esc(p.full)}" />
+        <div><div class="role">${role}</div><h3>${esc(p.full)}</h3><p>trong vai <b>${as}</b> — “${esc(p.short)}”</p></div></div>`;
+    $("#actors").innerHTML = actor(G, "Nam chính", "Chú rể") + actor(B, "Nữ chính", "Cô dâu");
+    $("#producers").innerHTML = [[G.parents, "Nhà trai"], [B.parents, "Nhà gái"]].filter((x) => x[0]).map((x) => `<p>${esc(x[0])}<span>· ${x[1]}</span></p>`).join("");
+
+    // ---------- film strip ----------
+    $("#strip").innerHTML = (W.story || []).map((s, i) => `
+      <div class="frame">
+        <div class="shot">${s.img ? `<img src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy" />` : ""}<span class="scene">CẢNH ${pad(i + 1)}</span></div>
+        <div class="cap"><small>${esc(s.date)}</small><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>
+      </div>`).join("");
+
+    // ---------- showtimes ----------
+    const hhmm = (t) => (String(t || "").match(/\d{1,2}[:h]\d{2}/) || [""])[0].replace("h", ":");
+    $("#shows").innerHTML = events.map((e, i) => `
+      <div class="show">
+        <div class="tm"><b>${esc(hhmm(e.time) || "--:--")}</b><small>Suất ${i + 1}</small></div>
+        <div><h3>${esc(e.name)}</h3>
+          <div class="meta">🕰 ${esc(e.time)}${e.lunar ? `<br/><i>${esc(e.lunar)}</i>` : ""}<br/>🎭 Rạp: <b>${esc(e.place)}</b><br/>📍 ${esc(e.address)}</div></div>
+        ${e.map ? `<a class="btn" href="${esc(e.map)}" target="_blank" rel="noopener">Chỉ đường</a>` : ""}
+      </div>`).join("");
+
+    // ---------- gallery ----------
+    const gal = (W.gallery || []).slice(0, 6);
+    if (gal.length) $("#gal").innerHTML = gal.map((u) => `<img src="${esc(u)}" alt="Hậu trường" loading="lazy" />`).join("");
+    else $("#gal-sec").remove();
+
+    // ---------- ticket / RSVP ----------
+    const ROWS = "ABCDEF", COLS = 8;
+    const taken = new Set();
+    // deterministic "already booked" seats (vary by couple names)
+    let h = 0; for (const c of G.short + B.short) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    for (let k = 0; k < 11; k++) { h = (h * 1103515245 + 12345) >>> 0; taken.add(ROWS[(h >>> 16) % ROWS.length] + ((h >>> 24) % COLS + 1)); }
+    let seat = "";
+
+    function seatGrid() {
+      let html = "";
+      for (const r of ROWS) {
+        html += `<span class="rl">${r}</span>`;
+        for (let c = 1; c <= COLS; c++) {
+          if (c === 5) html += "<span></span>";
+          const id = r + c;
+          html += `<button class="seat${seat === id ? " sel" : ""}" data-s="${id}" ${taken.has(id) ? "disabled" : ""} aria-label="Ghế ${id}">${id}</button>`;
+        }
+      }
+      return html;
+    }
+    function renderTicket() {
+      const ev = events[events.length - 1] || {};
+      $("#ticket").innerHTML = `
+        <div class="main">
+          <div class="lbl">Chọn ghế (không bắt buộc)</div>
+          <div class="screen-bar">MÀN HÌNH</div>
+          <div class="seats" id="seats">${seatGrid()}</div>
+          <div class="legend"><span><i></i>Còn trống</span><span><i class="t"></i>Đã có người</span><span><i class="s"></i>Ghế của bạn</span></div>
+        </div>
+        <div class="stub">
+          <div class="lbl">Vé mời · Admit one</div>
+          <h3>MỘT CHUYỆN TÌNH</h3>
+          <div><div class="lbl">Tên khách</div><input id="tname" maxlength="60" value="${esc(guest)}" placeholder="Nhập tên của bạn" /></div>
+          <div class="row"><span>Ngày</span><b>${esc(dateStr)}</b></div>
+          <div class="row"><span>Suất</span><b>${esc(hhmm(ev.time) || "")} ${esc(ev.name || "")}</b></div>
+          <div class="row"><span>Ghế</span><b id="seat-lbl">${seat || "Tự do"}</b></div>
+          <div class="acts">
+            <button class="btn red" data-a="yes">Xác nhận đặt vé 🎟</button>
+            <button class="btn ghost" data-a="no">Tiếc quá, hẹn dịp khác</button>
+          </div>
+          <div class="barcode"></div>
+        </div>`;
+    }
+    function renderDone(r, pop) {
+      const n = r.name ? esc(r.name) : "bạn";
+      $("#ticket").innerHTML = `<div class="done${pop ? " pop" : ""}">
+        <div class="stamp">${r.attend ? "Đã đặt vé" : "Đã ghi nhận"}</div>
+        <p>${r.attend
+          ? `Cảm ơn <b>${n}</b>! Vé của ${n} đã được giữ${r.seat ? ` tại ghế <b>${esc(r.seat)}</b>` : ""}. Hẹn gặp nhau ở buổi công chiếu ngày <b>${esc(dateStr)}</b> nhé 🍿💕`
+          : `Cảm ơn <b>${n}</b> đã báo trước. Tiếc quá, nhưng tụi mình vẫn dành cho ${n} một chỗ trong tim 💌`}</p>
+        <button id="redo">Đổi lại vé</button></div>`;
+    }
+    $("#ticket").addEventListener("click", (e) => {
+      if (e.target.id === "redo") { renderTicket(); return; }
+      const s = e.target.closest(".seat");
+      if (s && !s.disabled) {
+        seat = seat === s.dataset.s ? "" : s.dataset.s;
+        document.querySelectorAll(".seat.sel").forEach((x) => x.classList.remove("sel"));
+        if (seat) s.classList.add("sel");
+        $("#seat-lbl").textContent = seat || "Tự do";
+        return;
+      }
+      const b = e.target.closest("[data-a]"); if (!b) return;
+      const attend = b.dataset.a === "yes";
+      const r = { name: ($("#tname").value || "").trim() || guest, attend, seat: attend ? seat : "", at: Date.now() };
+      localStorage.setItem(KEY, JSON.stringify(r));
+      renderDone(r, true);
+      if (attend) confetti(90);
+    });
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (_) {}
+    if (saved && typeof saved.attend === "boolean") { seat = saved.seat || ""; renderDone(saved, false); } else renderTicket();
+
+    function confetti(n) {
+      const colors = ["#e2b55a", "#f7dc95", "#b3202b", "#f3e6c8"];
+      for (let k = 0; k < n; k++) {
+        const c = document.createElement("span");
+        c.className = "confetti";
+        c.style.cssText = `left:${Math.random() * 100}vw;background:${colors[k % 4]};animation-duration:${2.5 + Math.random() * 2.5}s;animation-delay:${Math.random() * .5}s;--dx:${(Math.random() - .5) * 300}px;--r:${Math.random() * 1080}deg;border-radius:${Math.random() < .5 ? "50%" : "2px"}`;
+        document.body.appendChild(c);
+        c.addEventListener("animationend", () => c.remove());
+      }
+    }
+
+    // ---------- music ----------
+    let audio = null;
+    if (W.music) {
+      audio = new Audio(W.music); audio.loop = true;
+      const mb = $("#music"); mb.style.display = "block";
+      const play = () => audio.play().then(() => mb.classList.add("on")).catch(() => {});
+      mb.onclick = () => { if (audio.paused) play(); else { audio.pause(); mb.classList.remove("on"); } };
+      audio.addEventListener("error", () => { mb.style.display = "none"; });
+      window.__playMusic = play;
+    }
+
+    // ---------- intro sequence ----------
+    const timers = [];
+    let raf = 0, ended = false;
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    function endIntro() {
+      if (ended) return; ended = true;
+      timers.forEach(clearTimeout); clearInterval(raf);
+      $("#intro").classList.add("gone");
+      document.body.classList.remove("locked");
+      setTimeout(() => $("#intro").remove(), 750);
+    }
+    $("#skip").onclick = () => { endIntro(); if (window.__playMusic) window.__playMusic(); };
+    $("#c1").textContent = `${G.short} & ${B.short}`;
+    if (qs.has("skip") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      $("#intro").remove(); document.body.classList.remove("locked"); ended = true;
+    } else {
+      const leader = $("#leader"), t0 = Date.now();
+      raf = setInterval(() => {
+        const el = Date.now() - t0;
+        leader.style.setProperty("--p", ((el % 1000) / 1000).toFixed(3));
+        $("#num").textContent = String(3 - Math.min(2, Math.floor(el / 1000)));
+      }, 40);
+      at(3000, () => { clearInterval(raf); leader.classList.add("hide"); });
+      at(3300, () => $("#c1").classList.add("on"));
+      at(4300, () => $("#c2").classList.add("on"));
+      at(5100, () => $("#c3").classList.add("on"));
+      at(7600, endIntro);
+    }
+  </script>
+</body>
+</html>

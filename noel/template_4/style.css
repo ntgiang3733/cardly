@@ -1,0 +1,96 @@
+/* Mẫu 4 — Thắp sáng cây thông */
+:root { --xk-accent: #1f7a4a; --gold: #ffd877; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #050b09; color: #fff;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
+}
+#snow { z-index: 2; }
+
+.app {
+  position: relative; z-index: 1;
+  max-width: 480px; height: 100vh; height: 100dvh; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center;
+  padding: calc(env(safe-area-inset-top) + 72px) 20px calc(env(safe-area-inset-bottom) + 18px);
+  background: radial-gradient(100% 60% at 50% 45%, #12352a, #07140f 70%);
+}
+.app::after {            /* ánh sáng ấm khi cây sáng hết */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(70% 45% at 50% 40%, rgba(255,190,90,.22), transparent 70%);
+  opacity: 0; transition: opacity 2s;
+}
+.lit::after { opacity: 1; }
+
+.top { text-align: center; position: relative; z-index: 1; }
+.eyebrow {
+  font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: rgba(230,255,240,.65);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 86vw;
+}
+.title {
+  font-family: 'Playfair Display', serif; font-weight: 600;
+  font-size: clamp(30px, 9vw, 40px); line-height: 1.2; margin-top: 6px; color: #f4f1e6;
+}
+.title em { color: var(--gold); display: block; text-shadow: 0 0 20px rgba(255,216,119,.4); }
+
+/* ---------- cây ---------- */
+.tree-area {
+  flex: 1; min-height: 0; width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; position: relative; z-index: 1;
+}
+#tree { height: 100%; width: 100%; overflow: visible; }
+.tree-area.bump #tree { animation: bump .35s; }
+@keyframes bump { 40% { transform: scale(1.025); } }
+
+.halo { opacity: 0; transition: opacity 2s; }
+.lit .halo { opacity: 1; }
+
+.wire { fill: none; stroke: #1a2a22; stroke-width: 1.4; opacity: .9; }
+.bulb { fill: #34463c; stroke: rgba(0,0,0,.35); stroke-width: .6; transition: fill .25s; }
+.bulb.on {
+  fill: var(--c); filter: url(#glow);
+  animation: twinkle 1.8s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+@keyframes twinkle { from { opacity: 1; } to { opacity: .5; } }
+
+.star { transform-box: fill-box; transform-origin: center; }
+.star-shape { fill: #555746; transition: fill .6s; }
+.star-glow { opacity: 0; transition: opacity 1s; }
+.rays { opacity: 0; transition: opacity 1s; transform-box: fill-box; transform-origin: center; }
+.rays line { stroke: #ffe9a0; stroke-width: 1.4; stroke-linecap: round; }
+.lit .star-shape { fill: #ffd54a; filter: url(#glow); }
+.lit .star-glow { opacity: 1; animation: breathe 2.4s ease-in-out infinite; }
+.lit .rays { opacity: .8; animation: spin 14s linear infinite; }
+.lit .star { animation: pop .9s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.6); } 100% { transform: scale(1); } }
+@keyframes breathe { 50% { opacity: .6; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.hint {
+  height: 40px; line-height: 40px; text-align: center; position: relative; z-index: 1;
+  font-size: 15px; color: rgba(230,255,240,.85);
+}
+.hint b { color: var(--gold); margin-left: 4px; }
+
+/* ---------- lời chúc ---------- */
+.note {
+  width: 100%; max-height: 0; opacity: 0; overflow: hidden; position: relative; z-index: 1;
+  transition: max-height 1.2s cubic-bezier(.3,.8,.3,1), opacity .8s .3s;
+}
+.revealed .note { max-height: 44dvh; opacity: 1; }
+.note-inner {
+  max-height: 44dvh; overflow: auto;
+  background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,216,119,.35);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-radius: 22px; padding: 20px 22px; text-align: center;
+  user-select: text; -webkit-user-select: text;
+}
+.note h2 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; color: var(--gold); line-height: 1.3; }
+.msg { margin-top: 10px; font-size: 16px; font-weight: 300; line-height: 1.7; color: #eaf4ee; white-space: pre-line; }
+.sign { margin-top: 12px; text-align: right; font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold); }

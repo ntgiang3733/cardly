@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp cưới</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Be+Vietnam+Pro:wght@300;400;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+  <!-- ===== 1. PHONG BÌ ===== -->
+  <section id="envelope-screen">
+    <p class="env-hint">Gửi đến <strong class="guest-name">Quý khách</strong></p>
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter">
+        <span class="script-font names-short"></span>
+        <small class="date-short"></small>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <button class="env-seal" id="seal" aria-label="Mở thiệp">
+        <span class="initials"></span>
+      </button>
+    </div>
+    <p class="env-hint tap">Chạm vào con dấu để mở thiệp</p>
+  </section>
+
+  <!-- Nút nhạc -->
+  <button id="music-btn" class="music-btn" aria-label="Bật/tắt nhạc">♪</button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <!-- Cánh hoa rơi -->
+  <div id="petals" aria-hidden="true"></div>
+
+  <main id="content">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">Save the date</p>
+      <h1 class="script-font"><span id="groom-name"></span><span class="amp">&</span><span id="bride-name"></span></h1>
+      <p class="hero-date" id="hero-date"></p>
+      <p class="invite-line">Trân trọng kính mời <strong class="guest-name">Quý khách</strong><br />đến chung vui cùng gia đình chúng tôi</p>
+      <div class="countdown" id="countdown">
+        <div><b data-cd="d">0</b><span>Ngày</span></div>
+        <div><b data-cd="h">0</b><span>Giờ</span></div>
+        <div><b data-cd="m">0</b><span>Phút</span></div>
+        <div><b data-cd="s">0</b><span>Giây</span></div>
+      </div>
+      <div class="scroll-down">⌄</div>
+    </section>
+
+    <!-- CẶP ĐÔI -->
+    <section class="couple reveal">
+      <h2 class="section-title">Cô dâu & Chú rể</h2>
+      <div class="couple-grid">
+        <div class="person">
+          <div class="avatar" id="groom-photo"></div>
+          <h3 class="script-font" id="groom-full"></h3>
+          <p id="groom-parents"></p>
+        </div>
+        <div class="heart">♥</div>
+        <div class="person">
+          <div class="avatar" id="bride-photo"></div>
+          <h3 class="script-font" id="bride-full"></h3>
+          <p id="bride-parents"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TIMELINE -->
+    <section class="story">
+      <h2 class="section-title reveal">Chuyện tình yêu</h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- SỰ KIỆN -->
+    <section class="events">
+      <h2 class="section-title reveal">Sự kiện cưới</h2>
+      <div class="event-grid" id="events"></div>
+    </section>
+
+    <!-- ALBUM -->
+    <section class="gallery">
+      <h2 class="section-title reveal">Album ảnh</h2>
+      <div class="gallery-grid" id="gallery"></div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp reveal">
+      <h2 class="section-title">Xác nhận tham dự</h2>
+      <form id="rsvp-form" class="card">
+        <input name="name" placeholder="Tên của bạn" required />
+        <select name="attend">
+          <option value="yes">Chắc chắn sẽ đến 🎉</option>
+          <option value="maybe">Có thể sẽ đến</option>
+          <option value="no">Rất tiếc, không thể đến</option>
+        </select>
+        <select name="guests">
+          <option value="1">Đi 1 người</option>
+          <option value="2">Đi 2 người</option>
+          <option value="3">Đi 3 người</option>
+          <option value="4">Đi 4+ người</option>
+        </select>
+        <select name="side">
+          <option value="groom">Khách nhà trai</option>
+          <option value="bride">Khách nhà gái</option>
+        </select>
+        <button type="submit" class="btn">Gửi xác nhận</button>
+        <p class="form-msg" id="rsvp-msg"></p>
+      </form>
+    </section>
+
+    <!-- 5. GUESTBOOK -->
+    <section class="guestbook reveal">
+      <h2 class="section-title">Sổ lưu bút</h2>
+      <form id="wish-form" class="card">
+        <input name="name" placeholder="Tên của bạn" required />
+        <textarea name="msg" rows="3" placeholder="Gửi lời chúc đến cô dâu chú rể..." required></textarea>
+        <button type="submit" class="btn">Gửi lời chúc 💌</button>
+      </form>
+      <div class="wishes" id="wishes"></div>
+    </section>
+
+    <!-- MỪNG CƯỚI -->
+    <section class="gift reveal">
+      <h2 class="section-title">Hộp mừng cưới</h2>
+      <p class="muted">Sự hiện diện của bạn là món quà ý nghĩa nhất. Nếu không thể đến, bạn có thể gửi lời chúc qua:</p>
+      <div class="gift-grid" id="gifts"></div>
+    </section>
+
+    <footer>
+      <p class="script-font big">Thank you!</p>
+      <p class="muted" id="footer-names"></p>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox"><img alt="" /></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="../config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

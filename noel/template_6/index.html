@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d3326">
+<title>Thẻ cào Giáng sinh ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Dancing+Script:wght@700&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<main class="app" id="app">
+  <header class="top">
+    <p class="eyebrow">🎁 Quà Giáng sinh cho <span data-k="to"></span></p>
+    <h1 class="title">Cào để nhận <em>lời chúc</em></h1>
+  </header>
+
+  <section class="ticket-wrap">
+    <div class="ticket" id="ticket">
+      <div class="ticket-body">
+        <div class="badge">Merry Christmas</div>
+        <h2>Gửi <span data-k="to"></span></h2>
+        <p class="msg" data-k="msg"></p>
+        <div class="prize">
+          <small>Phần quà của bạn</small>
+          <strong data-k="gift"></strong>
+        </div>
+        <p class="sign">— <span data-k="from"></span> —</p>
+      </div>
+      <canvas class="scratch" id="scratch" aria-label="Lớp phủ để cào"></canvas>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+  </section>
+
+  <div class="foot">
+    <p class="hint" id="hint">Dùng ngón tay cào lớp nhũ vàng ✨</p>
+    <button class="again" id="again" type="button">↺ Cào lại</button>
+  </div>
+</main>
+
+<script src="xmas-kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

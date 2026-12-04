@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8eef6">
+<title>Xác minh: Bạn không phải Grinch? 💚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<main class="app" id="app">
+  <header class="top">
+    <p class="eyebrow">🔒 Thiệp được bảo vệ</p>
+    <h1 class="title">Thiệp của <span data-k="to"></span></h1>
+    <p class="sub">Để chống Grinch đánh cắp Giáng sinh, vui lòng xác minh bạn là người thật có tâm hồn ấm áp.</p>
+  </header>
+
+  <!-- Bước 1: ô "Tôi không phải Grinch" -->
+  <section class="screen active" id="s1">
+    <div class="widget">
+      <button class="check" id="check" type="button" aria-label="Tôi không phải Grinch">
+        <span class="box" id="box"></span>
+        <span class="label">Tôi không phải Grinch 💚</span>
+      </button>
+      <div class="brand"><span>🎄</span><b>NoelCAPTCHA</b><small>Bảo mật · Điều khoản (đùa thôi)</small></div>
+    </div>
+    <div class="warn" id="warn">
+      <p>⚠️ <b>Phát hiện điều đáng ngờ:</b> bạn vừa nhìn cây thông với ánh mắt hơi… ghen tị 💚</p>
+      <p>Cần xác minh thêm vài bước.</p>
+      <button class="primary" id="toGrid" type="button">Xác minh</button>
+    </div>
+  </section>
+
+  <!-- Bước 2 & 3: chọn ô hình -->
+  <section class="screen" id="s2">
+    <div class="widget grid-widget">
+      <div class="ghead">
+        <small>Chọn tất cả ô có</small>
+        <b id="target">TUẦN LỘC</b>
+        <small id="gsub">Bấm “Xác minh” khi xong</small>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="gerr" id="gerr"></p>
+      <div class="gfoot">
+        <button class="icon" id="shuffle" type="button" aria-label="Đổi hình">↻</button>
+        <span class="step" id="step">1/3</span>
+        <button class="primary" id="verify" type="button">Xác minh</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bước 4: vẽ cây thông -->
+  <section class="screen" id="s4">
+    <div class="widget grid-widget">
+      <div class="ghead">
+        <small>Bước cuối · 3/3</small>
+        <b>VẼ MỘT CÂY THÔNG</b>
+        <small>để chứng minh tâm hồn Giáng sinh 🎨</small>
+      </div>
+      <canvas class="pad" id="pad"></canvas>
+      <div class="tools">
+        <div class="colors" id="colors"></div>
+        <button class="icon" id="clear" type="button" aria-label="Xoá">🗑️</button>
+      </div>
+      <p class="gerr" id="derr"></p>
+      <div class="gfoot">
+        <span class="step">🤖 AI chấm điểm</span>
+        <button class="primary" id="submit" type="button">Nộp bài</button>
+      </div>
+    </div>
+    <div class="ai" id="ai">
+      <div class="spinner"></div>
+      <p id="aiText">🤖 AI đang chấm điểm…</p>
+    </div>
+  </section>
+</main>
+
+<script src="xmas-kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

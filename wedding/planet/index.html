@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Thiệp cưới – Hành tinh tình yêu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #f58fb1; --pink-d: #d9658f; --lav: #b8a6f2; --mint: #8fdcc0; --cream: #fffaf6;
+      --ink: #3d3352; --muted: #857a98; --glass: rgba(255, 250, 246, .9);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Be Vietnam Pro", sans-serif; color: var(--ink); overflow: hidden; -webkit-tap-highlight-color: transparent;
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(166, 128, 230, .45), transparent 55%),
+        radial-gradient(ellipse at 85% 88%, rgba(240, 130, 180, .35), transparent 52%),
+        radial-gradient(ellipse at 70% 20%, rgba(120, 200, 230, .18), transparent 45%),
+        linear-gradient(180deg, #1b1735, #2a2150 60%, #3a2753);
+    }
+    .script { font-family: "Great Vibes", cursive; font-weight: 400; }
+    .serif { font-family: "Playfair Display", serif; }
+    [hidden] { display: none !important; }
+    body.intro #side { opacity: 0; pointer-events: none; }
+    button { font: inherit; cursor: pointer; color: inherit; }
+
+    #scene { position: fixed; inset: 0; touch-action: none; }
+    #scene canvas { display: block; outline: none; }
+    .labels { position: absolute !important; inset: 0; pointer-events: none; }
+    .pin, .tag {
+      pointer-events: auto; border: 2px solid #fff; transition: opacity .35s, transform .2s; user-select: none;
+      box-shadow: 0 4px 14px rgba(40, 20, 70, .35);
+    }
+    .pin {
+      width: 30px; height: 30px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); font-weight: 600; font-size: 13px;
+      color: #fff; display: grid; place-items: center; animation: bob 2.6s ease-in-out infinite;
+    }
+    .pin span { transform: rotate(45deg); }
+    .pin:hover, .pin:focus-visible { filter: brightness(1.08); outline: 3px solid rgba(255,255,255,.5); }
+    @keyframes bob { 50% { margin-top: -6px; } }
+    .tag {
+      border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 600; background: var(--glass); color: var(--ink); white-space: nowrap;
+    }
+    .tag.venue { background: linear-gradient(135deg, #ff9cc2, #f0709f); color: #fff; font-size: 13px; padding: 5px 13px; animation: glow 2s ease-in-out infinite; }
+    @keyframes glow { 50% { box-shadow: 0 0 0 6px rgba(255, 160, 200, .25), 0 4px 18px rgba(255, 110, 160, .6); } }
+    .lbl { transition: opacity .35s; }
+    .off { opacity: 0 !important; }
+    .off button { pointer-events: none !important; }
+
+    /* Thanh trên */
+    .top {
+      position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: max(12px, env(safe-area-inset-top)) 16px 12px; z-index: 20; pointer-events: none;
+    }
+    .top > * { pointer-events: auto; }
+    .brand { color: #fff; font-size: 30px; line-height: 1; text-shadow: 0 2px 12px rgba(255, 140, 190, .6); opacity: 0; transition: opacity .8s; }
+    .brand.on { opacity: 1; }
+    .brand small { display: block; font-family: "Be Vietnam Pro", sans-serif; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #f6dcea; margin-top: 4px; }
+    .actions { display: flex; gap: 8px; }
+    .chip {
+      border: 1px solid rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .12); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      color: #fff; border-radius: 22px; padding: 8px 14px; font-size: 13px; font-weight: 500;
+    }
+    .chip:hover { background: rgba(255, 255, 255, .22); }
+    .chip.round { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; font-size: 16px; }
+    .chip.round.muted { opacity: .55; text-decoration: line-through; }
+    #listBtn { display: none; }
+
+    /* Danh sách cột mốc */
+    #side {
+      position: fixed; left: 16px; top: 50%; transform: translateY(-50%); z-index: 15; width: 230px;
+      background: rgba(255, 250, 246, .14); border: 1px solid rgba(255, 255, 255, .25); border-radius: 18px; padding: 14px 10px;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; transition: opacity .6s;
+    }
+    #side h2 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 26px; padding: 0 8px 6px; color: #ffe1ee; }
+    #side ol { list-style: none; display: flex; flex-direction: column; gap: 2px; max-height: 60vh; overflow: auto; }
+    #side li button {
+      width: 100%; text-align: left; background: none; border: none; padding: 7px 8px; border-radius: 10px; font-size: 13px;
+      display: flex; gap: 9px; align-items: center; line-height: 1.25;
+    }
+    #side li button:hover, #side li button:focus-visible, #side li button.cur { background: rgba(255, 255, 255, .18); outline: none; }
+    #side .dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 600; color: #fff; border: 1.5px solid #fff; }
+    #side small { display: block; opacity: .7; font-size: 11px; }
+
+    /* Intro */
+    #intro {
+      position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 9vh; text-align: center;
+      color: #fff; z-index: 18; pointer-events: none; transition: opacity 1s;
+    }
+    #intro .pre { letter-spacing: .35em; text-transform: uppercase; font-size: 12px; color: #f6dcea; }
+    #intro h1 { font-size: clamp(54px, 13vw, 110px); line-height: 1.1; text-shadow: 0 4px 30px rgba(255, 130, 185, .75); animation: rise 1.6s ease both; }
+    #intro .date { font-family: "Playfair Display", serif; letter-spacing: .25em; font-size: 15px; animation: rise 1.6s .4s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+    #intro.gone { opacity: 0; }
+
+    #hint {
+      position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 15;
+      background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); color: #fff; font-size: 13px; text-align: center;
+      padding: 9px 18px; border-radius: 24px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); width: max-content; max-width: calc(100% - 32px);
+      transition: opacity .6s; opacity: 0;
+    }
+    #hint.on { opacity: 1; }
+
+    /* Thẻ chuyện tình */
+    #card {
+      position: fixed; z-index: 25; right: 24px; top: 50%; width: 340px; max-height: calc(100vh - 140px); overflow: auto;
+      background: var(--cream); border-radius: 22px; box-shadow: 0 20px 60px rgba(20, 10, 50, .45);
+      transform: translateY(-50%); animation: pop .45s cubic-bezier(.2, 1.3, .4, 1) both;
+    }
+    #card[hidden] { display: none; }
+    @keyframes pop { from { opacity: 0; transform: translateY(-46%) scale(.92); } }
+    #card .ph { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 22px 22px 0 0; background: linear-gradient(135deg, #fde3ee, #e6defc); }
+    #card .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #card .bd { padding: 18px 22px 20px; }
+    #card .when { display: inline-block; font-size: 12px; font-weight: 600; color: #fff; padding: 3px 11px; border-radius: 12px; }
+    #card h3 { font-family: "Playfair Display", serif; font-size: 23px; margin: 10px 0 6px; line-height: 1.25; }
+    #card p { color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+    #card .x {
+      position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, .9); font-size: 15px; box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+    }
+    #card .nav { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; gap: 8px; }
+    #card .nav span { font-size: 12px; color: var(--muted); }
+    .btn {
+      border: none; border-radius: 22px; padding: 9px 16px; font-weight: 600; font-size: 13.5px; background: var(--pink); color: #fff;
+      box-shadow: 0 4px 12px rgba(245, 143, 177, .4);
+    }
+    .btn:hover { background: var(--pink-d); }
+    .btn.ghost { background: transparent; color: var(--pink-d); border: 1.5px solid var(--pink); box-shadow: none; }
+    .btn:disabled { opacity: .35; cursor: default; }
+    #card .house { text-align: center; padding-top: 26px; }
+    #card .house img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 0 0 2px var(--pink); }
+    #card .house .who { font-family: "Great Vibes", cursive; font-size: 34px; color: var(--pink-d); margin-top: 6px; }
+
+    /* Thiệp mời */
+    #invite {
+      position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 28px 14px;
+      background: rgba(30, 20, 60, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fade .5s ease both;
+    }
+    #invite[hidden] { display: none; }
+    @keyframes fade { from { opacity: 0; } }
+    .sheet {
+      position: relative; width: 100%; max-width: 520px; margin: auto; background: var(--cream); border-radius: 26px; text-align: center;
+      padding: 40px 28px 30px; box-shadow: 0 30px 80px rgba(10, 5, 30, .5); animation: pop2 .6s cubic-bezier(.2, 1.2, .4, 1) both;
+      background-image: radial-gradient(circle at 0 0, #fde1ec 0, transparent 160px), radial-gradient(circle at 100% 100%, #e5ddfc 0, transparent 180px);
+    }
+    @keyframes pop2 { from { opacity: 0; transform: translateY(30px) scale(.96); } }
+    .sheet .x { position: absolute; top: 14px; right: 14px; border: none; background: #fff; border-radius: 20px; padding: 7px 13px; font-size: 13px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+    .sheet .kicker { letter-spacing: .3em; text-transform: uppercase; font-size: 11.5px; color: var(--muted); }
+    .sheet .guest { font-family: "Playfair Display", serif; font-style: italic; font-size: 26px; color: var(--pink-d); margin: 6px 0 2px; }
+    .sheet .lead { color: var(--muted); font-size: 14px; }
+    .couple { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 8px; margin: 22px 0 10px; }
+    .couple img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--lav); }
+    .couple h3 { font-family: "Playfair Display", serif; font-size: 17px; margin-top: 8px; }
+    .couple p { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 3px; }
+    .couple .role { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--pink-d); font-weight: 600; }
+    .couple .amp { font-family: "Great Vibes", cursive; font-size: 44px; color: var(--pink); padding-top: 22px; }
+    .bigdate { margin: 18px 0 4px; }
+    .bigdate .wd { font-size: 13px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
+    .bigdate .d { font-family: "Playfair Display", serif; font-size: 34px; font-weight: 700; color: var(--ink); letter-spacing: .06em; }
+    .count { display: flex; justify-content: center; gap: 10px; margin: 14px 0 6px; }
+    .count div { width: 66px; padding: 10px 0 8px; border-radius: 14px; background: #fff; box-shadow: 0 4px 14px rgba(120, 90, 170, .15); }
+    .count b { display: block; font-size: 22px; color: var(--pink-d); }
+    .count span { font-size: 11px; color: var(--muted); }
+    .count-done { font-family: "Great Vibes", cursive; font-size: 30px; color: var(--pink-d); }
+    .sec { font-family: "Great Vibes", cursive; font-size: 34px; color: var(--pink-d); margin: 24px 0 8px; }
+    .ev { background: #fff; border-radius: 18px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 4px 16px rgba(120, 90, 170, .12); text-align: left; }
+    .ev h4 { font-family: "Playfair Display", serif; font-size: 19px; color: var(--ink); }
+    .ev .t { font-weight: 600; font-size: 14px; color: var(--pink-d); margin-top: 4px; }
+    .ev p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .ev a { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: #fff; background: var(--lav); padding: 6px 14px; border-radius: 16px; text-decoration: none; }
+    .tl { text-align: left; display: none; }
+    .tl li { list-style: none; padding: 0 0 14px 18px; border-left: 2px solid #f7c6d8; position: relative; }
+    .tl li::before { content: ""; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--pink); }
+    .tl b { font-size: 12px; color: var(--pink-d); } .tl h5 { font-family: "Playfair Display", serif; font-size: 16px; } .tl p { font-size: 13px; color: var(--muted); }
+    #rsvp { margin-top: 6px; }
+    #rsvp p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+    #rsvp .thanks { font-family: "Playfair Display", serif; font-style: italic; color: var(--pink-d); font-size: 18px; }
+    #rsvp .link { background: none; border: none; color: var(--muted); text-decoration: underline; font-size: 12px; margin-top: 6px; }
+    .foot { margin-top: 22px; font-family: "Great Vibes", cursive; font-size: 30px; color: var(--lav); }
+
+    /* Không có WebGL */
+    body.nogl { overflow: auto; }
+    body.nogl #scene, body.nogl #side, body.nogl #hint, body.nogl #intro, body.nogl #listBtn, body.nogl #skipBtn, body.nogl .sheet .x { display: none !important; }
+    body.nogl #invite { position: static; background: none; backdrop-filter: none; min-height: 100vh; padding-top: 70px; }
+    body.nogl .tl { display: block; }
+
+    @media (max-width: 760px) {
+      .brand { font-size: 24px; }
+      .brand small { font-size: 9.5px; }
+      #listBtn { display: block; }
+      #side { top: 66px; left: 12px; right: 12px; width: auto; transform: none; background: rgba(40, 28, 72, .82); display: none; }
+      #side.open { display: block; }
+      #card {
+        left: 10px; right: 10px; width: auto; top: auto; bottom: max(10px, env(safe-area-inset-bottom)); transform: none; max-height: 52vh;
+        animation-name: up;
+      }
+      #card .ph { aspect-ratio: 16 / 8; }
+      #card h3 { font-size: 20px; }
+      #card .house { padding-top: 18px; }
+      #card .house img { width: 84px; height: 84px; }
+      @keyframes up { from { opacity: 0; transform: translateY(40px); } }
+      .sheet { padding: 64px 18px 24px; }
+      .couple img { width: 76px; height: 76px; }
+      .count div { width: 60px; }
+      #hint { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pin, .tag.venue { animation: none; } }
+  </style>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body class="intro">
+  <div id="scene"></div>
+
+  <header class="top">
+    <div class="brand script" id="brand"></div>
+    <div class="actions">
+      <button class="chip round" id="musicBtn" hidden aria-label="Bật/tắt nhạc">♪</button>
+      <button class="chip" id="listBtn" aria-expanded="false" aria-controls="side">Hành trình</button>
+      <button class="chip" id="skipBtn">Bỏ qua ›</button>
+    </div>
+  </header>
+
+  <nav id="side" aria-label="Các cột mốc chuyện tình">
+    <h2>Hành trình</h2>
+    <ol id="milestones"></ol>
+  </nav>
+
+  <div id="intro" aria-hidden="true"><p class="pre">Hành tinh tình yêu</p><h1 class="script" id="introTitle"></h1><p class="date" id="introDate"></p></div>
+  <p id="hint">Xoay hành tinh và chạm vào các lá cờ để xem chuyện tình</p>
+
+  <aside id="card" role="dialog" aria-label="Chi tiết" hidden></aside>
+  <div id="invite" role="dialog" aria-modal="true" aria-label="Thiệp mời cưới" hidden><div class="sheet" id="sheet"></div></div>
+
+  <script src="../config.js"></script>
+  <script type="module">
+    const W = window.WEDDING;
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const guest = (new URLSearchParams(location.search).get("to") || "").trim();
+    const guestName = guest || "Quý khách";
+    const D = new Date(W.weddingDate);
+    const validDate = !isNaN(D);
+    const pad = (n) => String(n).padStart(2, "0");
+    const WD = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+    const dateDots = validDate ? `${pad(D.getDate())} · ${pad(D.getMonth() + 1)} · ${D.getFullYear()}` : "";
+    const story = W.story || [];
+    const events = W.events || [];
+    const COLORS = ["#ff9ec4", "#ffc56e", "#7cc8f5", "#b59af5", "#7fd9b4", "#ffa47e", "#f58fb1", "#8fb8ff"];
+    const colorOf = (i) => COLORS[i % COLORS.length];
+    const pair = `${W.groom.short} & ${W.bride.short}`;
+    document.title = `${pair} – Hành tinh tình yêu`;
+    const imgTag = (src, cls = "") => src ? `<img ${cls} src="${esc(src)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'" />` : "";
+
+    // ---------- Nội dung HTML ----------
+    $("#brand").innerHTML = `${esc(pair)}<small>${esc(dateDots)}</small>`;
+    $("#introTitle").textContent = pair;
+    $("#introDate").textContent = dateDots;
+
+    const items = [
+      ...story.map((s, i) => ({ key: "s" + i, kind: "story", i, name: s.title, sub: s.date, color: colorOf(i), mark: String(i + 1) })),
+      { key: "groom", kind: "house", name: "Nhà trai", sub: W.groom.full, color: "#7fa8e8", mark: "♂", p: W.groom },
+      { key: "bride", kind: "house", name: "Nhà gái", sub: W.bride.full, color: "#f29ab8", mark: "♀", p: W.bride },
+      { key: "venue", kind: "venue", name: "Lễ cưới", sub: dateDots, color: "#f0709f", mark: "♥" },
+    ];
+    const byKey = Object.fromEntries(items.map((it) => [it.key, it]));
+    $("#milestones").innerHTML = items.map((it) => `<li><button data-key="${it.key}"><span class="dot" style="background:${it.color}">${esc(it.mark)}</span><span>${esc(it.name)}<small>${esc(it.sub)}</small></span></button></li>`).join("");
+
+    function inviteHTML() {
+      const p = (x, role) => `<div>${imgTag(x.photo)}<div class="role">${role}</div><h3>${esc(x.full)}</h3><p>${esc(x.parents)}</p></div>`;
+      return `
+        <button class="x" id="closeInvite">✕ Về hành tinh</button>
+        <p class="kicker">Trân trọng kính mời</p>
+        <p class="guest">${esc(guestName)}</p>
+        <p class="lead">đến dự lễ thành hôn của chúng mình</p>
+        <div class="couple">${p(W.groom, "Chú rể")}<div class="amp">&</div>${p(W.bride, "Cô dâu")}</div>
+        ${validDate ? `<div class="bigdate"><div class="wd">${WD[D.getDay()]} · ${pad(D.getHours())}:${pad(D.getMinutes())}</div><div class="d">${esc(dateDots)}</div></div>` : ""}
+        <div id="count"></div>
+        <div class="tl"><div class="sec">Chuyện tình yêu</div><ul>${story.map((s) => `<li><b>${esc(s.date)}</b><h5>${esc(s.title)}</h5><p>${esc(s.text)}</p></li>`).join("")}</ul></div>
+        <div class="sec">Lễ cưới</div>
+        ${events.map((e) => `<div class="ev"><h4>${esc(e.name)}</h4><div class="t">${esc(e.time)}</div>${e.lunar ? `<p>${esc(e.lunar)}</p>` : ""}<p><b>${esc(e.place)}</b><br/>${esc(e.address)}</p>${e.map ? `<a href="${esc(e.map)}" target="_blank" rel="noopener">📍 Xem bản đồ</a>` : ""}</div>`).join("")}
+        <div class="sec">Xác nhận tham dự</div>
+        <div id="rsvp"></div>
+        <div class="foot">${esc(pair)}</div>`;
+    }
+    $("#sheet").innerHTML = inviteHTML();
+
+    function tick() {
+      const el = $("#count"); if (!el || !validDate) return;
+      let s = Math.floor((D - Date.now()) / 1000);
+      if (s <= 0) { el.innerHTML = `<p class="count-done">Hôm nay là ngày vui của chúng mình!</p>`; return; }
+      const d = Math.floor(s / 86400); s %= 86400;
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+      el.innerHTML = `<div class="count">${[[d, "Ngày"], [h, "Giờ"], [m, "Phút"], [sec, "Giây"]].map(([v, l]) => `<div><b>${pad(v)}</b><span>${l}</span></div>`).join("")}</div>`;
+    }
+    tick(); setInterval(tick, 1000);
+
+    function renderRsvp(force) {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem("rsvp-planet") || "null"); } catch {}
+      const box = $("#rsvp");
+      if (saved && !force) {
+        box.innerHTML = `<p class="thanks">${saved.attend ? "Cảm ơn bạn! Hẹn gặp bạn trong ngày vui nhé 💕" : "Cảm ơn bạn đã báo tin, chúng mình luôn trân quý 💌"}</p><button class="link" data-a="change">Thay đổi lựa chọn</button>`;
+      } else {
+        box.innerHTML = `<p>${esc(guestName)} có thể đến chung vui cùng chúng mình không?</p><button class="btn" data-a="yes">Tôi sẽ đến 💕</button> <button class="btn ghost" data-a="no">Rất tiếc, không thể đến</button>`;
+      }
+    }
+    renderRsvp();
+    $("#rsvp").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.a === "change") return renderRsvp(true);
+      const yes = b.dataset.a === "yes";
+      try { localStorage.setItem("rsvp-planet", JSON.stringify({ name: guest || "", attend: yes, at: Date.now() })); } catch {}
+      renderRsvp();
+    });
+
+    // ---------- Nhạc ----------
+    let audio = null;
+    if (W.music) {
+      audio = new Audio(W.music); audio.loop = true; audio.preload = "metadata";
+      const mb = $("#musicBtn"); mb.hidden = false; mb.classList.add("muted");
+      audio.addEventListener("error", () => { mb.hidden = true; audio = null; });
+      audio.addEventListener("play", () => mb.classList.remove("muted"));
+      audio.addEventListener("pause", () => mb.classList.add("muted"));
+      mb.onclick = () => { if (!audio) return; audio.paused ? audio.play().catch(() => {}) : audio.pause(); };
+      const first = () => { if (audio && audio.paused) audio.play().catch(() => {}); };
+      addEventListener("pointerdown", first, { once: true });
+    }
+
+    // ---------- Overlay ----------
+    let api = null; // điều khiển 3D (nếu có)
+    function openInvite() {
+      closeCard();
+      $("#invite").hidden = false; $("#invite").scrollTop = 0;
+      if (!document.body.classList.contains("nogl")) $("#closeInvite").focus({ preventScroll: true });
+    }
+    function closeInvite() { $("#invite").hidden = true; }
+    $("#sheet").addEventListener("click", (e) => { if (e.target.closest("#closeInvite")) closeInvite(); });
+    $("#invite").addEventListener("click", (e) => { if (e.target.id === "invite" && !document.body.classList.contains("nogl")) closeInvite(); });
+    $("#skipBtn").onclick = () => { api?.skipIntro(); openInvite(); };
+    $("#listBtn").onclick = () => { const o = $("#side").classList.toggle("open"); $("#listBtn").setAttribute("aria-expanded", o); };
+    $("#milestones").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-key]"); if (!b) return;
+      $("#side").classList.remove("open"); $("#listBtn").setAttribute("aria-expanded", false);
+      go(b.dataset.key);
+    });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("#invite").hidden && !document.body.classList.contains("nogl")) closeInvite(); else closeCard(); } });
+
+    function go(key) {
+      if (api) api.focus(key);
+      else if (key === "venue") openInvite();
+      else openCard(key);
+    }
+
+    function openCard(key) {
+      const it = byKey[key]; if (!it) return;
+      const card = $("#card");
+      document.querySelectorAll("#milestones button").forEach((b) => b.classList.toggle("cur", b.dataset.key === key));
+      $("#hint").classList.remove("on");
+      if (it.kind === "story") {
+        const s = story[it.i], last = it.i === story.length - 1;
+        card.innerHTML = `
+          <button class="x" aria-label="Đóng">✕</button>
+          ${s.img ? `<div class="ph">${imgTag(s.img)}</div>` : ""}
+          <div class="bd" ${s.img ? "" : 'style="padding-top:28px"'}>
+            <span class="when" style="background:${it.color}">${esc(s.date)}</span>
+            <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+            <div class="nav">
+              <button class="btn ghost" data-go="${it.i > 0 ? "s" + (it.i - 1) : ""}" ${it.i > 0 ? "" : "disabled"}>‹ Trước</button>
+              <span>${it.i + 1} / ${story.length}</span>
+              <button class="btn" data-go="${last ? "venue" : "s" + (it.i + 1)}">${last ? "Đến lễ cưới ♥" : "Tiếp ›"}</button>
+            </div>
+          </div>`;
+      } else if (it.kind === "house") {
+        card.innerHTML = `
+          <button class="x" aria-label="Đóng">✕</button>
+          <div class="bd house">
+            ${imgTag(it.p.photo)}
+            <div class="who">${esc(it.name)}</div>
+            <h3>${esc(it.p.full)}</h3><p>${esc(it.p.parents)}</p>
+            <div class="nav" style="justify-content:center"><button class="btn" data-go="venue">Đến lễ cưới ♥</button></div>
+          </div>`;
+      }
+      card.hidden = false;
+      card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
+    }
+    function closeCard() { $("#card").hidden = true; document.querySelectorAll("#milestones button.cur").forEach((b) => b.classList.remove("cur")); }
+    $("#card").addEventListener("click", (e) => {
+      if (e.target.closest(".x")) return closeCard();
+      const g = e.target.closest("[data-go]"); if (g && g.dataset.go) go(g.dataset.go);
+    });
+
+    function fallback(err) {
+      if (err) console.warn("Không khởi tạo được 3D:", err);
+      api = null;
+      document.body.classList.add("nogl");
+      $("#scene").innerHTML = "";
+      $("#intro").classList.add("gone"); document.body.classList.remove("intro");
+      $("#brand").classList.add("on");
+      openInvite();
+    }
+    function hasGL() {
+      try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch { return false; }
+    }
+    if (location.hash === "#nogl" || !hasGL()) fallback();
+    else start().catch(fallback);
+
+    // =====================================================================
+    //  3D: hành tinh
+    // =====================================================================
+    async function start() {
+      const THREE = await import("three");
+      const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
+      const { CSS2DRenderer, CSS2DObject } = await import("three/addons/renderers/CSS2DRenderer.js");
+      const V3 = THREE.Vector3, UP = new V3(0, 1, 0);
+
+      const host = $("#scene");
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(innerWidth, innerHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      host.appendChild(renderer.domElement);
+      const labelR = new CSS2DRenderer();
+      labelR.setSize(innerWidth, innerHeight);
+      labelR.domElement.className = "labels";
+      host.appendChild(labelR.domElement);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 400);
+      scene.add(camera);
+      scene.add(new THREE.HemisphereLight(0xfff2f8, 0x6e60a8, 1.6));
+      const sun = new THREE.DirectionalLight(0xfff4e6, 2.3); sun.position.set(-4, 5, 4); camera.add(sun);
+      const rim = new THREE.DirectionalLight(0xffb3d6, 0.9); rim.position.set(5, -3, -3); camera.add(rim);
+
+      // ---- nhiễu & ngẫu nhiên có seed ----
+      let SEED = 7; for (const ch of pair) SEED = (Math.imul(SEED, 31) + ch.charCodeAt(0)) | 0;
+      const rng = (() => { let a = SEED >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
+      const hash3 = (x, y, z) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1274126177) ^ SEED; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+      const lerp = (a, b, t) => a + (b - a) * t;
+      function vnoise(x, y, z) {
+        const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+        let u = x - xi, v = y - yi, w = z - zi;
+        u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); w = w * w * (3 - 2 * w);
+        const c = (i, j, k) => hash3(xi + i, yi + j, zi + k);
+        return lerp(lerp(lerp(c(0, 0, 0), c(1, 0, 0), u), lerp(c(0, 1, 0), c(1, 1, 0), u), v),
+                    lerp(lerp(c(0, 0, 1), c(1, 0, 1), u), lerp(c(0, 1, 1), c(1, 1, 1), u), v), w);
+      }
+      const fbm = (d) => vnoise(d.x * 1.3 + 9, d.y * 1.3 + 3, d.z * 1.3) * 0.64 + vnoise(d.x * 2.8, d.y * 2.8 + 5, d.z * 2.8) * 0.28 + vnoise(d.x * 6, d.y * 6, d.z * 6 + 2) * 0.08;
+      const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+      const ang = (a, b) => Math.acos(Math.min(1, Math.max(-1, a.dot(b))));
+      const fromLL = (lat, lon) => new V3(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)).normalize();
+
+      // ---- vị trí các điểm mốc (lộ trình) ----
+      const M = story.length, SPAN = Math.PI * 2 * 0.7;
+      const route = [];
+      for (let i = 0; i <= M; i++) route.push(fromLL(0.36 * Math.sin(i * 1.9 + 0.5), M ? (i / M) * SPAN : 0));
+      const dirs = {};
+      story.forEach((_, i) => (dirs["s" + i] = route[i]));
+      dirs.venue = route[M];
+      dirs.groom = fromLL(0.6, SPAN + 0.62);
+      dirs.bride = fromLL(-0.5, SPAN + 0.7);
+      const anchors = Object.values(dirs);
+
+      const pathDirs = [];
+      const addPath = (a, b) => {
+        const n = Math.max(2, Math.round(ang(a, b) / 0.075));
+        const q = new THREE.Quaternion().setFromUnitVectors(a, b), qi = new THREE.Quaternion();
+        for (let k = 1; k < n; k++) {
+          const d = a.clone().applyQuaternion(qi.identity().slerp(q, k / n));
+          if (anchors.every((x) => ang(x, d) > 0.13)) pathDirs.push(d);
+        }
+      };
+      for (let i = 0; i < M; i++) addPath(route[i], route[i + 1]);
+      addPath(dirs.groom, dirs.venue); addPath(dirs.bride, dirs.venue);
+
+      function elev(d) {
+        let e = (fbm(d) - 0.5) * 0.5;
+        for (const a of anchors) { const w = smooth(0.32, 0.15, ang(a, d)); if (w > 0) e = lerp(e, 0.05, w); }
+        return e;
+      }
+      const R = 2.2;
+      const surfR = (d) => R * (1 + Math.max(elev(d), 0));
+      function place(obj, d, spin = 0, sink = 0.006) {
+        obj.position.copy(d).multiplyScalar(surfR(d) - sink);
+        obj.quaternion.setFromUnitVectors(UP, d);
+        if (spin) obj.rotateY(spin);
+        return obj;
+      }
+
+      const world = new THREE.Group(); scene.add(world);
+      // góc xoay để mặt trước (+z) của vật hướng về phía camera khi bay tới (xem pose())
+      function faceView(d) {
+        const z = new V3(0, 0, 1).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d));
+        const s = UP.clone().addScaledVector(d, -UP.dot(d));
+        if (s.lengthSq() < 0.01) s.set(1, 0, 0).addScaledVector(d, -d.x);
+        s.normalize().negate();
+        return Math.atan2(d.dot(z.clone().cross(s)), z.dot(s));
+      }
+
+      // ---- hành tinh ----
+      const geo = new THREE.IcosahedronGeometry(R, 10);
+      const pos = geo.attributes.position, nV = pos.count;
+      const elevs = new Float32Array(nV), v = new V3();
+      for (let i = 0; i < nV; i++) {
+        v.fromBufferAttribute(pos, i).normalize();
+        const e = elev(v); elevs[i] = e;
+        v.multiplyScalar(R * (1 + Math.max(e, 0)));
+        pos.setXYZ(i, v.x, v.y, v.z);
+      }
+      const cols = new Float32Array(nV * 3), col = new THREE.Color();
+      const pal = { deep: "#4f9be3", shallow: "#6fc0ee", sand: "#f6e0a6", grass1: "#a6dc7f", grass2: "#7cc97a", grass3: "#5aab72", rock: "#c8b5e6", snow: "#ffffff" };
+      for (let f = 0; f < nV; f += 3) {
+        const e = (elevs[f] + elevs[f + 1] + elevs[f + 2]) / 3;
+        const mx = Math.max(elevs[f], elevs[f + 1], elevs[f + 2]);
+        const key = mx <= 0 ? (e < -0.03 ? "deep" : "shallow") : e < 0.01 ? "sand" : e < 0.05 ? "grass1" : e < 0.085 ? "grass2" : e < 0.12 ? "grass3" : e < 0.15 ? "rock" : "snow";
+        col.set(pal[key]); col.offsetHSL(0, 0, (rng() - 0.5) * 0.035);
+        for (let k = 0; k < 3; k++) col.toArray(cols, (f + k) * 3);
+      }
+      geo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
+      geo.computeVertexNormals();
+      const planet = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+      world.add(planet);
+      const water = new THREE.Mesh(new THREE.IcosahedronGeometry(R * 1.006, 5), new THREE.MeshLambertMaterial({ color: 0x8fd4f5, transparent: true, opacity: 0.35, flatShading: true, depthWrite: false }));
+      world.add(water);
+
+      // ---- texture vẽ bằng canvas ----
+      function canvasTex(size, draw) {
+        const c = document.createElement("canvas"); c.width = c.height = size;
+        draw(c.getContext("2d"), size);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+      }
+      const glowTex = canvasTex(128, (g, s) => {
+        const r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+        r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.35, "rgba(255,255,255,.45)"); r.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = r; g.fillRect(0, 0, s, s);
+      });
+      const heartPath = (g, s, color) => {
+        g.save(); g.translate(s / 2, s / 2); g.scale(s / 34, s / 34); g.beginPath();
+        g.moveTo(0, 12); g.bezierCurveTo(-14, 2, -14, -10, -7, -12); g.bezierCurveTo(-3, -13, 0, -10, 0, -7);
+        g.bezierCurveTo(0, -10, 3, -13, 7, -12); g.bezierCurveTo(14, -10, 14, 2, 0, 12); g.closePath();
+        g.fillStyle = color; g.fill(); g.restore();
+      };
+      const heartTex = canvasTex(64, (g, s) => heartPath(g, s, "#ffffff"));
+
+      // Quầng sáng khí quyển
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xd7b8ff, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+      halo.scale.setScalar(R * 3.4); world.add(halo);
+
+      // ---- sao ----
+      {
+        const N = 1400, p = new Float32Array(N * 3), c = new Float32Array(N * 3);
+        const starCols = ["#ffffff", "#ffd6e8", "#d9ccff", "#c9f0ff", "#fff1c4"].map((h) => new THREE.Color(h));
+        for (let i = 0; i < N; i++) {
+          const d = new V3(rng() * 2 - 1, rng() * 2 - 1, rng() * 2 - 1).normalize().multiplyScalar(70 + rng() * 60);
+          d.toArray(p, i * 3); starCols[(rng() * starCols.length) | 0].toArray(c, i * 3);
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("color", new THREE.BufferAttribute(c, 3));
+        var stars = new THREE.Points(g, new THREE.PointsMaterial({ size: 1.3, map: glowTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+        scene.add(stars);
+      }
+
+      // ---- cây, hoa, đá ----
+      const lam = (c, extra = {}) => new THREE.MeshLambertMaterial({ color: c, flatShading: true, ...extra });
+      const near = (d, list, r) => list.some((x) => ang(x, d) < r);
+      const randDir = () => new V3(rng() * 2 - 1, rng() * 2 - 1, rng() * 2 - 1).normalize();
+      const treeSpots = [];
+      for (let k = 0; k < 900 && treeSpots.length < 80; k++) {
+        const d = randDir(), e = elev(d);
+        if (e < 0.016 || e > 0.12 || near(d, anchors, 0.27) || near(d, pathDirs, 0.07) || near(d, treeSpots.map((t) => t.d), 0.07)) continue;
+        treeSpots.push({ d, s: 0.75 + rng() * 0.6, round: rng() < 0.4 });
+      }
+      const coneG = new THREE.ConeGeometry(0.085, 0.24, 6); coneG.translate(0, 0.17, 0);
+      const ballG = new THREE.IcosahedronGeometry(0.1, 0); ballG.translate(0, 0.16, 0);
+      const trunkG = new THREE.CylinderGeometry(0.018, 0.024, 0.09, 5); trunkG.translate(0, 0.045, 0);
+      const cones = treeSpots.filter((t) => !t.round), balls = treeSpots.filter((t) => t.round);
+      const coneM = new THREE.InstancedMesh(coneG, lam(0xffffff), cones.length);
+      const ballM = new THREE.InstancedMesh(ballG, lam(0xffffff), balls.length);
+      const trunkM = new THREE.InstancedMesh(trunkG, lam(0xa7795a), treeSpots.length);
+      const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), s4 = new V3();
+      const setInst = (mesh, i, d, s, spin) => {
+        q4.setFromUnitVectors(UP, d); if (spin) q4.multiply(new THREE.Quaternion().setFromAxisAngle(UP, spin));
+        m4.compose(d.clone().multiplyScalar(surfR(d) - 0.01), q4, s4.setScalar(s)); mesh.setMatrixAt(i, m4);
+      };
+      const leafCols = ["#4fae78", "#6cc488", "#3f9a6e", "#8fd18a"], blossom = ["#ffb3cf", "#ffc9a8", "#f7a1c4"];
+      cones.forEach((t, i) => { setInst(coneM, i, t.d, t.s, rng() * 6); coneM.setColorAt(i, col.set(leafCols[(rng() * leafCols.length) | 0])); });
+      balls.forEach((t, i) => { setInst(ballM, i, t.d, t.s, rng() * 6); ballM.setColorAt(i, col.set(rng() < 0.45 ? blossom[(rng() * 3) | 0] : leafCols[(rng() * 4) | 0])); });
+      treeSpots.forEach((t, i) => setInst(trunkM, i, t.d, t.s));
+      world.add(coneM, ballM, trunkM);
+
+      const flowerG = new THREE.IcosahedronGeometry(0.022, 0);
+      const flowers = [];
+      for (let k = 0; k < 600 && flowers.length < 90; k++) { const d = randDir(), e = elev(d); if (e > 0.02 && e < 0.1 && !near(d, anchors, 0.2)) flowers.push(d); }
+      const flowerM = new THREE.InstancedMesh(flowerG, lam(0xffffff), flowers.length);
+      const fCols = ["#ff8fb8", "#ffe07a", "#ffffff", "#c9a8ff"];
+      flowers.forEach((d, i) => { setInst(flowerM, i, d, 1); flowerM.setColorAt(i, col.set(fCols[i % 4])); });
+      world.add(flowerM);
+
+      const stoneG = new THREE.CylinderGeometry(0.025, 0.03, 0.016, 6);
+      const stoneM = new THREE.InstancedMesh(stoneG, lam(0xfff6ef), pathDirs.length);
+      pathDirs.forEach((d, i) => {
+        q4.setFromUnitVectors(UP, d);
+        m4.compose(d.clone().multiplyScalar(Math.max(surfR(d), R * 1.008) + 0.004), q4, s4.setScalar(0.8 + (i % 3) * 0.15)); stoneM.setMatrixAt(i, m4);
+      });
+      world.add(stoneM);
+
+      // ---- hình trái tim 3D ----
+      const hs = new THREE.Shape();
+      hs.moveTo(0, -12); hs.bezierCurveTo(-14, -2, -14, 10, -7, 12); hs.bezierCurveTo(-3, 13, 0, 10, 0, 7);
+      hs.bezierCurveTo(0, 10, 3, 13, 7, 12); hs.bezierCurveTo(14, 10, 14, -2, 0, -12);
+      const heartG = new THREE.ExtrudeGeometry(hs, { depth: 5, bevelEnabled: true, bevelSize: 2, bevelThickness: 2, bevelSegments: 1, curveSegments: 5 });
+      heartG.center(); heartG.scale(1 / 26, 1 / 26, 1 / 26);
+
+      // ---- điểm chạm ----
+      const pickables = [planet];
+      const labels = [];
+      const hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+      function addHit(group, key, r, y) {
+        const h = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), hitMat); h.position.y = y; h.userData.key = key;
+        group.add(h); pickables.push(h);
+      }
+      function addLabel(group, key, html, cls, y) {
+        const el = document.createElement("div");
+        const b = document.createElement("button");
+        b.className = cls; b.innerHTML = html; b.setAttribute("aria-label", byKey[key].name);
+        el.appendChild(b); el.className = "lbl";
+        el.addEventListener("click", (e) => { e.stopPropagation(); go(key); });
+        el.addEventListener("pointerdown", (e) => e.stopPropagation());
+        const o = new CSS2DObject(el); o.position.y = y; group.add(o);
+        labels.push({ el, dir: dirs[key] });
+      }
+
+      const flagG = new THREE.BufferGeometry();
+      flagG.setAttribute("position", new THREE.Float32BufferAttribute([0, 0.36, 0, 0.2, 0.31, 0.01, 0, 0.24, 0], 3)); flagG.computeVertexNormals();
+      const poleG = new THREE.CylinderGeometry(0.01, 0.012, 0.38, 5); poleG.translate(0, 0.19, 0);
+      const baseG = new THREE.CylinderGeometry(0.07, 0.085, 0.04, 7);
+      const flags = [];
+      story.forEach((s, i) => {
+        const g = new THREE.Group(), c = colorOf(i);
+        g.add(new THREE.Mesh(baseG, lam(0xfff3ea)), new THREE.Mesh(poleG, lam(0xffffff)));
+        const fl = new THREE.Mesh(flagG, lam(c, { side: THREE.DoubleSide, emissive: c, emissiveIntensity: 0.45 })); g.add(fl); flags.push(fl);
+        const knob = new THREE.Mesh(new THREE.IcosahedronGeometry(0.022, 0), lam(0xffd36e)); knob.position.y = 0.39; g.add(knob);
+        place(g, dirs["s" + i], rng() * 6); g.scale.setScalar(1.4);
+        addHit(g, "s" + i, 0.25, 0.22);
+        addLabel(g, "s" + i, `<span>${i + 1}</span>`, "pin", 0.5);
+        g.children.at(-1).element.firstChild.style.background = c;
+        world.add(g);
+      });
+
+      function house(key, roofC) {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.17, 0.2), lam(0xfff4ea, { emissive: 0x806a78, emissiveIntensity: 0.3 })); body.position.y = 0.085;
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.15, 4), lam(roofC)); roof.position.y = 0.245; roof.rotation.y = Math.PI / 4;
+        const door = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.09, 0.01), lam(0xb57d5c)); door.position.set(0, 0.045, 0.101);
+        const win = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.045, 0.01), lam(0xfff1a8, { emissive: 0xffd76e, emissiveIntensity: 0.6 })); win.position.set(0.065, 0.1, 0.101);
+        const chim = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.08, 0.035), lam(0xe6c6b8)); chim.position.set(-0.06, 0.28, 0.02);
+        const yard = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.03, 8), lam(0xe9f7d9));
+        g.add(yard, body, roof, door, win, chim);
+        place(g, dirs[key], faceView(dirs[key]) + 0.45); g.scale.setScalar(1.3);
+        addHit(g, key, 0.26, 0.15);
+        addLabel(g, key, `🏠 ${esc(byKey[key].name)}`, "tag", 0.46);
+        world.add(g);
+      }
+      house("groom", 0x7fa8e8); house("bride", 0xf29ab8);
+
+      // Lễ đường
+      const venue = new THREE.Group();
+      {
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.39, 0.06, 10), lam(0xfffaf4)); base.position.y = 0.03;
+        const step = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.31, 0.04, 10), lam(0xfde2ec)); step.position.y = 0.08;
+        venue.add(base, step);
+        const pillG = new THREE.CylinderGeometry(0.018, 0.022, 0.3, 6);
+        for (let k = 0; k < 8; k++) {
+          const a = (k / 8) * Math.PI * 2, p = new THREE.Mesh(pillG, lam(0xffffff)); p.position.set(Math.cos(a) * 0.25, 0.25, Math.sin(a) * 0.25); venue.add(p);
+          const bloom = new THREE.Mesh(flowerG, lam(k % 2 ? 0xff9cc2 : 0xffffff)); bloom.scale.setScalar(1.6); bloom.position.set(Math.cos(a) * 0.25, 0.4, Math.sin(a) * 0.25); venue.add(bloom);
+        }
+        const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 10), lam(0xfff1f6)); ring.position.y = 0.42;
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.26, 10), lam(0xffb5cf)); roof.position.y = 0.57;
+        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.12, 4), lam(0xffd36e)); tip.position.y = 0.74;
+        venue.add(ring, roof, tip);
+      }
+      const vHeart = new THREE.Mesh(heartG, new THREE.MeshLambertMaterial({ color: 0xff7fab, emissive: 0xff4f8f, emissiveIntensity: 0.9, flatShading: true }));
+      vHeart.scale.setScalar(0.17); vHeart.position.y = 0.9; venue.add(vHeart);
+      const vGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff8fbd, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      vGlow.position.y = 0.88; vGlow.scale.setScalar(0.9); venue.add(vGlow);
+      const vLight = new THREE.PointLight(0xff9cc6, 2.5, 1.6, 1.5); vLight.position.y = 0.7; venue.add(vLight);
+      place(venue, dirs.venue, rng() * 6);
+      addHit(venue, "venue", 0.42, 0.4);
+      addLabel(venue, "venue", "💒 Lễ cưới", "tag venue", 1.18);
+      world.add(venue);
+
+      // ---- mặt trăng trái tim ----
+      const moonPivot = new THREE.Group(); moonPivot.rotation.set(0.45, 0, 0.3); scene.add(moonPivot);
+      const moon = new THREE.Mesh(heartG, new THREE.MeshLambertMaterial({ color: 0xffb4cc, emissive: 0xff7fae, emissiveIntensity: 0.35, flatShading: true }));
+      moon.scale.setScalar(0.5); moon.position.set(R * 1.85, 0, 0); moonPivot.add(moon);
+      const moonGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9cc6, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending }));
+      moonGlow.scale.setScalar(1.5); moon.add(moonGlow);
+
+      // ---- mây ----
+      const clouds = [];
+      const puffG = new THREE.IcosahedronGeometry(1, 0), cloudMat = lam(0xffffff, { transparent: true, opacity: 0.95 });
+      for (let k = 0; k < 7; k++) {
+        const pivot = new THREE.Group(); pivot.quaternion.setFromUnitVectors(UP, randDir());
+        const c = new THREE.Group();
+        const n = 3 + ((rng() * 2) | 0);
+        for (let j = 0; j < n; j++) {
+          const p = new THREE.Mesh(puffG, cloudMat); const s = 0.08 + rng() * 0.07;
+          p.scale.set(s * 1.3, s, s); p.position.set((j - n / 2) * 0.11, rng() * 0.04, (rng() - 0.5) * 0.08); c.add(p);
+        }
+        const r = R * (1.3 + rng() * 0.12), a = rng() * 6.28;
+        c.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); c.lookAt(0, 0, 0);
+        pivot.add(c); world.add(pivot); clouds.push({ pivot, speed: (0.03 + rng() * 0.05) * (rng() < 0.5 ? -1 : 1) });
+      }
+
+      // ---- hạt: pháo hoa & tim ----
+      const PN = 900;
+      const pPos = new Float32Array(PN * 3).fill(9999), pCol = new Float32Array(PN * 3);
+      const pVel = Array.from({ length: PN }, () => new V3()), pLife = new Float32Array(PN), pMax = new Float32Array(PN).fill(1), pBase = Array.from({ length: PN }, () => new THREE.Color());
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute("color", new THREE.BufferAttribute(pCol, 3));
+      const sparks = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.09, map: glowTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      sparks.frustumCulled = false; scene.add(sparks);
+      let pNext = 0;
+      const fwCols = ["#ff8fb8", "#ffd36e", "#b59af5", "#8fe3ff", "#ffffff"];
+      function firework(center, c) {
+        for (let k = 0; k < 110; k++) {
+          const i = pNext; pNext = (pNext + 1) % PN;
+          center.toArray(pPos, i * 3);
+          pVel[i].copy(randDir()).multiplyScalar(0.7 + rng() * 0.5);
+          pMax[i] = pLife[i] = 1.3 + rng() * 0.7; pBase[i].set(rng() < 0.2 ? "#ffffff" : c);
+        }
+      }
+      const hearts = [];
+      const heartCols = [0xff7fab, 0xffb3cf, 0xff5c93, 0xffd1e0];
+      function heartBurst(origin, up, right) {
+        for (let k = 0; k < 26; k++) {
+          const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: heartTex, color: heartCols[k % 4], transparent: true, depthWrite: false }));
+          sp.position.copy(origin); const s = 0.08 + rng() * 0.1; sp.scale.setScalar(s); scene.add(sp);
+          const vel = up.clone().multiplyScalar(0.45 + rng() * 0.6).addScaledVector(right, (rng() - 0.5) * 0.9);
+          hearts.push({ sp, vel, life: 2.2 + rng(), max: 3.2, s, ph: rng() * 6 });
+        }
+      }
+      function celebrate() {
+        const o = new V3().setFromMatrixPosition(venue.matrixWorld);
+        const up = new V3().setFromMatrixColumn(camera.matrixWorld, 1).normalize();
+        const right = new V3().setFromMatrixColumn(camera.matrixWorld, 0).normalize();
+        heartBurst(o.clone().addScaledVector(up, 0.3), up, right);
+        for (let k = 0; k < 4; k++) setTimeout(() => {
+          firework(o.clone().addScaledVector(up, 0.75 + rng() * 0.55).addScaledVector(right, (rng() - 0.5) * 1.6), fwCols[k % fwCols.length]);
+        }, k * 320);
+      }
+
+      // ---- camera & điều khiển ----
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
+      controls.rotateSpeed = 0.7; controls.autoRotateSpeed = 0.7;
+      let homeDist = 9, minD = R + 1.5;
+      const ORIGIN = new V3();
+      function layout() {
+        const w = innerWidth, h = innerHeight, a = w / h;
+        camera.aspect = a; camera.fov = a < 1 ? 52 : 40;
+        const vh = THREE.MathUtils.degToRad(camera.fov / 2), hh = Math.atan(Math.tan(vh) * a);
+        homeDist = (R * (a < 1 ? 1.18 : 1.32)) / Math.sin(Math.min(vh, hh) * 0.92);
+        controls.minDistance = minD; controls.maxDistance = homeDist * 1.5;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h); labelR.setSize(w, h);
+      }
+      layout();
+      addEventListener("resize", layout);
+
+      const homeDir = dirs.s0 ? dirs.s0.clone().lerp(dirs.venue, 0.25).add(new V3(0, 0.35, 0)).normalize() : dirs.venue.clone();
+      const startDir = homeDir.clone().applyAxisAngle(UP, -2.2).add(new V3(0, 0.6, 0)).normalize();
+      camera.position.copy(startDir).multiplyScalar(homeDist * 5);
+      camera.lookAt(0, 0, 0);
+
+      let fly = null, lastInteract = performance.now(), introT = 0, introDone = false;
+      const INTRO = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.6 : 3.2;
+      controls.enabled = false;
+      controls.addEventListener("start", () => { lastInteract = performance.now(); fly = null; });
+      controls.addEventListener("end", () => (lastInteract = performance.now()));
+
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      let hold = 0;
+      function flyTo(camPos, tgt, done, dur) {
+        const from = camera.position.clone(), fromDir = from.clone().normalize(), toDir = camPos.clone().normalize();
+        const q = new THREE.Quaternion().setFromUnitVectors(fromDir, toDir);
+        fly = { fromDir, q, d0: from.length(), d1: camPos.length(), t0: controls.target.clone(), t1: tgt.clone(), t: 0, dur: dur ?? 1 + ang(fromDir, toDir) * 0.45, done };
+        controls.minDistance = 0.8;
+      }
+      // Góc nhìn 3/4 tới một vật trên bề mặt: camera đứng lệch khỏi pháp tuyến một góc beta
+      function pose(key, beta, dist, lift) {
+        const n = dirs[key];
+        const up = UP.clone().addScaledVector(n, -UP.dot(n));
+        if (up.lengthSq() < 0.01) up.set(1, 0, 0).addScaledVector(n, -n.x);
+        up.normalize();
+        const tgt = n.clone().multiplyScalar(surfR(n) + lift);
+        const off = n.clone().multiplyScalar(Math.cos(beta)).addScaledVector(up, -Math.sin(beta)).normalize();
+        const portrait = innerWidth < innerHeight, d = dist * (portrait ? 1.3 : 1);
+        const cam = tgt.clone().addScaledVector(off, d);
+        if (portrait) { // đẩy vật lên nửa trên màn hình (thẻ nằm ở dưới)
+          const su = n.clone().addScaledVector(off, -n.dot(off)).normalize();
+          tgt.addScaledVector(su, -d * 0.2); cam.addScaledVector(su, -d * 0.2);
+        }
+        return [cam, tgt];
+      }
+      function finishIntro() {
+        if (introDone) return;
+        introDone = true; introT = INTRO;
+        camera.position.copy(homeDir).multiplyScalar(homeDist);
+        controls.enabled = true; controls.update();
+        $("#intro").classList.add("gone"); $("#brand").classList.add("on"); $("#hint").classList.add("on"); document.body.classList.remove("intro");
+        lastInteract = performance.now();
+        const h = location.hash.slice(1);
+        if (h === "venue") focus("venue");
+        else if (h === "fx") focus("venue", true);
+        else if (h === "invite") openInvite();
+        else if (/^s\d+$/.test(h) || h === "groom" || h === "bride") focus(h);
+      }
+      function focus(key, noInvite) {
+        const it = byKey[key]; if (!it || !dirs[key]) return;
+        if (!introDone) finishIntro();
+        closeCard(); lastInteract = performance.now();
+        if (key === "venue") {
+          const [c, g] = pose("venue", 0.95, 3.4, 0.5);
+          flyTo(c, g, () => { hold = performance.now() + (noInvite ? 8000 : 1900); celebrate(); if (!noInvite) setTimeout(() => { if (!fly) openInvite(); }, 1600); });
+        } else {
+          openCard(key); $("#card").hidden = true;
+          const [c, g] = pose(key, 0.95, it.kind === "house" ? 2.1 : 2.3, 0.3);
+          flyTo(c, g, () => openCard(key));
+        }
+      }
+      api = { focus, skipIntro: finishIntro };
+      if (/debug/.test(location.hash)) window.__planet = { // chỉ để kiểm thử
+        screen: (key) => { const p = dirs[key].clone().multiplyScalar(surfR(dirs[key]) + 0.15).project(camera); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; },
+      };
+
+      // ---- chạm / click lên vật thể ----
+      const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+      function pick(x, y) {
+        ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
+        ray.setFromCamera(ndc, camera);
+        const hit = ray.intersectObjects(pickables, false)[0];
+        return hit?.object.userData.key || null;
+      }
+      const el = renderer.domElement;
+      let down = null, pointers = 0;
+      el.addEventListener("pointerdown", (e) => {
+        pointers++; if (!introDone) finishIntro();
+        down = pointers === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
+      });
+      const up = (e) => {
+        pointers = Math.max(0, pointers - 1);
+        if (!down) return;
+        const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+        if (moved < 8 && dt < 600) { const k = pick(e.clientX, e.clientY); if (k) focus(k); }
+      };
+      el.addEventListener("pointerup", up);
+      el.addEventListener("pointercancel", () => { pointers = 0; down = null; });
+      let hoverQ = false;
+      el.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse" || hoverQ || e.buttons) return; hoverQ = true;
+        requestAnimationFrame(() => { hoverQ = false; el.style.cursor = pick(e.clientX, e.clientY) ? "pointer" : "grab"; });
+      });
+
+      // ---- vòng lặp ----
+      const clock = new THREE.Clock();
+      const camDir = new V3(), tmpV = new V3(), qI = new THREE.Quaternion();
+      renderer.setAnimationLoop(() => {
+        const raw = Math.min(clock.getDelta(), 1), dt = Math.min(raw, 0.05), t = clock.elapsedTime;
+
+        if (!introDone) {
+          introT += raw;
+          const k = ease(Math.min(1, introT / INTRO));
+          const q = new THREE.Quaternion().setFromUnitVectors(startDir, homeDir);
+          camera.position.copy(startDir).applyQuaternion(qI.identity().slerp(q, k)).multiplyScalar(lerp(homeDist * 5, homeDist, k));
+          camera.lookAt(0, 0, 0);
+          if (introT >= INTRO) finishIntro();
+        } else if (fly) {
+          fly.t += raw;
+          const k = ease(Math.min(1, fly.t / fly.dur));
+          camera.position.copy(fly.fromDir).applyQuaternion(qI.identity().slerp(fly.q, k)).multiplyScalar(lerp(fly.d0, fly.d1, k));
+          controls.target.lerpVectors(fly.t0, fly.t1, k);
+          if (fly.t >= fly.dur) { const f = fly; fly = null; f.done?.(); }
+        }
+        const engaged = fly || !$("#card").hidden || !$("#invite").hidden || performance.now() < hold;
+        if (introDone && !engaged) { // trở về xoay quanh tâm hành tinh
+          const a = 1 - Math.exp(-raw * 2.5);
+          if (controls.target.lengthSq() > 1e-6) controls.target.lerp(ORIGIN, a);
+          controls.minDistance = lerp(controls.minDistance, minD, a);
+        }
+        const idle = introDone && !engaged && controls.target.lengthSq() < 0.01 && performance.now() - lastInteract > 4000;
+        controls.autoRotate = idle;
+        if (introDone) controls.update();
+
+        // hoạt cảnh
+        flags.forEach((f, i) => { // lá cờ luôn quay mặt về phía camera, phấp phới nhẹ
+          tmpV.copy(camera.position); f.parent.worldToLocal(tmpV);
+          f.rotation.y = Math.atan2(tmpV.x, tmpV.z) - 0.5 + Math.sin(t * 2.2 + i) * 0.3;
+        });
+        vHeart.rotation.y = t * 1.2; vHeart.position.y = 0.9 + Math.sin(t * 2) * 0.03;
+        vGlow.material.opacity = 0.65 + Math.sin(t * 3) * 0.25;
+        moonPivot.rotation.y = t * 0.18; moon.rotation.y = t * 0.6; moon.rotation.z = Math.sin(t) * 0.2;
+        clouds.forEach((c) => c.pivot.rotateY(c.speed * dt));
+        water.rotation.y = t * 0.02;
+        stars.rotation.y = t * 0.004;
+
+        // pháo hoa
+        let alive = false;
+        for (let i = 0; i < PN; i++) {
+          if (pLife[i] <= 0) continue;
+          alive = true; pLife[i] -= dt;
+          const j = i * 3;
+          if (pLife[i] <= 0) { pPos[j] = 9999; pCol[j] = pCol[j + 1] = pCol[j + 2] = 0; continue; }
+          const vv = pVel[i]; vv.multiplyScalar(Math.exp(-dt * 1.8));
+          const g = new V3(pPos[j], pPos[j + 1], pPos[j + 2]).normalize().multiplyScalar(-0.35 * dt); vv.add(g);
+          pPos[j] += vv.x * dt; pPos[j + 1] += vv.y * dt; pPos[j + 2] += vv.z * dt;
+          const f = Math.pow(pLife[i] / pMax[i], 1.4), b = pBase[i];
+          pCol[j] = b.r * f; pCol[j + 1] = b.g * f; pCol[j + 2] = b.b * f;
+        }
+        if (alive || sparks.userData.dirty) { pGeo.attributes.position.needsUpdate = true; pGeo.attributes.color.needsUpdate = true; sparks.userData.dirty = alive; }
+        for (let i = hearts.length - 1; i >= 0; i--) {
+          const h = hearts[i]; h.life -= dt;
+          if (h.life <= 0) { scene.remove(h.sp); h.sp.material.dispose(); hearts.splice(i, 1); continue; }
+          h.sp.position.addScaledVector(h.vel, dt); h.vel.multiplyScalar(Math.exp(-dt * 0.6));
+          h.sp.material.opacity = Math.min(1, h.life / 0.8);
+          h.sp.scale.setScalar(h.s * (1 + 0.12 * Math.sin(t * 6 + h.ph)));
+        }
+
+        // nhãn bị che phía sau hành tinh
+        camDir.copy(camera.position).normalize();
+        for (const L of labels) L.el.classList.toggle("off", L.dir.dot(camDir) < 0.18 || !introDone);
+
+        renderer.render(scene, camera);
+        labelR.render(scene, camera);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp cưới – Chuyến bay hôn nhân</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Be+Vietnam+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #1f3a5f; --sky: #e8f1f8; --accent: #e07a5f; --gold: #d4a373; --ink: #2b2d42; --muted: #8d99ae; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Be Vietnam Pro", sans-serif; color: var(--ink); min-height: 100vh;
+      background: linear-gradient(180deg, #bfd9ee 0%, #e8f1f8 55%, #fdf6ec 100%);
+      overflow-x: hidden; padding: 40px 16px 80px;
+    }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .script { font-family: "Great Vibes", cursive; }
+
+    /* Mây & máy bay */
+    .cloud { position: fixed; background: #fff; border-radius: 50px; opacity: .7; z-index: 0; animation: drift linear infinite; }
+    .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+    .cloud::before { width: 50%; height: 140%; left: 15%; top: -60%; }
+    .cloud::after { width: 35%; height: 110%; right: 15%; top: -40%; }
+    @keyframes drift { from { transform: translateX(110vw); } to { transform: translateX(-300px); } }
+    .plane-path { position: relative; height: 70px; max-width: 760px; margin: 0 auto 10px; z-index: 1; }
+    .plane-path svg { width: 100%; height: 100%; overflow: visible; }
+    .plane { position: absolute; top: 0; left: 0; font-size: 2rem; offset-path: path("M0,55 C200,-10 500,-10 740,40"); offset-rotate: auto 45deg; animation: fly 3.5s ease-in-out forwards; }
+    @keyframes fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+    header { text-align: center; position: relative; z-index: 1; margin-bottom: 24px; }
+    header p { letter-spacing: 6px; text-transform: uppercase; color: var(--navy); font-size: .8rem; }
+    header h1 { font-size: clamp(2.6rem, 9vw, 4.5rem); color: var(--navy); font-weight: 400; line-height: 1.2; }
+
+    /* Vé */
+    .ticket {
+      position: relative; z-index: 1; max-width: 760px; margin: 0 auto; display: flex;
+      background: #fff; border-radius: 20px; box-shadow: 0 20px 50px rgba(31,58,95,.2); overflow: hidden;
+      animation: slideIn .9s cubic-bezier(.2,.8,.2,1) .3s both;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(60px) rotate(-2deg); } }
+    .main { flex: 1; }
+    .t-head { background: var(--navy); color: #fff; padding: 16px 26px; display: flex; justify-content: space-between; align-items: center; }
+    .t-head b { letter-spacing: 3px; }
+    .t-head span { font-size: .8rem; opacity: .8; }
+    .t-body { padding: 24px 26px; }
+    .route { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 22px; }
+    .route .city b { display: block; font-size: 2.2rem; color: var(--navy); line-height: 1; }
+    .route .city span { font-size: .8rem; color: var(--muted); }
+    .route .city:last-child { text-align: right; }
+    .route .mid { flex: 1; text-align: center; color: var(--accent); border-bottom: 2px dashed #cfd8e3; position: relative; height: 2px; }
+    .route .mid i { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); font-style: normal; background: #fff; padding: 0 8px; font-size: 1.3rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; }
+    .field label { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+    .field b { font-size: 1rem; color: var(--ink); }
+    .field.wide { grid-column: span 3; }
+    .field.two { grid-column: span 2; }
+
+    .stub {
+      width: 220px; border-left: 3px dashed #cfd8e3; position: relative; padding: 24px 20px;
+      display: flex; flex-direction: column; justify-content: space-between; background: #fbfcfe;
+    }
+    .stub::before, .stub::after { content: ""; position: absolute; left: -15px; width: 28px; height: 28px; border-radius: 50%; background: #dfeaf4; }
+    .stub::before { top: -14px; } .stub::after { bottom: -14px; }
+    .barcode { height: 60px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px, var(--ink) 9px 10px, transparent 10px 13px); border-radius: 2px; }
+    .seat { text-align: center; }
+    .seat label { font-size: .7rem; color: var(--muted); letter-spacing: 2px; }
+    .seat b { display: block; font-size: 2.4rem; color: var(--accent); }
+
+    .btn { border: none; cursor: pointer; font: inherit; font-weight: 700; padding: 12px 18px; border-radius: 12px; background: var(--accent); color: #fff; transition: transform .2s, background .2s; width: 100%; }
+    .btn:hover { transform: translateY(-2px); background: #c9644a; }
+    .btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--navy); }
+
+    .stamp {
+      position: absolute; right: 230px; top: 50%; z-index: 3; pointer-events: none;
+      border: 4px solid #2a9d8f; color: #2a9d8f; padding: 8px 18px; border-radius: 10px;
+      font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 1.5rem; letter-spacing: 3px;
+      transform: translateY(-50%) rotate(-14deg) scale(3); opacity: 0; transition: transform .35s cubic-bezier(.3,1.6,.5,1), opacity .2s;
+    }
+    .stamp.on { transform: translateY(-50%) rotate(-14deg) scale(1); opacity: .85; }
+    .stamp.no { border-color: var(--accent); color: var(--accent); }
+
+    /* Lịch trình */
+    .itinerary { max-width: 760px; margin: 40px auto 0; position: relative; z-index: 1; }
+    .itinerary h2 { text-align: center; color: var(--navy); margin-bottom: 18px; font-size: 1.3rem; letter-spacing: 2px; text-transform: uppercase; }
+    .leg { background: #fff; border-radius: 16px; padding: 18px 22px; margin-bottom: 14px; display: flex; gap: 18px; align-items: center; box-shadow: 0 8px 24px rgba(31,58,95,.1); }
+    .leg .time { font-size: 1.4rem; color: var(--navy); min-width: 70px; }
+    .leg h3 { font-size: 1.05rem; } .leg p { color: var(--muted); font-size: .88rem; }
+    .leg a { margin-left: auto; color: var(--accent); text-decoration: none; font-weight: 600; white-space: nowrap; }
+
+    .rsvp-pop { display: none; gap: 8px; flex-direction: column; }
+    .rsvp-pop.show { display: flex; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 100px); background: var(--navy); color: #fff; padding: 10px 20px; border-radius: 30px; transition: transform .3s; z-index: 10; }
+    .toast.show { transform: translate(-50%, 0); }
+
+    @media (max-width: 640px) {
+      .ticket { flex-direction: column; }
+      .stub { width: auto; border-left: none; border-top: 3px dashed #cfd8e3; gap: 16px; }
+      .stub::before, .stub::after { top: -15px; left: auto; bottom: auto; }
+      .stub::before { left: -14px; } .stub::after { right: -14px; }
+      .stamp { right: 20px; top: 38%; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .field.wide, .field.two { grid-column: span 2; }
+      .route .city b { font-size: 1.6rem; }
+      .leg { flex-wrap: wrap; } .leg a { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="plane-path">
+    <svg viewBox="0 0 740 70" preserveAspectRatio="none"><path d="M0,55 C200,-10 500,-10 740,40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8" /></svg>
+    <span class="plane">✈️</span>
+  </div>
+
+  <header>
+    <p>Boarding pass · Chuyến bay hôn nhân</p>
+    <h1 class="script" id="names"></h1>
+  </header>
+
+  <div class="ticket">
+    <div class="main">
+      <div class="t-head"><b>WEDDING AIRLINES</b><span id="flight" class="mono"></span></div>
+      <div class="t-body">
+        <div class="route">
+          <div class="city"><b class="mono">SGL</b><span>Độc thân</span></div>
+          <div class="mid"><i>❤️</i></div>
+          <div class="city"><b class="mono">HPY</b><span>Hạnh phúc</span></div>
+        </div>
+        <div class="grid">
+          <div class="field two"><label>Hành khách</label><b id="passenger">Quý khách</b></div>
+          <div class="field"><label>Hạng vé</label><b>VIP ✨</b></div>
+          <div class="field"><label>Ngày bay</label><b class="mono" id="f-date"></b></div>
+          <div class="field"><label>Lên máy bay</label><b class="mono" id="f-board"></b></div>
+          <div class="field"><label>Cất cánh</label><b class="mono" id="f-time"></b></div>
+          <div class="field wide"><label>Cửa ra máy bay</label><b id="f-gate"></b></div>
+        </div>
+      </div>
+    </div>
+    <div class="stub">
+      <div class="seat"><label>BÀN / SEAT</label><b class="mono" id="seat">—</b></div>
+      <div class="barcode"></div>
+      <div>
+        <button class="btn" id="checkin">Check-in ngay</button>
+        <div class="rsvp-pop" id="rsvp-pop">
+          <button class="btn" data-rsvp="yes">✈️ Tôi sẽ có mặt</button>
+          <button class="btn ghost" data-rsvp="no">Tiếc quá, lỡ chuyến</button>
+        </div>
+      </div>
+    </div>
+    <div class="stamp" id="stamp">CHECKED IN</div>
+  </div>
+
+  <section class="itinerary">
+    <h2>Lịch trình chuyến bay</h2>
+    <div id="legs"></div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../config.js"></script>
+  <script>
+    const W = window.WEDDING, $ = (s) => document.querySelector(s);
+    const qs = new URLSearchParams(location.search);
+    const pad = (n) => String(n).padStart(2, "0");
+    const d = new Date(W.weddingDate);
+    const board = new Date(d - 30 * 60000);
+
+    $("#names").textContent = `${W.groom.short} & ${W.bride.short}`;
+    $("#flight").textContent = `FLIGHT WD${pad(d.getDate())}${pad(d.getMonth() + 1)}`;
+    if (qs.get("to")) $("#passenger").textContent = qs.get("to");
+    if (qs.get("seat")) $("#seat").textContent = qs.get("seat");
+    $("#f-date").textContent = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+    $("#f-board").textContent = `${pad(board.getHours())}:${pad(board.getMinutes())}`;
+    $("#f-time").textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const party = W.events[W.events.length - 1];
+    $("#f-gate").textContent = `${party.place} — ${party.address}`;
+
+    $("#legs").innerHTML = W.events.map((e) => {
+      const t = (e.time.match(/\d{1,2}:\d{2}/) || [""])[0];
+      return `<div class="leg"><b class="time mono">${t}</b><div><h3>${e.name}</h3><p>${e.place} · ${e.address}</p></div><a href="${e.map}" target="_blank" rel="noopener">Chỉ đường →</a></div>`;
+    }).join("");
+
+    // Mây
+    for (let i = 0; i < 6; i++) {
+      const c = document.createElement("div");
+      c.className = "cloud";
+      const w = 80 + Math.random() * 120;
+      c.style.cssText = `width:${w}px;height:${w / 3}px;top:${Math.random() * 90}vh;animation-duration:${30 + Math.random() * 40}s;animation-delay:-${Math.random() * 40}s`;
+      document.body.prepend(c);
+    }
+
+    const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2500); };
+    $("#checkin").onclick = () => { $("#checkin").style.display = "none"; $("#rsvp-pop").classList.add("show"); };
+    document.querySelectorAll("[data-rsvp]").forEach((b) => b.onclick = () => {
+      const yes = b.dataset.rsvp === "yes";
+      const stamp = $("#stamp");
+      stamp.textContent = yes ? "CHECKED IN" : "MISSED";
+      stamp.classList.toggle("no", !yes);
+      stamp.classList.add("on");
+      $("#rsvp-pop").classList.remove("show");
+      localStorage.setItem("rsvp-boarding", JSON.stringify({ name: qs.get("to") || "", attend: yes, at: Date.now() }));
+      toast(yes ? "Check-in thành công! Hẹn gặp bạn trên chuyến bay 💕" : "Cảm ơn bạn đã báo, chúng mình sẽ nhớ bạn 💌");
+    });
+  </script>
+</body>
+</html>

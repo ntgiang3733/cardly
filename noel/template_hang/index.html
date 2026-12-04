@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dành riêng cho cậu 🎄</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101d30;color:#fff5e7;
+ font-family:Georgia,serif;display:flex;
+ justify-content:center;align-items:center;
+ min-height:100vh;padding:10px;
+}
+.phone{
+ width:100%;max-width:390px;height:min(720px,95dvh);
+ min-height:570px;position:relative;overflow:hidden;
+ background:linear-gradient(160deg,#102033,#1c3942 60%,#263e40);
+ border:1px solid #bda77d66;border-radius:22px;
+}
+.page{
+ display:none;position:absolute;inset:0;padding:35px 22px 28px;
+ flex-direction:column;align-items:center;justify-content:center;
+ gap:15px;text-align:center;
+}
+.page.active{display:flex;animation:appear .5s}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:none}
+}
+h2{font-size:34px;font-weight:normal;line-height:1.25;color:#f8e7c9;margin:0}
+p{font-size:14px;line-height:1.75;color:#e8e1d4;margin:0;max-width:310px}
+.gold{color:#eacb91}
+.tiny{font:10px Arial;color:#c1bcad}
+.eyebrow{font:10px Arial;letter-spacing:3px;color:#dfc18d}
+.btn{
+ border:1px solid #d7b77e;background:#e8cfaa;color:#27313a;
+ padding:12px 20px;border-radius:30px;font:bold 12px Arial;cursor:pointer;
+}
+.ghost{background:transparent;color:#f0dfc5}
+.gift{font-size:95px;cursor:pointer;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+.globe{
+ width:150px;height:150px;border:3px solid #dfd1b1;
+ border-radius:50%;background:linear-gradient(145deg,#9bb6ba55,#273e55);
+ display:flex;align-items:center;justify-content:center;font-size:60px;
+ cursor:pointer;box-shadow:0 0 25px #b8d7ee30;
+}
+.shake{animation:shaking .6s}
+@keyframes shaking{
+ 20%{transform:rotate(-16deg)}40%{transform:rotate(16deg)}
+ 60%{transform:rotate(-12deg)}80%{transform:rotate(8deg)}
+}
+.option{
+ width:100%;text-align:left;border:1px solid #a69a7e66;
+ background:#ffffff0b;color:#fff3dc;padding:12px;border-radius:13px;
+ cursor:pointer;font:12px Arial;line-height:1.5;
+}
+.option.selected{border-color:#e8c78f;background:#e8c78f20}
+.option strong{display:block;color:#f2d7a8;margin-bottom:3px}
+.runarea{position:relative;width:100%;height:60px}
+.yes{position:absolute;left:8%;top:8px}
+.no{
+ position:absolute;left:57%;top:8px;background:transparent;
+ color:#e7d8c0;border:1px solid #9b8f7c;border-radius:25px;
+ padding:11px 12px;font:11px Arial;white-space:nowrap;
+}
+.field{
+ width:100%;text-align:left;font:10px Arial;
+ letter-spacing:1px;color:#e6c995;
+}
+input{
+ display:block;width:100%;margin-top:5px;background:#ffffff10;
+ border:1px solid #cbb68b77;color:white;border-radius:9px;
+ padding:10px;font:13px Arial;outline:none;
+}
+input::placeholder{color:#c2bba9}
+.divider{width:55px;height:1px;background:#bfa77e}
+.footer{
+ position:absolute;bottom:10px;left:0;right:0;
+ font:9px Arial;letter-spacing:2px;color:#b8b5a9;
+}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.flake{
+ position:absolute;top:-15px;color:white;
+ animation:fall linear infinite;opacity:.8;
+}
+@keyframes fall{to{transform:translateY(750px) rotate(220deg)}}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="snow" id="snow"></div>
+
+<!-- TRANG 1 -->
+<section class="page active" id="p1">
+ <div class="eyebrow">DECEMBER · A LITTLE SURPRISE</div>
+ <div class="gold">✦　✧　✦</div>
+ <h2>Dành riêng<br><span class="gold">cho cậu.</span></h2>
+ <p>Có một món quà nhỏ đang đợi chủ nhân của nó...</p>
+ <div class="gift" onclick="go(2)">🎁</div>
+ <div style="font-size:66px;margin-top:-15px">🐱</div>
+ <p class="tiny">Psst... chạm vào hộp quà đi mà!</p>
+ <div class="divider"></div>
+ <div class="eyebrow">MADE WITH A LITTLE WARMTH</div>
+ <div class="footer">❄ MERRY CHRISTMAS ❄</div>
+</section>
+
+<!-- TRANG 2 -->
+<section class="page" id="p2">
+ <div class="eyebrow">A MESSAGE FOR YOU · 02</div>
+ <h2>Cậu biết không...</h2>
+ <p>Tớ không biết Giáng Sinh năm nay cậu mong chờ điều gì, nhưng tớ muốn góp một chút niềm vui nho nhỏ vào mùa đông của cậu.</p>
+ <p>Thật ra nói chuyện với cậu là một điều khá dễ thương trong những ngày bình thường của tớ.</p>
+ <p>Tớ không định làm điều gì quá to tát đâu. Chỉ là muốn có một dịp được gặp cậu, cùng ăn một món ngon, đi dạo một chút và tạo thêm một kỷ niệm đẹp.</p>
+ <div class="divider"></div>
+ <p class="gold">Giờ cậu giúp tớ một việc nhé!</p>
+ <div class="globe" id="globe" onclick="shake()">❄️🐱</div>
+ <h2 style="font-size:20px" id="count">Lắc quả cầu 3 lần!</h2>
+ <p class="tiny" id="mission">Chạm vào quả cầu tuyết để lắc nha ♡</p>
+ <div class="footer">❄ A LITTLE MAGIC FOR YOU ❄</div>
+</section>
+
+<!-- TRANG 3 -->
+<section class="page" id="p3">
+ <div class="eyebrow">THE LITTLE PLAN · 03</div>
+ <h2>Mình đi chơi nhé?</h2>
+ <p>Tớ có vài ý tưởng. Cậu thích buổi nào thì chọn buổi ấy nha ♡</p>
+ <div style="width:100%;display:flex;flex-direction:column;gap:9px">
+  <button class="option selected" data-c="1" onclick="select(1,this)">
+   <strong>🎄 01 · Christmas date</strong>
+   Đi ăn tối, ngắm phố lên đèn và chụp vài tấm ảnh Giáng Sinh.
+  </button>
+  <button class="option" data-c="2" onclick="select(2,this)">
+   <strong>☕ 02 · Cozy little date</strong>
+   Đi cà phê, ăn bánh ngọt và kể nhau nghe vài chuyện linh tinh.
+  </button>
+  <button class="option" data-c="3" onclick="select(3,this)">
+   <strong>🎠 03 · A little adventure</strong>
+   Đi dạo, khám phá một nơi mới rồi tìm món ngon để ăn.
+  </button>
+ </div>
+ <p class="tiny" id="hint">Chọn một buổi hẹn cậu thích nhất nhé.</p>
+ <div class="runarea" id="area">
+  <button class="btn yes" onclick="go(4)">Đồng ý ♡</button>
+  <button class="no" id="no">Không đồng ý 🥺</button>
+ </div>
+ <div class="footer">❄ PICK YOUR LITTLE ADVENTURE ❄</div>
+</section>
+
+<!-- TRANG 4 -->
+<section class="page" id="p4">
+ <div class="eyebrow">IT'S A DATE · 04</div>
+ <div style="font-size:38px">✨🎄✨</div>
+ <h2>Hẹn gặp cậu nhé!</h2>
+ <p>Tớ đã giữ một buổi thật xinh cho chúng mình.</p>
+ <div style="width:100%;background:#ffffff0d;border:1px solid #cbb68b66;border-radius:15px;padding:13px">
+  <div class="gold" style="font:10px Arial;letter-spacing:2px">OUR LITTLE CHRISTMAS DATE</div>
+  <div id="final" style="font-size:15px;margin:9px">🎄 Christmas date</div>
+  <div class="divider" style="margin:9px auto"></div>
+  <div class="field">NGÀY HẸN
+   <input id="date" type="date" value="2026-12-24">
+  </div>
+  <div class="field" style="margin-top:9px">THỜI GIAN
+   <input id="time" type="time" value="18:00">
+  </div>
+  <div class="field" style="margin-top:9px">ĐỊA ĐIỂM
+   <input id="place" type="text" placeholder="Địa điểm hẹn của chúng mình">
+  </div>
+ </div>
+ <p class="gold" style="font-style:italic;font-size:13px">Mong mùa đông này có thêm một kỷ niệm của chúng mình.</p>
+ <button class="btn" onclick="confirmDate()">Gửi lời xác nhận ♡</button>
+ <p class="tiny" id="msg">Tớ sẽ đợi câu trả lời của cậu!</p>
+ <button class="btn ghost" onclick="replay()">↺ Xem lại thiệp từ đầu</button>
+ <p class="tiny">Mở lại món quà nhỏ này một lần nữa nhé ♡</p>
+ <div class="footer">❄ MADE FOR ONE SPECIAL PERSON ❄</div>
+</section>
+</div>
+
+<script>
+let count=0,choice=1,attempts=0;
+const names={
+ 1:"🎄 Christmas date",
+ 2:"☕ Cozy little date",
+ 3:"🎠 A little adventure"
+};
+
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ if(n===4)document.getElementById('final').textContent=names[choice];
+}
+
+function shake(){
+ if(count>=3)return;
+ count++;
+ let globe=document.getElementById('globe');
+ globe.classList.remove('shake');
+ void globe.offsetWidth;
+ globe.classList.add('shake');
+ if(count<3){
+  document.getElementById('count').textContent=`Đã lắc ${count}/3 lần!`;
+  document.getElementById('mission').textContent='Thêm một chút phép màu nữa nào ❄️';
+ }else{
+  document.getElementById('count').textContent='Phép màu đã xuất hiện! ✨';
+  document.getElementById('mission').textContent='Mèo con đã mở đường cho cậu rồi ♡';
+  setTimeout(()=>go(3),900);
+ }
+}
+
+function select(n,btn){
+ choice=n;
+ document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));
+ btn.classList.add('selected');
+ document.getElementById('hint').textContent='Tớ ghi nhận lựa chọn của cậu rồi nè ♡';
+}
+
+function dodge(){
+ let area=document.getElementById('area');
+ let b=document.getElementById('no');
+ b.style.left=Math.random()*Math.max(0,area.clientWidth-b.offsetWidth)+'px';
+ b.style.top=Math.random()*Math.max(0,area.clientHeight-b.offsetHeight)+'px';
+ attempts++;
+ b.textContent=['Hông được đâu 😝','Bắt tớ đi!','Nút này hơi nhát 🥺'][attempts%3];
+}
+const no=document.getElementById('no');
+no.addEventListener('pointerenter',dodge);
+no.addEventListener('click',e=>{e.preventDefault();dodge()});
+no.addEventListener('touchstart',e=>{e.preventDefault();dodge()},{passive:false});
+
+function confirmDate(){
+ let d=document.getElementById('date').value;
+ let t=document.getElementById('time').value;
+ let l=document.getElementById('place').value.trim();
+ let msg=document.getElementById('msg');
+ if(!d||!t||!l){
+  msg.textContent='Điền đủ ngày, giờ và địa điểm nhé ♡';
+  return;
+ }
+ let date=new Date(d+'T12:00:00').toLocaleDateString('vi-VN');
+ let text=`Tớ đồng ý hẹn cậu nhé! ♡\n${names[choice]}\nNgày: ${date}\nGiờ: ${t}\nĐịa điểm: ${l}`;
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text)
+   .then(()=>msg.textContent='Đã sao chép lời xác nhận! Gửi cho tớ nhé 💌')
+   .catch(()=>msg.textContent=text);
+ }else msg.textContent=text;
+}
+
+function replay(){
+ count=0;choice=1;attempts=0;
+ document.getElementById('count').textContent='Lắc quả cầu 3 lần!';
+ document.getElementById('mission').textContent='Chạm vào quả cầu tuyết để lắc nha ♡';
+ document.getElementById('globe').textContent='❄️🐱';
+ document.getElementById('hint').textContent='Chọn một buổi hẹn cậu thích nhất nhé.';
+ document.getElementById('msg').textContent='Tớ sẽ đợi câu trả lời của cậu!';
+ no.textContent='Không đồng ý 🥺';
+ no.style.left='57%';no.style.top='8px';
+ document.querySelectorAll('.option').forEach(b=>{
+  b.classList.toggle('selected',b.dataset.c==='1');
+ });
+ go(1);
+}
+
+// Tuyết rơi
+for(let i=0;i<40;i++){
+ let f=document.createElement('span');
+ f.className='flake';
+ f.textContent=['❄','·','✧'][i%3];
+ f.style.left=Math.random()*100+'%';
+ f.style.animationDuration=5+Math.random()*9+'s';
+ f.style.animationDelay=-Math.random()*12+'s';
+ f.style.fontSize=9+Math.random()*12+'px';
+ document.getElementById('snow').appendChild(f);
+}
+</script>
+</body>
+</html>

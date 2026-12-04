@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 300">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefb5"/><stop offset="1" stop-color="#f6c66e"/></linearGradient>
+  <g id="c"><polygon points="0,-14 30,0 0,14 -30,0" fill="#3b2814"/><polygon points="0,-14 30,0 0,2 -30,0" fill="#4d3519"/><path d="M-16 4v10q16 9 32 0V4q-16 8-32 0z" fill="#2b1c0d"/><path d="M0 0q14 2 20 4v14" stroke="#e3a92f" stroke-width="2" fill="none"/><circle r="2.5" fill="#f6c94f"/></g></defs>
+  <rect width="240" height="300" fill="url(#sky)"/>
+  <circle cx="120" cy="250" r="96" fill="#fff0b8" opacity=".55"/><circle cx="120" cy="250" r="56" fill="#fff6d6"/>
+  <use xlink:href="#c" transform="translate(70 70) rotate(-25)"/>
+  <use xlink:href="#c" transform="translate(160 52) rotate(18) scale(.85)"/>
+  <use xlink:href="#c" transform="translate(122 128) rotate(-8) scale(1.15)"/>
+  <use xlink:href="#c" transform="translate(196 150) rotate(30) scale(.7)"/>
+  <use xlink:href="#c" transform="translate(48 170) rotate(12) scale(.75)"/>
+  <g fill="#fffaf0"><rect x="100" y="40" width="6" height="3" transform="rotate(30 100 40)"/><rect x="40" y="120" width="6" height="3" transform="rotate(-20 40 120)"/><rect x="200" y="100" width="6" height="3"/><circle cx="160" cy="200" r="2.4"/><circle cx="80" cy="220" r="2"/></g>
+  <g fill="#a8431c"><rect x="140" y="96" width="6" height="3" transform="rotate(50 140 96)"/><rect x="30" y="60" width="6" height="3"/><circle cx="210" cy="210" r="2.4"/></g>
+  <path d="M0 268q40-18 80-4t80 0 80-6V300H0z" fill="#8a5a1e"/>
+</svg>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp cưới – Bàn ảnh Polaroid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Be+Vietnam+Pro:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink: #3b2b22; --muted: #8b7564; --accent: #b5523b; --sage: #6f8a6a; --paper: #fdfaf3; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; }
+    body {
+      font-family: "Be Vietnam Pro", sans-serif; color: var(--ink); min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(40,20,8,.45) 100%),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px, rgba(255,255,255,.04) 9px 10px, transparent 10px 23px),
+        repeating-linear-gradient(90deg, transparent 0 180px, rgba(30,15,5,.28) 180px 182px, transparent 182px 360px),
+        linear-gradient(90deg, #a8703f, #b97f4c 20%, #a46b3b 45%, #bf8753 70%, #a56c3d);
+      background-attachment: fixed;
+    }
+    .hand { font-family: "Dancing Script", cursive; }
+
+    /* ---------- Thanh trên ---------- */
+    .bar { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 100000; display: flex; gap: 8px; align-items: center; width: max-content; max-width: calc(100% - 20px); }
+    .hint { background: rgba(253,250,243,.94); padding: 9px 16px; border-radius: 999px; font-size: .85rem; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,.25); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn { border: none; cursor: pointer; font: inherit; font-weight: 800; padding: 13px 24px; border-radius: 14px; color: #fff; background: var(--accent); box-shadow: 0 8px 18px rgba(181,82,59,.35); transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible, input:focus-visible, .pol:focus-visible { outline: 3px solid #f3c66b; outline-offset: 3px; }
+    .bar .btn { padding: 9px 16px; border-radius: 999px; font-size: .85rem; background: #3b2b22; box-shadow: 0 6px 18px rgba(0,0,0,.3); white-space: nowrap; }
+
+    /* ---------- Bàn & thiệp ---------- */
+    .desk { position: relative; min-height: 100vh; padding: 84px 16px 60px; }
+    .card {
+      position: relative; max-width: 470px; margin: 0 auto; background: var(--paper); padding: 46px 30px 32px; text-align: center;
+      border-radius: 4px; transform: rotate(-.6deg);
+      box-shadow: 0 2px 0 #efe7d6, 0 4px 0 #e4dac5, 0 22px 50px rgba(30,12,2,.45);
+      background-image: radial-gradient(rgba(139,117,100,.07) 1px, transparent 1px); background-size: 6px 6px;
+    }
+    .card::before { content: ""; position: absolute; inset: 12px; border: 1px solid #e6d9c3; pointer-events: none; }
+    .tape { position: absolute; top: -14px; width: 110px; height: 30px; background: rgba(214,178,140,.7); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    .tape.l { left: 18px; transform: rotate(-8deg); } .tape.r { right: 18px; transform: rotate(7deg); background: rgba(160,190,155,.7); }
+    .eyebrow { letter-spacing: 4px; text-transform: uppercase; font-size: .72rem; color: var(--muted); }
+    .guest { font-family: "Dancing Script", cursive; font-size: 1.7rem; color: var(--accent); font-weight: 700; margin: 4px 0 14px; }
+    h1 { font-family: "Dancing Script", cursive; font-size: clamp(2.6rem, 12vw, 3.8rem); line-height: 1.1; color: var(--ink); font-weight: 700; }
+    h1 .amp { color: var(--accent); }
+    .fulls { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.1rem; color: var(--muted); margin-top: 6px; }
+    .parents { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; font-size: .78rem; color: var(--muted); line-height: 1.45; }
+    .parents b { display: block; color: var(--ink); font-size: .9rem; }
+    .date { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0 4px; font-family: "Cormorant Garamond", serif; }
+    .date .side { border-top: 1px solid #cdbba0; border-bottom: 1px solid #cdbba0; padding: 6px 10px; font-size: .95rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); min-width: 92px; }
+    .date .day { font-size: 3.4rem; font-weight: 600; color: var(--accent); line-height: 1; }
+    .year { font-family: "Cormorant Garamond", serif; font-size: 1.2rem; letter-spacing: 6px; color: var(--muted); }
+    .divider { margin: 20px auto; color: #cdbba0; letter-spacing: 8px; }
+    .ev { text-align: left; padding: 14px 16px; margin-top: 12px; background: #fff; border: 1px dashed #d9c8ad; border-radius: 6px; }
+    .ev h3 { font-family: "Dancing Script", cursive; font-size: 1.6rem; color: var(--accent); line-height: 1.1; }
+    .ev p { font-size: .88rem; color: var(--muted); line-height: 1.55; margin-top: 2px; }
+    .ev p.t { color: var(--ink); font-weight: 600; }
+    .ev a { display: inline-block; margin-top: 6px; color: var(--sage); font-weight: 700; font-size: .85rem; text-decoration: none; }
+    .ev a:hover { text-decoration: underline; }
+    .rsvp { margin-top: 22px; }
+    .rsvp h3 { font-family: "Dancing Script", cursive; font-size: 1.8rem; margin-bottom: 8px; }
+    .rsvp input { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid #d9c8ad; border-radius: 8px; background: #fff; margin-bottom: 12px; color: var(--ink); }
+    .rsvp .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn.alt { background: transparent; color: var(--accent); border: 2px solid var(--accent); box-shadow: none; }
+    .thanks { font-family: "Dancing Script", cursive; font-size: 1.6rem; color: var(--accent); line-height: 1.3; }
+    .link { background: none; border: none; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; margin-top: 8px; font-size: .85rem; }
+
+    /* ---------- Polaroid ---------- */
+    .pol {
+      position: absolute; left: 0; top: 0; width: var(--pw); background: #fff; padding: 9px 9px 0; z-index: 10;
+      box-shadow: 0 6px 14px rgba(20,8,0,.35), 0 1px 2px rgba(0,0,0,.2); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+      transform: rotate(var(--r)) scale(1); transition: box-shadow .2s, transform .2s;
+    }
+    .pol img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: linear-gradient(135deg, #e9e1d3, #d8ccb8); pointer-events: none; filter: saturate(.92) contrast(1.03); }
+    .pol .cap { height: 38px; display: flex; align-items: center; justify-content: center; font-family: "Dancing Script", cursive; font-size: 1.12rem; font-weight: 700; color: #4a3a30; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+    .pol .cap small { font-family: "Be Vietnam Pro", sans-serif; font-size: .62rem; color: #a3907f; margin-left: 6px; font-weight: 600; }
+    .pol.lift { cursor: grabbing; transform: rotate(calc(var(--r) * .4)) scale(1.06); box-shadow: 0 22px 40px rgba(20,8,0,.45); transition: box-shadow .2s, transform .2s; }
+    .desk.moving .pol { transition: left .9s cubic-bezier(.2,.8,.2,1), top .9s cubic-bezier(.2,.8,.2,1), transform .9s ease, box-shadow .2s; }
+    .pol .pin { position: absolute; top: -9px; left: 50%; width: 46px; height: 18px; transform: translateX(-50%) rotate(-3deg); background: rgba(240,220,170,.75); }
+
+    @media (max-width: 420px) {
+      .card { padding: 42px 20px 28px; }
+      .date .side { min-width: 76px; font-size: .82rem; letter-spacing: 1px; }
+      .hint { font-size: .78rem; padding: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <span class="hint" id="hint" aria-live="polite">👆 Kéo ảnh ra để tìm thiệp mời</span>
+    <button class="btn" id="tidy" type="button">🧹 Dọn bàn</button>
+  </div>
+
+  <main class="desk" id="desk">
+    <article class="card" id="card">
+      <span class="tape l"></span><span class="tape r"></span>
+      <p class="eyebrow">Trân trọng kính mời</p>
+      <p class="guest" id="guest">bạn</p>
+      <p class="eyebrow">đến dự lễ thành hôn của</p>
+      <h1 id="names" style="margin-top:8px"></h1>
+      <p class="fulls" id="fulls"></p>
+      <div class="parents">
+        <div><b>Nhà trai</b><span id="gpar"></span></div>
+        <div><b>Nhà gái</b><span id="bpar"></span></div>
+      </div>
+      <div class="date">
+        <div class="side" id="wd"></div>
+        <div class="day" id="day"></div>
+        <div class="side" id="mon"></div>
+      </div>
+      <p class="year" id="year"></p>
+      <div class="divider">✦ ✦ ✦</div>
+      <div id="evs"></div>
+      <section class="rsvp" id="rsvp">
+        <h3>Bạn sẽ đến chứ?</h3>
+        <div id="rsvpBody">
+          <input id="rname" placeholder="Tên của bạn" maxlength="60" aria-label="Tên của bạn" />
+          <div class="row">
+            <button class="btn" data-a="yes" type="button">Mình sẽ đến 🥂</button>
+            <button class="btn alt" data-a="no" type="button">Tiếc quá 😢</button>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script src="../config.js"></script>
+  <script>
+    const W = window.WEDDING, $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const KEY = "rsvp-polaroid";
+    const guest = (new URLSearchParams(location.search).get("to") || "").trim();
+    const guestName = guest || "Quý khách";
+    const date = new Date(W.weddingDate);
+    const pad = (n) => String(n).padStart(2, "0");
+    const WD = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+    const desk = $("#desk"), card = $("#card");
+
+    // ---- Thiệp ----
+    document.title = `Thiệp cưới ${W.groom.short} & ${W.bride.short} – Bàn ảnh Polaroid`;
+    $("#guest").textContent = guestName;
+    $("#names").innerHTML = `${esc(W.groom.short)} <span class="amp">&amp;</span> ${esc(W.bride.short)}`;
+    $("#fulls").textContent = `${W.groom.full} · ${W.bride.full}`;
+    $("#gpar").textContent = W.groom.parents || "";
+    $("#bpar").textContent = W.bride.parents || "";
+    $("#wd").textContent = WD[date.getDay()];
+    $("#day").textContent = pad(date.getDate());
+    $("#mon").textContent = `Tháng ${pad(date.getMonth() + 1)}`;
+    $("#year").textContent = `${date.getFullYear()} · ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    $("#rname").value = guest;
+    $("#evs").innerHTML = (W.events || []).map((e) => `
+      <div class="ev">
+        <h3>${esc(e.name)}</h3>
+        <p class="t">🕰️ ${esc(e.time)}</p>
+        ${e.lunar ? `<p>${esc(e.lunar)}</p>` : ""}
+        <p>📍 ${esc(e.place)}<br />${esc(e.address)}</p>
+        ${e.map ? `<a href="${esc(e.map)}" target="_blank" rel="noopener">Xem bản đồ →</a>` : ""}
+      </div>`).join("");
+
+    // ---- RSVP ----
+    function thanks(r) {
+      $("#rsvpBody").innerHTML = `<p class="thanks">${r.attend
+        ? `Cảm ơn ${esc(r.name || guestName)}! Hẹn gặp bạn ở tiệc cưới nhé 💕`
+        : `Cảm ơn ${esc(r.name || guestName)} đã báo, tụi mình sẽ nhớ bạn 💌`}</p>
+        <button class="link" id="redo" type="button">Đổi ý</button>`;
+      $("#redo").onclick = () => { localStorage.removeItem(KEY); location.reload(); };
+    }
+    $("#rsvp").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-a]"); if (!b) return;
+      const r = { name: $("#rname").value.trim() || guest, attend: b.dataset.a === "yes", at: Date.now() };
+      localStorage.setItem(KEY, JSON.stringify(r));
+      thanks(r);
+    });
+    try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) thanks(saved); } catch (_) {}
+
+    // ---- Ảnh polaroid ----
+    const coupleCap = `${W.groom.short} ♥ ${W.bride.short}`;
+    const photos = [
+      ...(W.story || []).filter((s) => s.img).map((s) => ({ src: s.img, cap: s.title, sub: s.date })),
+      ...(W.gallery || []).map((src, i) => ({ src, cap: i % 3 === 0 ? coupleCap : ["♥", "✿", "☺", "xoxo"][i % 4], sub: "" })),
+    ];
+    const rand = (a, b) => a + Math.random() * (b - a);
+    // xáo trộn để ảnh story nằm lẫn trong chồng
+    for (let i = photos.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [photos[i], photos[j]] = [photos[j], photos[i]]; }
+
+    let z = 10;
+    const els = photos.map((p) => {
+      const el = document.createElement("figure");
+      el.className = "pol"; el.tabIndex = 0;
+      el.setAttribute("aria-label", `Ảnh: ${p.cap}`);
+      el.style.setProperty("--r", `${rand(-16, 16).toFixed(1)}deg`);
+      el.style.zIndex = ++z;
+      el.innerHTML = `${Math.random() < .35 ? '<span class="pin"></span>' : ""}<img src="${esc(p.src)}" alt="" draggable="false" loading="eager" /><figcaption class="cap">${esc(p.cap)}${p.sub ? `<small>${esc(p.sub)}</small>` : ""}</figcaption>`;
+      desk.appendChild(el);
+      return el;
+    });
+
+    const pw = () => Math.round(Math.min(190, Math.max(128, window.innerWidth * .36)));
+    const place = (el, x, y) => { el.style.left = `${Math.round(x)}px`; el.style.top = `${Math.round(y)}px`; };
+
+    function scatter() {
+      const w = pw(); desk.style.setProperty("--pw", `${w}px`);
+      const h = w + 38, cl = card.offsetLeft, ct = card.offsetTop, cw = card.offsetWidth, ch = card.offsetHeight;
+      const rows = Math.max(1, Math.ceil(els.length / 2));
+      els.forEach((el, i) => {
+        // trải đều theo chiều cao thiệp, lệch trái/phải xen kẽ để phủ kín
+        const band = (ch - h) / rows, row = Math.floor(i / 2);
+        const y = ct + band * row + rand(-band * .3, band * .6);
+        const side = i % 2 ? 1 : -1;
+        const x = cl + cw / 2 - w / 2 + side * rand(cw * .05, Math.max(cw * .05, cw / 2 - w / 2 + 20));
+        place(el, Math.max(-w * .2, Math.min(desk.clientWidth - w * .8, x)), Math.max(ct - 30, y));
+      });
+      tidied = false;
+    }
+
+    // ---- Kéo thả ----
+    let moved = 0, tidied = false;
+    const updateHint = () => {
+      $("#hint").textContent = tidied ? "💌 Thiệp mời của bạn đây!" : moved >= 3 ? "💌 Thiệp mời ở ngay bên dưới…" : "👆 Kéo ảnh ra để tìm thiệp mời";
+      $("#tidy").textContent = tidied ? "🎲 Bày lại" : "🧹 Dọn bàn";
+    };
+    els.forEach((el) => {
+      let sx, sy, ox, oy, counted = false;
+      el.addEventListener("pointerdown", (e) => {
+        if (e.button > 0) return;
+        desk.classList.remove("moving");
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        el.style.zIndex = ++z; el.classList.add("lift");
+        sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop;
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!el.classList.contains("lift")) return;
+        place(el, ox + e.clientX - sx, oy + e.clientY - sy);
+        if (!counted && Math.hypot(e.clientX - sx, e.clientY - sy) > 30) { counted = true; moved++; updateHint(); }
+      });
+      const drop = () => { if (!el.classList.contains("lift")) return; el.classList.remove("lift"); el.style.setProperty("--r", `${rand(-12, 12).toFixed(1)}deg`); };
+      el.addEventListener("pointerup", drop);
+      el.addEventListener("pointercancel", drop);
+      el.addEventListener("keydown", (e) => {
+        const d = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
+        if (!d) return; e.preventDefault(); el.style.zIndex = ++z; place(el, el.offsetLeft + d[0], el.offsetTop + d[1]);
+      });
+    });
+
+    // ---- Dọn bàn: đẩy ảnh ra mép ----
+    function tidy() {
+      const w = pw(), h = w + 38, dw = desk.clientWidth, ch = card.offsetHeight, ct = card.offsetTop;
+      const margin = card.offsetLeft;               // khoảng trống hai bên thiệp
+      const fits = margin >= w + 24;                // desktop: xếp gọn vào lề
+      const left = els.filter((_, i) => i % 2 === 0), right = els.filter((_, i) => i % 2);
+      desk.classList.add("moving");
+      [[left, -1], [right, 1]].forEach(([list, side]) => {
+        const span = Math.max(ch - h * .6, h);
+        list.forEach((el, k) => {
+          const y = ct - 40 + (list.length > 1 ? (span * k) / (list.length - 1) : 0) + rand(-12, 12);
+          let x;
+          if (fits) x = side < 0 ? rand(12, margin - w - 12) : dw - w - rand(12, margin - w - 12);
+          else x = side < 0 ? -w * .78 + rand(-4, 4) : dw - w * .22 + rand(-4, 4); // mobile: giấu bớt ra ngoài mép
+          el.style.setProperty("--r", `${(side * rand(4, 14)).toFixed(1)}deg`);
+          place(el, x, y);
+        });
+      });
+      tidied = true; updateHint();
+      setTimeout(() => desk.classList.remove("moving"), 1000);
+    }
+
+    $("#tidy").onclick = () => {
+      if (tidied) { desk.classList.add("moving"); scatter(); moved = 0; updateHint(); setTimeout(() => desk.classList.remove("moving"), 1000); }
+      else { tidy(); card.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    };
+
+    let lastW = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === lastW) return; lastW = window.innerWidth;
+      tidied ? tidy() : scatter();
+    });
+    scatter(); updateHint();
+  </script>
+</body>
+</html>

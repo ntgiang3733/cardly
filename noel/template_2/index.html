@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a1020">
+<title>Bạn có một lá thư Giáng sinh ✉️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Patrick+Hand&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<main class="app" id="app">
+  <header class="top">
+    <p class="eyebrow">Bạn có một lá thư</p>
+    <h1 class="title">Merry Christmas</h1>
+  </header>
+
+  <section class="stage">
+    <div class="envelope" id="envelope" role="button" aria-label="Mở thư">
+      <div class="env-back"></div>
+      <div class="letter"><div class="letter-peek">Merry<br>Christmas</div></div>
+      <div class="env-pocket">
+        <div class="env-to">Gửi: <span data-k="to"></span></div>
+      </div>
+      <div class="env-flap"></div>
+      <div class="seal" aria-hidden="true"><span>❄</span></div>
+    </div>
+    <p class="hint" id="hint">Chạm vào con dấu sáp để mở thư</p>
+  </section>
+
+  <article class="paper" id="paper" aria-live="polite">
+    <svg class="holly" viewBox="0 0 64 48" aria-hidden="true">
+      <path d="M30 26c-6-10-18-12-26-8 6 2 6 8 2 10 8 4 18 2 24-2z" fill="#1f6b3d"/>
+      <path d="M34 26c6-10 18-12 26-8-6 2-6 8-2 10-8 4-18 2-24-2z" fill="#2e8b57"/>
+      <circle cx="28" cy="28" r="5" fill="#c8102e"/><circle cx="36" cy="28" r="5" fill="#e0314a"/><circle cx="32" cy="21" r="5" fill="#b3122a"/>
+    </svg>
+    <div class="paper-inner">
+      <p class="greet">Thân gửi <span data-k="to"></span>,</p>
+      <p class="msg" id="msg"></p>
+      <p class="sign">— <span data-k="from"></span> —</p>
+      <h2 class="paper-title">Merry Christmas</h2>
+      <button class="again" id="again" type="button">↺ Gấp thư lại</button>
+    </div>
+  </article>
+</main>
+
+<script src="xmas-kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

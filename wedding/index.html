@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ sưu tập thiệp cưới online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --rose: #c97b84; --rose-d: #a85862; --ink: #3a3030; --muted: #8a7a76; --bg: #fbf7f2; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Be Vietnam Pro", sans-serif; background: var(--bg); color: var(--ink); padding: 48px 20px 80px; }
+    header { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+    h1 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: clamp(3rem, 9vw, 4.2rem); color: var(--rose-d); line-height: 1.1; }
+    header p { color: var(--muted); margin-top: 6px; }
+    code { background: #f4ece6; padding: 2px 6px; border-radius: 6px; color: var(--rose-d); font-size: .9em; }
+
+    .tools { max-width: 1100px; margin: 0 auto 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+    .tools input { font: inherit; padding: 10px 14px; border: 1px solid #e6d8d2; border-radius: 12px; min-width: 240px; background: #fff; }
+    .tools input:focus { outline: 2px solid var(--rose); border-color: transparent; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .chip { border: 1px solid #e6d8d2; background: #fff; padding: 7px 14px; border-radius: 20px; cursor: pointer; font: inherit; font-size: .88rem; color: var(--ink); }
+    .chip.on { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+    .grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+    .card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 26px rgba(90,50,50,.09); display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 14px 34px rgba(90,50,50,.15); }
+    .thumb { height: 120px; display: grid; place-items: center; font-size: 3rem; position: relative; text-decoration: none; }
+    .thumb .no { position: absolute; top: 10px; left: 12px; font-size: .78rem; font-weight: 700; color: rgba(0,0,0,.4); }
+    .info { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+    .info h2 { font-size: 1.05rem; }
+    .info h2 a { color: inherit; text-decoration: none; }
+    .info p { color: var(--muted); font-size: .88rem; margin: 4px 0 12px; flex: 1; }
+    .tag { display: inline-block; font-size: .72rem; padding: 2px 8px; border-radius: 10px; background: #f4ece6; color: var(--rose-d); margin-right: 4px; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; }
+    .actions a, .actions button { flex: 1; text-align: center; font: inherit; font-size: .85rem; font-weight: 600; padding: 8px; border-radius: 10px; cursor: pointer; text-decoration: none; }
+    .actions a { background: var(--rose); color: #fff; }
+    .actions button { background: #fff; color: var(--rose-d); border: 1px solid #ecd9d3; }
+    .missing { opacity: .55; }
+    .missing .actions a { background: #bbb; pointer-events: none; }
+    .empty { text-align: center; color: var(--muted); grid-column: 1 / -1; padding: 30px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 100px); background: var(--ink); color: #fff; padding: 10px 20px; border-radius: 30px; transition: transform .3s; }
+    .toast.show { transform: translate(-50%, 0); }
+    footer { max-width: 760px; margin: 36px auto 0; background: #fff; border-radius: 14px; padding: 18px 22px; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Thiệp cưới online</h1>
+    <p><b id="count"></b> mẫu thiệp dùng chung dữ liệu trong <code>config.js</code> — sửa một lần, áp dụng cho tất cả.</p>
+  </header>
+
+  <div class="tools">
+    <input id="guest" placeholder="Tên khách để thử, vd: Anh Minh" />
+    <input id="search" placeholder="Tìm mẫu..." />
+  </div>
+  <div class="tools chips" id="chips"></div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    💡 Mỗi mẫu đọc <code>?to=Tên khách</code> từ link để ghi tên người nhận. Nhập tên ở ô phía trên để mọi link bên dưới tự cập nhật, rồi bấm <b>Sao chép link</b> để gửi.<br />
+    ✈️ Mẫu Vé máy bay hỗ trợ thêm <code>&seat=12</code> (số bàn) · 📖 Mẫu Sách hỗ trợ <code>&page=2</code>.<br />
+    🎵 Nhạc nền: đặt file <code>music.mp3</code> cạnh <code>config.js</code>.
+  </footer>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TEMPLATES = [
+      { dir: "envelope",    icon: "💌", bg: "#f6e4e1", name: "Phong bì & sáp niêm phong", desc: "Mở phong bì, đếm ngược, timeline, album, RSVP, sổ lưu bút, hộp mừng cưới.", tags: ["Đầy đủ", "Lãng mạn"] },
+      { dir: "boarding",    icon: "✈️", bg: "#e8f1f8", name: "Vé máy bay", desc: "Boarding pass “Độc thân → Hạnh phúc”, số bàn, check-in đóng dấu.", tags: ["Sáng tạo"], extra: "&seat=12" },
+      { dir: "chat",        icon: "💬", bg: "#f3e9ef", name: "Tin nhắn mời cưới", desc: "Cô dâu chú rể nhắn tin mời, khách bấm trả lời nhanh để RSVP.", tags: ["Tương tác", "Vui nhộn"] },
+      { dir: "book",        icon: "📖", bg: "#e3ebe5", name: "Cuốn sách tình yêu", desc: "Sách lật trang 3D: bìa, cặp đôi, chuyện tình, sự kiện, lời cảm ơn.", tags: ["Lãng mạn", "Sang trọng"] },
+      { dir: "polaroid",    icon: "📸", bg: "#efe6da", name: "Bàn ảnh Polaroid", desc: "Kéo các tấm ảnh polaroid ra để tìm thiệp mời bên dưới.", tags: ["Tương tác", "Lãng mạn"] },
+      { dir: "newspaper",   icon: "📰", bg: "#eee6d4", name: "Báo cưới", desc: "Tờ báo cổ điển với tin nóng: hai bạn chính thức về chung nhà.", tags: ["Sáng tạo", "Cổ điển"] },
+      { dir: "cinema",      icon: "🎬", bg: "#f2dada", name: "Phim chiếu rạp", desc: "Intro đếm ngược kiểu phim, poster, dàn diễn viên, đặt vé chọn ghế.", tags: ["Sáng tạo", "Sang trọng"] },
+      { dir: "vinyl",       icon: "💿", bg: "#f5e3cf", name: "Đĩa than tình yêu", desc: "Máy hát đĩa than, mỗi bài hát là một chương chuyện tình.", tags: ["Sáng tạo", "Cổ điển"] },
+      { dir: "journey",     icon: "🗺️", bg: "#e6efdc", name: "Bản đồ hành trình", desc: "Cuộn trang, chiếc xe chạy dọc con đường qua các mốc kỷ niệm.", tags: ["Lãng mạn", "Sáng tạo"] },
+      { dir: "game",        icon: "🎮", bg: "#dff0ec", name: "Game: Đường đến lễ đường", desc: "Game pixel chạy nhảy nhặt tim, đủ 10 tim thì gặp cô dâu & mở thiệp.", tags: ["Tương tác", "Vui nhộn"] },
+      { dir: "giftbox",     icon: "🎁", bg: "#f9e1e6", name: "Hộp quà 3D", desc: "Xoay hộp quà 3D, chạm để mở nắp, thiệp bay lên giữa hạt lấp lánh.", tags: ["3D", "Lãng mạn"] },
+      { dir: "gallery3d",   icon: "🖼️", bg: "#efe9e0", name: "Phòng triển lãm 3D", desc: "Dạo bước trong phòng tranh ảo, ảnh chuyện tình treo tường, khung cuối là thiệp mời.", tags: ["3D", "Sang trọng"] },
+      { dir: "planet",      icon: "🪐", bg: "#e4e0f7", name: "Hành tinh tình yêu", desc: "Xoay hành tinh low-poly, chạm các lá cờ kỷ niệm và nơi tổ chức để mở thiệp.", tags: ["3D", "Tương tác"] },
+    ];
+
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const tags = ["Tất cả", ...new Set(TEMPLATES.flatMap((t) => t.tags))];
+    let tag = "Tất cả";
+    const exists = {};
+
+    $("#count").textContent = TEMPLATES.length;
+    $("#guest").value = localStorage.getItem("demo-guest") || "";
+    $("#chips").innerHTML = tags.map((t) => `<button class="chip${t === tag ? " on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+
+    const link = (t) => {
+      const g = $("#guest").value.trim();
+      const q = g ? `?to=${encodeURIComponent(g)}${t.extra || ""}` : (t.extra ? `?${t.extra.slice(1)}` : "");
+      return `${t.dir}/${q}`;
+    };
+
+    function render() {
+      const s = $("#search").value.trim().toLowerCase();
+      const list = TEMPLATES.map((t, i) => ({ ...t, no: i + 1 })).filter((t) =>
+        (tag === "Tất cả" || t.tags.includes(tag)) && (!s || (t.name + t.desc + t.dir).toLowerCase().includes(s)));
+      $("#grid").innerHTML = list.length ? list.map((t) => `
+        <article class="card${exists[t.dir] === false ? " missing" : ""}">
+          <a class="thumb" href="${esc(link(t))}" style="background:${t.bg}"><span class="no">#${t.no}</span>${t.icon}</a>
+          <div class="info">
+            <h2><a href="${esc(link(t))}">${esc(t.name)}</a></h2>
+            <p>${esc(t.desc)}${exists[t.dir] === false ? " <i>(chưa có)</i>" : ""}</p>
+            <div>${t.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div>
+            <div class="actions">
+              <a href="${esc(link(t))}">Xem mẫu</a>
+              <button data-copy="${esc(t.dir)}">Sao chép link</button>
+            </div>
+          </div>
+        </article>`).join("") : `<p class="empty">Không tìm thấy mẫu nào 🥲</p>`;
+    }
+
+    $("#chips").onclick = (e) => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      tag = b.dataset.t;
+      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === b));
+      render();
+    };
+    $("#search").oninput = render;
+    $("#guest").oninput = () => { localStorage.setItem("demo-guest", $("#guest").value); render(); };
+
+    const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2000); };
+    $("#grid").onclick = (e) => {
+      const b = e.target.closest("[data-copy]"); if (!b) return;
+      const t = TEMPLATES.find((x) => x.dir === b.dataset.copy);
+      const url = new URL(link(t), location.href).href;
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
+        () => toast("Đã sao chép link ✓"),
+        () => prompt("Sao chép link:", url));
+    };
+
+    // Đánh dấu mẫu chưa có (chỉ hoạt động khi chạy qua http server)
+    if (location.protocol.startsWith("http")) {
+      Promise.all(TEMPLATES.map((t) => fetch(`${t.dir}/index.html`, { method: "HEAD" })
+        .then((r) => (exists[t.dir] = r.ok)).catch(() => {}))).then(render);
+    }
+    render();
+  </script>
+</body>
+</html>

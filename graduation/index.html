@@ -7,7 +7,7 @@
 <title>Thiệp mời tốt nghiệp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked">
@@ -35,9 +35,7 @@
       <div class="crest" id="crest"></div>
       <p class="school" data-k="school"></p>
       <img class="hero-art rv" src="assets/hero.svg" alt="Mũ tốt nghiệp giữa vòng nguyệt quế">
-      <p class="kicker rv">Trân trọng kính mời</p>
-      <p class="guest rv" data-k="guestTitle"></p>
-      <p class="lead rv">đến chung vui trong ngày</p>
+      <p class="kicker rv">Thân gửi</p>
       <h1 class="rv">Lễ Tốt Nghiệp</h1>
       <p class="who rv" data-k="name"></p>
       <p class="deg rv" data-k="degree"></p>
@@ -64,6 +62,40 @@
       </div>
       <h3 class="rv">Chương trình</h3>
       <ol class="sched" id="sched"></ol>
+    </div>
+  </section>
+
+  <section class="band rsvp" id="rsvp">
+    <div class="wrap">
+      <h2 class="rv">Xác nhận tham dự</h2>
+      <p class="rsvp-by rv">Bạn phản hồi giúp mình trước ngày <b id="rsvp-by"></b> nhé!</p>
+      <form id="rsvp-form" class="rsvp-card rv" novalidate>
+        <label class="fld"><span>Tên của bạn</span><input id="r-name" name="name" autocomplete="name" maxlength="60" required></label>
+        <fieldset class="fld">
+          <legend>Bạn sẽ đến chứ?</legend>
+          <div class="choice">
+            <label><input type="radio" name="attend" value="yes" checked><span>Mình sẽ đến!</span></label>
+            <label><input type="radio" name="attend" value="no"><span>Tiếc quá, mình bận</span></label>
+          </div>
+        </fieldset>
+        <div class="fld" id="r-guests-box" role="group" aria-labelledby="r-guests-lb">
+          <span id="r-guests-lb">Số người đi cùng (không tính bạn)</span>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Bớt một người">−</button>
+            <output id="r-guests" aria-live="polite">0</output>
+            <button type="button" data-step="1" aria-label="Thêm một người">+</button>
+          </div>
+        </div>
+        <label class="fld"><span>Lời nhắn cho mình (không bắt buộc)</span><textarea id="r-note" name="note" rows="3" maxlength="300"></textarea></label>
+        <p class="err" id="r-err" role="alert"></p>
+        <button class="btn submit" id="r-submit" type="submit">Gửi xác nhận</button>
+      </form>
+      <div id="rsvp-done" class="rsvp-card done" hidden>
+        <p class="done-big" id="done-title"></p>
+        <p id="done-text"></p>
+        <div id="done-extra"></div>
+        <div class="actions"><button type="button" class="btn ghost" id="r-edit">Sửa câu trả lời</button></div>
+      </div>
     </div>
   </section>
 

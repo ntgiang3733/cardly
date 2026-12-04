@@ -11,6 +11,11 @@ const CFG = {
   venue: 'Hội trường A',
   address: 'Số 1 Đường Ánh Dương, TP. Hồ Chí Minh',
   mapQuery: 'Số 1 Đường Ánh Dương, TP. Hồ Chí Minh',
+  // Xác nhận tham dự: dán URL ứng dụng web Google Apps Script (xem rsvp/google-apps-script.gs).
+  // Để trống thì khách sẽ nhận được đoạn tin nhắn để tự gửi cho bạn qua liên hệ bên dưới.
+  rsvpEndpoint: '',
+  rsvpBy: '2026-12-20',                    // hạn phản hồi, YYYY-MM-DD
+  contact: { label: '', url: '' },         // vd { label: 'Nhắn Zalo cho mình', url: 'https://zalo.me/09xxxxxxxx' }
   guest: 'bạn',                            // tên mặc định khi link không có ?to=Tên
   message: 'Sau những năm tháng miệt mài trên giảng đường, mình rất mong có bạn bên cạnh trong ngày khép lại hành trình này. Sự hiện diện của bạn là niềm vui lớn nhất với mình.',
   schedule: [
@@ -50,7 +55,7 @@ const crest = (col, bg) => CFG.logo
   : `<path d="M-14,-16H14V2Q14,13 0,19Q-14,13 -14,2Z" fill="none" stroke="${col}" stroke-width="1.6"/>
      <path d="M-9,-9Q-4.5,-11.5 0,-8Q4.5,-11.5 9,-9V1Q4.5,-1 0,2Q-4.5,-1 -9,1Z" fill="${col}"/>
      <path d="M0,-8V2" stroke="${bg}" stroke-width=".9"/>
-     <text y="11" text-anchor="middle" font-size="5.2" font-weight="700" fill="${col}" font-family="Be Vietnam Pro,sans-serif">${esc(CFG.schoolShort)}</text>`;
+     <text y="11" text-anchor="middle" font-size="5.2" font-weight="700" fill="${col}" font-family="Quicksand,sans-serif">${esc(CFG.schoolShort)}</text>`;
 
 const seal = () => {
   const pts = [];
@@ -64,9 +69,9 @@ const seal = () => {
     <polygon points="${pts.join(' ')}" fill="url(#wx)" stroke="#22513a" stroke-width="3" stroke-linejoin="round"/>
     <circle cx="50" cy="50" r="40" fill="none" stroke="#173d26" stroke-opacity=".5" stroke-width="1.2"/>
     <circle cx="50" cy="50" r="28" fill="none" stroke="#cfe5b4" stroke-opacity=".6" stroke-width=".8"/>
-    <text font-size="7.4" letter-spacing="1" font-weight="700" fill="#f1dc9c" font-family="Playfair Display,serif">
+    <text font-size="7.4" letter-spacing="1" font-weight="700" fill="#f1dc9c" font-family="Baloo 2,sans-serif">
       <textPath href="#ring" startOffset="25%" text-anchor="middle">${esc(CFG.name.toUpperCase())}</textPath></text>
-    <text x="50" y="88" text-anchor="middle" font-size="6" fill="#f1dc9c" font-family="Playfair Display,serif">✦ ${Y} ✦</text>
+    <text x="50" y="88" text-anchor="middle" font-size="6" fill="#f1dc9c" font-family="Baloo 2,sans-serif">✦ ${Y} ✦</text>
     <g transform="translate(50 50)">${crest('#f1dc9c', '#2f6b45')}</g></svg>`;
 };
 $('#seal').innerHTML = seal();
@@ -90,6 +95,91 @@ $('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
   + `&dates=${ymd}T${hhmm(CFG.start)}/${ymd}T${hhmm(CFG.end)}&ctz=Asia/Ho_Chi_Minh`
   + '&location=' + enc(`${CFG.venue}, ${CFG.school}, ${CFG.address}`)
   + '&details=' + enc(CFG.degree + ' – ' + CFG.school);
+
+// ---------- Xác nhận tham dự ----------
+const form = $('#rsvp-form'), done = $('#rsvp-done'), out = $('#r-guests'), sub = $('#r-submit'), errEl = $('#r-err');
+const KEY = 'rsvp:' + CFG.date;
+const [rY, rM, rD] = CFG.rsvpBy.split('-').map(Number);
+$('#rsvp-by').textContent = `${rD}/${rM}/${rY}`;
+$('#r-name').value = guest;
+let guests = 0;
+const setGuests = n => {
+  guests = Math.max(0, Math.min(10, n));
+  out.textContent = guests;
+  form.querySelector('[data-step="-1"]').disabled = guests === 0;
+  form.querySelector('[data-step="1"]').disabled = guests === 10;
+};
+setGuests(0);
+form.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => setGuests(guests + Number(b.dataset.step))));
+const syncAttend = () => { $('#r-guests-box').hidden = form.attend.value !== 'yes'; };
+form.querySelectorAll('[name=attend]').forEach(r => r.addEventListener('change', syncAttend));
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } },
+  set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} },
+};
+const summary = d => `Xác nhận dự lễ tốt nghiệp của ${CFG.name}\n- Tên: ${d.name}\n- Tham dự: ${d.attend === 'yes' ? 'Có, ' + (1 + d.guests) + ' người' : 'Không'}` + (d.note ? `\n- Lời nhắn: ${d.note}` : '');
+const showDone = d => {
+  const yes = d.attend === 'yes';
+  $('#done-title').textContent = yes ? `Cảm ơn ${d.name}!` : `Cảm ơn ${d.name} đã báo nhé`;
+  const extra = $('#done-extra');
+  extra.innerHTML = '';
+  if (d.sent) {
+    $('#done-text').textContent = yes
+      ? `Mình đã ghi nhận ${1 + d.guests} người. Hẹn gặp bạn ngày ${D}/${M}!`
+      : 'Tiếc quá, mình sẽ nhớ bạn trong ngày đó. Cảm ơn lời chúc của bạn!';
+  } else {
+    $('#done-text').textContent = 'Bạn gửi giúp mình đoạn tin nhắn này nhé, để mình chuẩn bị chu đáo:';
+    const box = document.createElement('p'); box.className = 'copybox'; box.textContent = summary(d);
+    const row = document.createElement('div'); row.className = 'actions';
+    const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn'; cp.textContent = 'Sao chép tin nhắn';
+    cp.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(summary(d)); cp.textContent = 'Đã sao chép'; }
+      catch (e) { cp.textContent = 'Hãy bôi đen để sao chép'; }
+    });
+    row.append(cp);
+    if (CFG.contact.url) {
+      const a = document.createElement('a'); a.className = 'btn ghost'; a.href = CFG.contact.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = CFG.contact.label || 'Gửi cho mình'; row.append(a);
+    }
+    extra.append(box, row);
+  }
+  form.hidden = true; done.hidden = false;
+};
+const saved = store.get();
+if (saved) showDone(saved);
+$('#r-edit').addEventListener('click', () => {
+  const d = store.get() || {};
+  $('#r-name').value = d.name || guest;
+  form.querySelector(`[name=attend][value=${d.attend === 'no' ? 'no' : 'yes'}]`).checked = true;
+  $('#r-note').value = d.note || '';
+  setGuests(d.guests || 0); syncAttend();
+  done.hidden = true; form.hidden = false; form.classList.add('on');
+  $('#r-name').focus();
+});
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  errEl.textContent = '';
+  const name = $('#r-name').value.trim();
+  if (!name) { errEl.textContent = 'Bạn nhập tên giúp mình nhé.'; $('#r-name').focus(); return; }
+  const attend = form.attend.value;
+  const d = { name, attend, guests: attend === 'yes' ? guests : 0, note: $('#r-note').value.trim(), invitee: guest, sent: false };
+  if (CFG.rsvpEndpoint) {
+    sub.disabled = true; sub.textContent = 'Đang gửi…';
+    try {
+      await fetch(CFG.rsvpEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+      d.sent = true;
+    } catch (x) {
+      errEl.textContent = 'Chưa gửi được, bạn kiểm tra mạng rồi thử lại nhé.';
+      sub.disabled = false; sub.textContent = 'Gửi xác nhận';
+      return;
+    }
+    sub.disabled = false; sub.textContent = 'Gửi xác nhận';
+  }
+  store.set(d);
+  showDone(d);
+  done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (attend === 'yes' && !matchMedia('(prefers-reduced-motion: reduce)').matches) confetti();
+});
 
 // ---------- Đồng hồ đếm ngược ----------
 const target = new Date(`${CFG.date}T${CFG.start}:00+07:00`).getTime();

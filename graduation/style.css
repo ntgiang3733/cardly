@@ -1,12 +1,12 @@
-/* VOICE: ấm áp, trang trọng mà vẫn vui
+/* VOICE: trẻ trung, năng động, ấm áp
    IDEA: phong bì giấy xanh lá niêm sáp, mở ra thành tấm thiệp cuộn dài
    PICTURE: phong bì + con dấu sáp; mũ tốt nghiệp giữa vòng nguyệt quế
-   COLOUR and TYPE: xanh lá nhạt, giấy note kẻ dòng, sáp xanh rêu, nâu đậm, sáp cam cháy; Playfair Display + Dancing Script + Be Vietnam Pro
+   COLOUR and TYPE: xanh lá nhạt, giấy note trơn có vân, sáp xanh rêu; Baloo 2 + Pacifico + Quicksand
    LAYOUT: một cột dọc cho điện thoại, tối đa 480px */
 :root{color-scheme:light;--honey:#c9e4b5;--gold:#7fb36a;--amber:#4f8a4f;--cream:#eff7ea;--paper:#f8fcf5;--note:#e1f2d3;--line:rgba(90,150,90,.15);--ink:#1f3a2a;--muted:#557562;--wax:#2f6b45;--deep:#1f3a2a}
 *{box-sizing:border-box;min-width:0}
 html{background:#dfeccf}
-body{margin:0;color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font:500 16px/1.6 'Quicksand',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body.locked{overflow:hidden;height:100svh}
 img{max-width:100%}
 
@@ -14,8 +14,8 @@ img{max-width:100%}
 #intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));text-align:center;
   background:radial-gradient(120% 80% at 50% 38%,#f9fdf6 0%,#e3f1da 50%,#c6e2b0 100%);transition:opacity .8s ease,transform .8s ease}
 #intro.gone{opacity:0;transform:translateY(-30px);pointer-events:none}
-.intro-top{margin:0;font:italic 500 21px/1.4 'Playfair Display',Georgia,serif}
-.intro-top span{display:block;font:700 34px/1.2 'Dancing Script',cursive;color:var(--wax)}
+.intro-top{margin:0;font:600 21px/1.4 'Baloo 2',system-ui,sans-serif}
+.intro-top span{display:block;font:400 28px/1.5 'Pacifico',cursive;color:var(--wax)}
 .hint{margin:0;font-size:14px;color:var(--muted);animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
 
@@ -27,8 +27,8 @@ img{max-width:100%}
   display:flex;justify-content:center;padding-top:9%;transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s}
 .letter::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);border-radius:4px}
 .letter-in{display:flex;flex-direction:column;align-items:center;color:var(--ink)}
-.letter-in em{font:italic 500 17px 'Playfair Display',serif}
-.letter-in b{font:700 26px/1.3 'Dancing Script',cursive;color:var(--wax)}
+.letter-in em{font:600 17px 'Baloo 2',system-ui,sans-serif}
+.letter-in b{font:400 21px/1.5 'Pacifico',cursive;color:var(--wax)}
 .letter-in small{font-size:13px;color:var(--muted)}
 .env-front{inset:0;z-index:3;border-radius:8px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
   background:linear-gradient(32deg,transparent 49.6%,rgba(40,90,50,.13) 50%,transparent 51%) left/50% 100% no-repeat,
@@ -52,15 +52,13 @@ img{max-width:100%}
 /* ---------- Thiệp cuộn ---------- */
 #card{max-width:480px;margin:0 auto;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(90deg,transparent 26px,rgba(214,120,80,.22) 26px 27px,transparent 27px),
-    repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px),
     linear-gradient(180deg,#e3f1da 0%,#f0f8eb 20%,#f8fcf5 42%,#f2f9ee 64%,#e6f3dd 84%,#d6ebc6 100%);
   box-shadow:0 0 50px rgba(40,90,50,.25);opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 #card.in{opacity:1;transform:none}
 .band{padding:60px 24px}
 .wrap{max-width:420px;margin:0 auto;text-align:center}
-h1,h2,h3{margin:0;font-family:'Playfair Display',Georgia,serif;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(40px,12vw,52px);font-weight:700}
+h1,h2,h3{margin:0;font-family:'Baloo 2',system-ui,sans-serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(24px,7vw,30px);font-weight:700}
 h2{font-size:32px;margin-bottom:30px}
 h2::after{content:"";display:block;width:72px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 h3{font-size:24px;margin:46px 0 14px}
@@ -74,10 +72,10 @@ h3{font-size:24px;margin:46px 0 14px}
 .crest svg,.crest img{display:block;width:100%;height:100%;object-fit:contain}
 .school{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
 .hero-art{width:min(100%,320px);margin:14px 0 6px}
-.kicker{margin:0;font:italic 500 18px 'Playfair Display',serif}
-.guest{margin:2px 0;font:700 36px/1.2 'Dancing Script',cursive;color:var(--wax)}
+.kicker{margin:0;font:600 18px 'Baloo 2',system-ui,sans-serif}
+.guest{margin:2px 0;font:400 30px/1.5 'Pacifico',cursive;color:var(--wax)}
 .lead{margin:0 0 12px;color:var(--muted)}
-.who{margin:16px 0 4px;font:700 46px/1.1 'Dancing Script',cursive}
+.who{margin:10px 0 4px;font:400 clamp(36px,10.5vw,46px)/1.45 'Pacifico',cursive}
 .deg{margin:0;font-weight:500}
 .down{margin:34px 0 0;font-size:13px;color:var(--muted);animation:pulse 2s ease-in-out infinite}
 
@@ -87,36 +85,65 @@ h3{font-size:24px;margin:46px 0 14px}
 .pol:nth-child(even){justify-self:end;rotate:2.5deg}
 .pol::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:26px;translate:-50% 0;rotate:-4deg;background:rgba(186,222,160,.75);box-shadow:0 1px 3px rgba(30,70,40,.12);z-index:1}
 .pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--honey)}
-.pol figcaption{margin-top:8px;font:700 24px/1.2 'Dancing Script',cursive}
+.pol figcaption{margin-top:8px;font:400 19px/1.5 'Pacifico',cursive}
 
 .info .wrap{position:relative;padding:46px 22px 30px;rotate:-.8deg;background:linear-gradient(180deg,#edf8e4,var(--note) 60%,#d3eac3);box-shadow:0 1px 1px rgba(30,70,40,.08),0 18px 30px -12px rgba(40,90,50,.35)}
 .info .wrap::before{content:"";position:absolute;top:-13px;left:50%;width:110px;height:28px;translate:-50% 0;rotate:3deg;background:rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(30,70,40,.12)}
 .date{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;padding:16px 0;border-block:1px solid rgba(31,58,42,.2)}
 .date span{font-size:16px;font-weight:500}
-.date b{font:700 76px/1 'Playfair Display',serif;color:var(--wax)}
-.time{margin:20px 0 6px;font:600 24px/1.3 'Playfair Display',serif}
+.date b{font:700 76px/1 'Baloo 2',system-ui,sans-serif;color:var(--wax)}
+.time{margin:20px 0 6px;font:600 24px/1.3 'Baloo 2',system-ui,sans-serif}
 .time span{white-space:nowrap}
 .place{display:flex;flex-direction:column;gap:2px}
 .place b{font-size:19px}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#eff7ea;font-weight:600;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:#eff7ea;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .btn:focus-visible{outline:3px solid var(--wax);outline-offset:3px}
 .sched{list-style:none;margin:0;padding:0;text-align:left}
 .sched li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid rgba(31,58,42,.12)}
-.sched time{font:700 18px/1.4 'Playfair Display',serif;color:var(--wax);white-space:nowrap}
+.sched time{font:700 18px/1.4 'Baloo 2',system-ui,sans-serif;color:var(--wax);white-space:nowrap}
 
 .final{padding-bottom:max(70px,env(safe-area-inset-bottom));}
 .final-art{width:110px}
-.msg{margin:14px 0 30px;font:italic 500 19px/1.65 'Playfair Display',serif}
+.msg{margin:14px 0 30px;font:600 19px/1.65 'Baloo 2',system-ui,sans-serif}
 .count-title{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--muted)}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .count div{padding:14px 4px 10px;border-radius:14px;background:var(--paper);box-shadow:0 8px 16px rgba(30,80,40,.18)}
-.count b{display:block;font:700 clamp(26px,8.5vw,36px)/1 'Playfair Display',serif;font-variant-numeric:lining-nums tabular-nums;color:var(--wax)}
+.count b{display:block;font:700 clamp(26px,8.5vw,36px)/1 'Baloo 2',system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;color:var(--wax)}
 .count span{font-size:13px;color:var(--muted)}
-.after{font:italic 500 19px/1.5 'Playfair Display',serif}
+.after{font:600 19px/1.5 'Baloo 2',system-ui,sans-serif}
 .sign{margin:40px 0 0;font-size:15px}
-.sign span{display:block;font:700 38px/1.3 'Dancing Script',cursive}
+.sign span{display:block;font:400 32px/1.5 'Pacifico',cursive}
+
+/* ---------- Xác nhận tham dự ---------- */
+.rsvp-by{margin:-12px 0 24px;color:var(--muted)}
+.rsvp-card{position:relative;padding:36px 20px 24px;border-radius:8px;background:#fff;rotate:.6deg;text-align:left;box-shadow:0 18px 30px -12px rgba(40,90,50,.35)}
+.rsvp-card::before{content:"";position:absolute;top:-13px;left:50%;width:100px;height:26px;translate:-50% 0;rotate:-3deg;background:rgba(186,222,160,.75);box-shadow:0 1px 3px rgba(30,70,40,.12)}
+.fld{display:block;min-width:0;margin:0 0 18px;padding:0;border:0}
+.fld>span,.fld legend{display:block;margin-bottom:8px;padding:0;font-size:15px;font-weight:700}
+.fld input,.fld textarea{width:100%;padding:12px 14px;border:1.5px solid rgba(31,58,42,.25);border-radius:12px;background:var(--paper);color:var(--ink);font:500 16px/1.4 'Quicksand',system-ui,sans-serif}
+.fld textarea{min-height:86px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--wax);box-shadow:0 0 0 3px rgba(47,107,69,.18)}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice label{position:relative}
+.choice input{position:absolute;inset:0;margin:0;opacity:0}
+.choice span{display:flex;align-items:center;justify-content:center;min-height:50px;padding:6px 10px;border:1.5px solid rgba(31,58,42,.25);border-radius:12px;background:var(--paper);font-weight:700;text-align:center;cursor:pointer;transition:background .2s,color .2s}
+.choice input:checked+span{border-color:var(--ink);background:var(--ink);color:#eff7ea}
+.choice input:focus-visible+span{outline:3px solid var(--wax);outline-offset:2px}
+.stepper{display:inline-flex;align-items:center;gap:6px;padding:3px;border:1.5px solid rgba(31,58,42,.25);border-radius:999px;background:var(--paper)}
+.stepper button{width:44px;height:44px;border:0;border-radius:50%;background:var(--honey);color:var(--ink);font:700 22px/1 'Baloo 2',sans-serif;cursor:pointer}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper button:focus-visible{outline:3px solid var(--wax);outline-offset:2px}
+.stepper output{min-width:38px;text-align:center;font:700 20px 'Baloo 2',sans-serif}
+.err{margin:0 0 12px;color:#b3261e;font-size:14px;font-weight:700}
+.err:empty{display:none}
+.submit{width:100%;font-size:17px}
+.submit:disabled{opacity:.6;cursor:default}
+.done{text-align:center}
+.done-big{margin:0 0 6px;font:400 24px/1.5 'Pacifico',cursive;color:var(--wax)}
+.done p{margin:0 0 8px}
+.copybox{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--paper);font-size:14px;text-align:left;white-space:pre-wrap}
 
 .time,.sched time,.date b{font-variant-numeric:lining-nums}
 

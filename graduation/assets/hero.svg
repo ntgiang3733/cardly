@@ -1,10 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 250">
   <defs>
     <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6fcf0"/><stop offset=".6" stop-color="#dff0cf" stop-opacity=".8"/><stop offset="1" stop-color="#f6c94f" stop-opacity="0"/></radialGradient>
-    <ellipse id="lf" rx="11" ry="4.6" fill="#4f8a4f"/>
-    <ellipse id="lf2" rx="11" ry="4.6" fill="#7fb36a"/>
+    <style>
+      .shine{animation:shine 2.6s ease-in-out infinite}
+      .shine.b{animation-delay:1.3s}
+      @keyframes shine{50%{stop-color:#fffbe0}}
+      .tw{transform-box:fill-box;transform-origin:center;animation:tw 2.2s ease-in-out infinite}
+      .tw.d1{animation-delay:.5s}.tw.d2{animation-delay:1s}.tw.d3{animation-delay:1.5s}.tw.d4{animation-delay:.8s}.tw.d5{animation-delay:1.8s}
+      @keyframes tw{0%,100%{opacity:.15;transform:scale(.4) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+      @media (prefers-reduced-motion:reduce){.shine,.tw{animation:none}.tw{opacity:.8}}
+    </style>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop class="shine" offset=".45" stop-color="#f2c33c"/><stop offset="1" stop-color="#b9801a"/></linearGradient>
+    <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop class="shine b" offset=".5" stop-color="#f7d25a"/><stop offset="1" stop-color="#c8921f"/></linearGradient>
+    <linearGradient id="gs" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a8721a"/><stop offset=".5" stop-color="#e6b23a"/><stop offset="1" stop-color="#c8921f"/></linearGradient>
+    <path id="star" d="M0 -7L1.6 -1.6 7 0 1.6 1.6 0 7 -1.6 1.6 -7 0 -1.6 -1.6Z"/>
+    <ellipse id="lf" rx="11" ry="4.6" fill="url(#g1)" stroke="#a8721a" stroke-width=".5"/>
+    <ellipse id="lf2" rx="11" ry="4.6" fill="url(#g2)" stroke="#b9801a" stroke-width=".5"/>
     <g id="wing">
-      <path d="M150 232Q60 220 62 120Q66 80 88 60" fill="none" stroke="#3f7a3f" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M150 232Q60 220 62 120Q66 80 88 60" fill="none" stroke="url(#gs)" stroke-width="2.6" stroke-linecap="round"/>
       <use xlink:href="#lf" transform="translate(132 236) rotate(-170)"/><use xlink:href="#lf2" transform="translate(130 222) rotate(150)"/>
       <use xlink:href="#lf" transform="translate(106 228) rotate(-150)"/><use xlink:href="#lf2" transform="translate(110 212) rotate(130)"/>
       <use xlink:href="#lf" transform="translate(82 212) rotate(-125)"/><use xlink:href="#lf2" transform="translate(92 196) rotate(110)"/>
@@ -18,10 +31,18 @@
   <circle cx="160" cy="132" r="118" fill="url(#sun)"/>
   <use xlink:href="#wing"/>
   <use xlink:href="#wing" transform="translate(320 0) scale(-1 1)"/>
-  <g fill="#ffffff">
+  <g fill="#f2c33c">
     <path d="M60 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M262 30l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4z"/><path d="M276 92l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
   </g>
-  <ellipse cx="160" cy="196" rx="70" ry="9" fill="#5f8f5a" opacity=".35"/>
+  <g fill="#fffbe0" stroke="#e6b23a" stroke-width=".6">
+    <use class="tw" xlink:href="#star" x="88" y="62"/>
+    <use class="tw d1" xlink:href="#star" x="58" y="142"/>
+    <use class="tw d2" xlink:href="#star" x="112" y="222"/>
+    <use class="tw d3" xlink:href="#star" x="232" y="66"/>
+    <use class="tw d4" xlink:href="#star" x="262" y="168"/>
+    <use class="tw d5" xlink:href="#star" x="206" y="228"/>
+  </g>
+  <ellipse cx="160" cy="196" rx="70" ry="9" fill="#5f8f5a" opacity=".3"/>
   <g transform="translate(60 70)">
     <path d="M52 70V108Q100 134 148 108V70Q100 94 52 70Z" fill="#183022"/>
     <path d="M52 100Q100 124 148 100V108Q100 134 52 108Z" fill="#0f1f16"/>

@@ -59,18 +59,18 @@ const seal = () => {
     pts.push(`${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`);
   }
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>
-    <radialGradient id="wx" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#d86d2e"/><stop offset=".55" stop-color="#a8431c"/><stop offset="1" stop-color="#6f2a0e"/></radialGradient>
+    <radialGradient id="wx" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#4f9466"/><stop offset=".55" stop-color="#2f6b45"/><stop offset="1" stop-color="#173d26"/></radialGradient>
     <path id="ring" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/></defs>
-    <polygon points="${pts.join(' ')}" fill="url(#wx)" stroke="#8c3613" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="50" cy="50" r="40" fill="none" stroke="#6f2a0e" stroke-opacity=".5" stroke-width="1.2"/>
-    <circle cx="50" cy="50" r="28" fill="none" stroke="#f3c48a" stroke-opacity=".6" stroke-width=".8"/>
-    <text font-size="7.4" letter-spacing="1" font-weight="700" fill="#f8d4a0" font-family="Playfair Display,serif">
+    <polygon points="${pts.join(' ')}" fill="url(#wx)" stroke="#22513a" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="50" cy="50" r="40" fill="none" stroke="#173d26" stroke-opacity=".5" stroke-width="1.2"/>
+    <circle cx="50" cy="50" r="28" fill="none" stroke="#cfe5b4" stroke-opacity=".6" stroke-width=".8"/>
+    <text font-size="7.4" letter-spacing="1" font-weight="700" fill="#f1dc9c" font-family="Playfair Display,serif">
       <textPath href="#ring" startOffset="25%" text-anchor="middle">${esc(CFG.name.toUpperCase())}</textPath></text>
-    <text x="50" y="88" text-anchor="middle" font-size="6" fill="#f8d4a0" font-family="Playfair Display,serif">✦ ${Y} ✦</text>
-    <g transform="translate(50 50)">${crest('#f8d4a0', '#a8431c')}</g></svg>`;
+    <text x="50" y="88" text-anchor="middle" font-size="6" fill="#f1dc9c" font-family="Playfair Display,serif">✦ ${Y} ✦</text>
+    <g transform="translate(50 50)">${crest('#f1dc9c', '#2f6b45')}</g></svg>`;
 };
 $('#seal').innerHTML = seal();
-$('#crest').innerHTML = `<svg viewBox="-20 -22 40 44" aria-label="${esc(CFG.school)}">${crest('#3e2810', '#f6c94f')}</svg>`;
+$('#crest').innerHTML = `<svg viewBox="-20 -22 40 44" aria-label="${esc(CFG.school)}">${crest('#1f3a2a', '#c9e4b5')}</svg>`;
 
 // ---------- Nội dung ----------
 $('#gallery').innerHTML = CFG.photos.map(p =>
@@ -135,7 +135,7 @@ const confetti = () => {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const size = () => { c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener('resize', size);
-  const cols = ['#f6c94f', '#e3a92f', '#fff1c9', '#c27c1e', '#ffffff', '#a8431c', '#ffd98a'];
+  const cols = ['#8fcf7a', '#4f9466', '#e1f2d3', '#2f6b45', '#ffffff', '#f1d27a', '#b9e3a0'];
   const ps = [];
   const burst = (ox, oy, k, spread, tilt = 0) => {
     for (let i = 0; i < k; i++) {

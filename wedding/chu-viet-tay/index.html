@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp cưới</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&family=Allison&display=swap&subset=vietnamese" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Nút điều khiển nổi -->
+  <button class="fab fab--scroll" id="btn-autoscroll" title="Tự động cuộn" aria-label="Tự động cuộn">
+    <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+  <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
+    <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+  </button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <main class="card">
+
+    <!-- 1. Mở đầu: tên, chữ "Wedding Invitation", ảnh nghiêng -->
+    <section class="hero">
+      <p class="hero__names" data-anim="up" data-bind="coupleFull"></p>
+      <div class="hero__stage">
+        <div class="hero__pattern" aria-hidden="true">
+          <p><span>Wedding</span><span>Invitation</span></p>
+          <p><span>Wedding</span><span>Invitation</span></p>
+          <p><span>Wedding</span><span>Invitation</span></p>
+          <p><span>Wedding</span><span>Invitation</span></p>
+        </div>
+        <div class="photo" data-anim="up"><img class="tilt zoomable" style="--r:-3deg" data-src="hero" alt="Ảnh cưới" /></div>
+      </div>
+      <p class="hero__tagline" data-anim="up" data-bind="tagline"></p>
+    </section>
+
+    <!-- 2. Phong thư: lời mời khách + lời nhắn -->
+    <section class="letter" data-anim="up">
+      <div class="envelope">
+        <div class="envelope__back"></div>
+        <div class="envelope__paper">
+          <p class="envelope__invite">Trân trọng kính mời</p>
+          <p class="envelope__guest" id="guest-name"></p>
+          <p class="envelope__text" data-bind="letter"></p>
+        </div>
+        <div class="envelope__front"></div>
+      </div>
+    </section>
+
+    <!-- 3. Ngày cưới + lịch 3 ngày -->
+    <section class="date">
+      <p class="date__big" data-anim="left" data-bind="ceremonyYmd"></p>
+      <div class="calendar" id="calendar"><!-- render từ config.ceremony --></div>
+    </section>
+
+    <!-- 4. Save the date -->
+    <section class="save">
+      <svg class="curve curve--heart" viewBox="0 0 430 130" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 98 C 90 122, 200 112, 272 62 C 236 40, 238 6, 262 8 C 272 9, 276 20, 278 26 C 282 14, 300 4, 306 22 C 312 40, 290 52, 272 62 C 320 56, 380 50, 430 58"/>
+      </svg>
+      <div class="photo" data-anim="up"><img class="tilt zoomable" style="--r:1deg" data-src="saveTheDate" alt="Ảnh cưới" /></div>
+      <h2 class="script script--save" data-anim="right">Save The Date</h2>
+      <p class="quote quote--right" data-anim="up" data-bind="saveTheDate"></p>
+    </section>
+
+    <!-- 5. Love – You + đếm ngược -->
+    <section class="love">
+      <svg class="curve curve--love" viewBox="0 0 430 900" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 10 C 60 20, 80 60, 90 90 M 190 120 C 210 220, 230 260, 300 300 C 360 330, 420 300, 440 330"/>
+      </svg>
+      <div class="photo photo--wide" data-anim="up"><img class="tilt zoomable" style="--r:-3deg" data-src="love" alt="Ảnh cưới" /></div>
+      <p class="quote quote--left" data-anim="up" data-bind="grateful"></p>
+      <h2 class="script script--love" data-anim="left">Love</h2>
+      <div class="photo photo--wide" data-anim="up"><img class="tilt zoomable" style="--r:-1deg" data-src="you" alt="Ảnh cưới" /></div>
+      <h2 class="script script--you" data-anim="right">You</h2>
+
+      <div class="countdown" id="countdown" data-anim="up">
+        <div class="countdown__box"><b data-unit="days">0</b><small>ngày</small></div>
+        <div class="countdown__box"><b data-unit="hours">0</b><small>giờ</small></div>
+        <div class="countdown__box"><b data-unit="minutes">0</b><small>phút</small></div>
+        <div class="countdown__box"><b data-unit="seconds">0</b><small>giây</small></div>
+      </div>
+
+      <p class="quote quote--center" data-anim="up" data-bind="journey"></p>
+    </section>
+
+    <!-- 6. Wedding + lịch trình -->
+    <section class="wedding">
+      <svg class="curve curve--wedding" viewBox="0 0 430 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M440 10 C 400 40, 360 60, 300 70 M 60 140 C 40 170, 20 185, -10 190"/>
+      </svg>
+      <div class="photo" data-anim="up"><img class="tilt zoomable" style="--r:-1deg" data-src="wedding" alt="Ảnh cưới" /></div>
+      <h2 class="script script--wedding" data-anim="left">Wedding</h2>
+
+      <div class="timeline">
+        <svg class="timeline__line" viewBox="0 0 430 640" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 C 70 60, 120 90, 135 130 C 170 210, 230 250, 230 300 C 230 330, 200 350, 212 362 C 225 372, 232 350, 222 345 C 205 340, 225 420, 268 500 C 285 540, 250 570, 240 610 M 228 596 L 240 612 L 254 598"/>
+        </svg>
+        <div class="timeline__items" id="timeline"><!-- render từ config.timeline --></div>
+      </div>
+    </section>
+
+    <!-- 7. Groom & Bride -->
+    <section class="couple">
+      <svg class="curve curve--couple" viewBox="0 0 430 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M200 0 C 260 20, 300 40, 340 60 C 380 80, 400 110, 410 150 C 420 200, 400 240, 440 270"/>
+      </svg>
+      <div class="photo" data-anim="up"><img class="tilt zoomable" style="--r:-3deg" data-src="couple" alt="Ảnh cưới" /></div>
+      <div class="couple__names" id="families"><!-- render từ config.groom/bride/families --></div>
+      <p class="quote quote--center" data-anim="up" data-bind="counting"></p>
+    </section>
+
+    <!-- 8. Địa điểm + bản đồ -->
+    <section class="address">
+      <svg class="curve curve--address" viewBox="0 0 430 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M440 60 C 420 100, 400 110, 340 120 C 300 126, 300 140, 290 150 M 0 250 C 30 240, 50 236, 70 240"/>
+      </svg>
+      <h2 class="script script--address" data-anim="up">Wedding Address</h2>
+      <p class="address__name" data-anim="up" data-bind="venueName"></p>
+      <p class="address__line" data-anim="up" data-bind="venueAddress"></p>
+      <div class="map" data-anim="up">
+        <iframe id="map-frame" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="map__link" id="map-link" target="_blank" rel="noopener">Mở trong Google Map ↗</a>
+      </div>
+      <div class="photo photo--wide" data-anim="up"><img class="tilt zoomable" style="--r:2deg" data-src="address" alt="Ảnh cưới" /></div>
+      <p class="caps center" data-anim="up" data-bind="ending"></p>
+      <div class="photo photo--narrow" data-anim="up"><img class="tilt zoomable" style="--r:-3deg" data-src="ending" alt="Ảnh cưới" /></div>
+      <svg class="curve curve--heart2" viewBox="0 0 430 130" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 30 C 60 80, 140 110, 230 96 C 200 70, 210 40, 228 44 C 236 46, 238 56, 240 60 C 244 50, 262 44, 262 62 C 262 80, 245 90, 230 96 C 300 100, 380 90, 430 80"/>
+      </svg>
+    </section>
+
+    <!-- 9. Xác nhận tham dự -->
+    <section class="rsvp" id="rsvp">
+      <form class="rsvp__form" id="rsvp-form" data-anim="up">
+        <h3>Xác nhận tham dự</h3>
+        <label>Họ và tên
+          <input name="name" placeholder="Nhập tên của bạn" maxlength="40" required />
+        </label>
+        <fieldset>
+          <legend>Bạn sẽ tham dự chứ?</legend>
+          <label class="radio"><input type="radio" name="attend" value="yes" checked /> Có, tôi sẽ tham dự</label>
+          <label class="radio"><input type="radio" name="attend" value="no" /> Tôi bận, rất tiếc không thể tham dự</label>
+        </fieldset>
+        <label>Số lượng người tham dự
+          <select name="count">
+            <option value="">Chọn số người tham dự</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </label>
+        <button type="submit">Gửi xác nhận</button>
+        <p class="rsvp__done" id="rsvp-done" hidden></p>
+      </form>
+    </section>
+
+    <!-- 10. Lời cảm ơn -->
+    <section class="thanks">
+      <h2 class="script script--thanks" data-anim="up">Thank You</h2>
+    </section>
+  </main>
+
+  <!-- Thanh dưới: lời chúc, bắn tim, RSVP -->
+  <div class="dock">
+    <ul class="wishes" id="wishes"></ul>
+    <div class="dock__bar">
+      <a class="dock__rsvp" href="#rsvp" aria-label="Xác nhận tham dự">RSVP</a>
+      <form class="wish-form" id="wish-form">
+        <input name="name" placeholder="Tên" maxlength="30" required />
+        <input name="text" placeholder="Gửi lời chúc..." maxlength="120" required />
+        <button type="submit" aria-label="Gửi">➤</button>
+      </form>
+      <button class="heart-btn" id="btn-heart" aria-label="Bắn tim">❤ <span id="heart-count">0</span></button>
+    </div>
+  </div>
+
+  <!-- Xem ảnh phóng to -->
+  <div class="lightbox" id="lightbox" hidden><img alt="" /></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/interactions.js"></script>
+</body>
+</html>

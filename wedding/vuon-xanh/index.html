@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp cưới</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Lora:wght@400;500&family=Be+Vietnam+Pro:wght@300;400&family=Dancing+Script:wght@400;500&family=Patrick+Hand&family=Josefin+Sans:wght@300&family=Cormorant+Garamond:wght@300;400&family=Great+Vibes&display=swap&subset=vietnamese" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Nút điều khiển nổi -->
+  <button class="fab fab--scroll" id="btn-autoscroll" title="Tự động cuộn" aria-label="Tự động cuộn">
+    <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+  <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
+    <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+  </button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <!-- Hình trái tim dùng lại nhiều lần -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 32 28">
+      <path d="M16 27.5S1 18.6 1 8.9C1 4.4 4.5 1 8.7 1c3 0 5.6 1.7 7.3 4.3C17.7 2.7 20.3 1 23.3 1 27.5 1 31 4.4 31 8.9c0 9.7-15 18.6-15 18.6z"/>
+    </symbol>
+  </svg>
+
+  <main class="card">
+
+    <!-- 1. Ảnh bìa: WE GET MARRIED + ngày cưới -->
+    <section class="hero">
+      <img class="hero__photo" data-src="hero" alt="Ảnh cưới" />
+      <h1 class="hero__title" data-anim="up" id="hero-title"></h1>
+      <p class="hero__date" data-anim="up" data-bind="ceremonyDots"></p>
+    </section>
+
+    <!-- 2. Tên cô dâu chú rể + ảnh ngang + lời mở đầu -->
+    <section class="intro">
+      <h2 class="couple" data-anim="up" data-bind="coupleShort"></h2>
+      <p class="hand hand--lg" data-anim="zoom" data-bind="handNote"></p>
+      <svg class="heart heart--sm pulse" data-anim="zoom"><use href="#heart"/></svg>
+      <img class="intro__photo zoomable" data-src="intro" alt="Ảnh cưới" data-anim="flip" />
+      <p class="hand" data-anim="zoom" data-lines="loveQuote"></p>
+      <p class="prose" data-anim="up" data-lines="intro"></p>
+    </section>
+
+    <!-- 3. Welcome: ảnh khung vòm + dải lời mời -->
+    <section class="welcome">
+      <svg class="welcome__arc" viewBox="0 0 380 110" data-anim="flip" aria-hidden="true">
+        <path id="arc-path" d="M20 105 A 175 175 0 0 1 360 105" fill="none" />
+        <text><textPath href="#arc-path" startOffset="50%" text-anchor="middle" id="arc-text"></textPath></text>
+      </svg>
+      <img class="welcome__photo zoomable" data-src="welcome" alt="Ảnh cưới" data-anim="flip" />
+      <p class="welcome__band" data-anim="up" data-lines="inviteBand"></p>
+    </section>
+
+    <!-- 4. Câu chuyện + 2 ảnh + lịch tháng -->
+    <section class="story">
+      <p class="prose" data-anim="up" data-lines="story"></p>
+      <div class="pair">
+        <img class="zoomable" data-src="pair.0" alt="" data-anim="left" />
+        <img class="zoomable" data-src="pair.1" alt="" data-anim="right" />
+      </div>
+      <div class="calendar-photo" data-anim="flip">
+        <img data-src="calendar" alt="" />
+        <div class="calendar" id="calendar" data-anim="zoom"><!-- render từ ngày cưới --></div>
+      </div>
+    </section>
+
+    <!-- 5. Lời yêu thương -->
+    <section class="quotes">
+      <p class="prose" data-anim="up" data-bind="luck"></p>
+      <p class="hand" data-anim="zoom" data-lines="songQuote"></p>
+      <p class="prose" data-anim="up" data-lines="eyes"></p>
+    </section>
+
+    <!-- 6. Đếm ngược + ảnh + thơ -->
+    <section class="countdown-wrap">
+      <div class="countdown" id="countdown" data-anim="flipx">
+        <div class="countdown__box"><b data-unit="days">00</b><small>Ngày</small></div>
+        <div class="countdown__box"><b data-unit="hours">00</b><small>Giờ</small></div>
+        <div class="countdown__box"><b data-unit="minutes">00</b><small>Phút</small></div>
+        <div class="countdown__box"><b data-unit="seconds">00</b><small>Giây</small></div>
+      </div>
+      <img class="wide-photo zoomable" data-src="wide" alt="" data-anim="flip" />
+      <svg class="heart heart--sm pulse" data-anim="zoom"><use href="#heart"/></svg>
+      <img class="tall-photo zoomable" data-src="tall" alt="" data-anim="flip" />
+      <h2 class="thin-title" data-anim="zoom" data-bind="poemTitle"></h2>
+      <p class="prose" data-anim="up" data-lines="poem"></p>
+    </section>
+
+    <!-- 7. Thời gian & địa điểm -->
+    <section class="event">
+      <svg class="bow" viewBox="0 0 100 80" data-anim="zoom" aria-hidden="true">
+        <path d="M50 30 C 38 10, 8 4, 6 20 C 4 34, 34 36, 50 30 C 66 36, 96 34, 94 20 C 92 4, 62 10, 50 30 Z
+                 M50 30 C 44 44, 36 58, 30 76 M50 30 C 56 44, 62 58, 68 72" />
+      </svg>
+      <p class="script" data-anim="up">Hôn lễ được tổ chức vào</p>
+      <p class="event__time" data-anim="up" data-bind="ceremonyTimeWeekday"></p>
+      <div class="date-row">
+        <span class="date-row__side" data-anim="left" data-bind="ceremonyMonth"></span>
+        <span class="date-row__day" data-anim="zoom" data-bind="ceremonyDay"></span>
+        <span class="date-row__side" data-anim="right" data-bind="ceremonyYear"></span>
+      </div>
+      <p class="sans small" data-anim="up" data-bind="lunar"></p>
+
+      <div class="reception" data-anim="up">
+        <p class="sans small">Tiệc chung vui · <span data-bind="receptionWeekdayDate"></span></p>
+        <p class="sans small">Đón khách <b data-bind="welcomeTime"></b> · Khai tiệc <b data-bind="startTime"></b></p>
+      </div>
+
+      <div class="families" id="families"><!-- render từ config.families --></div>
+
+      <p class="script" data-anim="up" data-bind="venueTitle"></p>
+      <p class="sans" data-anim="up" data-bind="venueAddress"></p>
+      <div class="map" data-anim="up">
+        <iframe id="map-frame" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="map__link" id="map-link" target="_blank" rel="noopener">Mở trong Google Maps</a>
+      </div>
+
+      <div class="pair pair--venue">
+        <img class="zoomable" data-src="venue.0" alt="" data-anim="left" />
+        <img class="zoomable" data-src="venue.1" alt="" data-anim="right" />
+      </div>
+    </section>
+
+    <!-- 8. Sổ ký tên -->
+    <section class="guestbook">
+      <p class="script" data-anim="up" data-bind="guestbookTitle"></p>
+      <div class="guestbook__frame" data-anim="zoom">
+        <div class="guestbook__signatures" id="signatures"></div>
+        <p class="guestbook__hint" id="sign-hint">Chữ ký của bạn sẽ xuất hiện ở đây</p>
+      </div>
+      <button class="btn btn--pulse" id="btn-sign">Nhấn để ký tên</button>
+    </section>
+
+    <!-- 9. Ảnh so le + chữ Hỷ -->
+    <section class="collage">
+      <img class="collage__a zoomable" data-src="collage.0" alt="" data-anim="flip" />
+      <svg class="collage__heart" viewBox="0 0 32 28" data-anim="right" aria-hidden="true">
+        <use href="#heart"/>
+        <path class="ring" d="M16 22.5S5.5 16 5.5 9.6c0-2.6 2-4.6 4.4-4.6 2.3 0 4.4 1.6 6.1 4.2 1.7-2.6 3.8-4.2 6.1-4.2 2.4 0 4.4 2 4.4 4.6 0 6.4-10.5 12.9-10.5 12.9z"/>
+        <path class="ring" d="M16 17.5S9.5 13.4 9.5 10c0-1.4 1-2.4 2.3-2.4 1.6 0 2.9 1.3 4.2 3.3 1.3-2 2.6-3.3 4.2-3.3 1.3 0 2.3 1 2.3 2.4 0 3.4-6.5 7.5-6.5 7.5z"/>
+      </svg>
+      <img class="collage__b zoomable" data-src="collage.1" alt="" data-anim="right" />
+      <span class="double-happiness" data-anim="left" aria-hidden="true">囍</span>
+    </section>
+
+    <!-- 10. Xác nhận tham dự -->
+    <section class="rsvp" id="rsvp-section">
+      <form class="rsvp__form" id="rsvp-form" data-anim="up">
+        <h3>Xác nhận tham dự</h3>
+        <p class="rsvp__guest">Kính gửi: <b id="guest-name"></b></p>
+        <label>Họ và tên
+          <input name="name" placeholder="Nhập tên của bạn" maxlength="40" required />
+        </label>
+        <fieldset>
+          <legend>Bạn sẽ tham dự chứ?</legend>
+          <label class="radio"><input type="radio" name="attend" value="yes" checked /> Có, tôi sẽ tham dự</label>
+          <label class="radio"><input type="radio" name="attend" value="no" /> Tôi bận, rất tiếc không thể tham dự</label>
+        </fieldset>
+        <label>Số lượng người tham dự
+          <select name="count" id="rsvp-count"></select>
+        </label>
+        <button class="btn" type="submit">Gửi xác nhận</button>
+        <p class="rsvp__done" id="rsvp-done" hidden></p>
+      </form>
+    </section>
+
+    <!-- 11. Cảm ơn + lời chúc -->
+    <section class="thanks">
+      <p class="thanks__big" data-anim="zoom">Thank you</p>
+      <p class="thanks__names" data-anim="up" data-bind="coupleShort"></p>
+
+      <ul class="wishes" id="wishes"></ul>
+      <form class="wish-form" id="wish-form">
+        <input name="name" placeholder="Tên bạn" maxlength="30" required />
+        <input name="text" placeholder="Gửi lời chúc..." maxlength="120" required />
+        <button type="submit" aria-label="Gửi">➤</button>
+      </form>
+      <div class="thanks__actions">
+        <button class="pill" id="btn-gift" hidden>🎁 Mừng cưới</button>
+        <button class="pill heart-btn" id="btn-heart" aria-label="Bắn tim">❤ <span id="heart-count">0</span></button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hộp thoại ký tên -->
+  <dialog class="modal" id="sign-modal">
+    <p class="modal__title">Ký tên chúc mừng</p>
+    <canvas id="sign-pad" width="600" height="300"></canvas>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" data-action="clear">Xoá</button>
+      <button class="btn btn--ghost" data-action="close">Huỷ</button>
+      <button class="btn" data-action="save">Lưu</button>
+    </div>
+  </dialog>
+
+  <!-- Hộp mừng cưới -->
+  <dialog class="modal" id="gift-modal">
+    <p class="modal__title">Hộp mừng cưới</p>
+    <div class="gift-list" id="gift-list"></div>
+    <div class="modal__actions">
+      <button class="btn" data-action="close">Đóng</button>
+    </div>
+  </dialog>
+
+  <!-- Xem ảnh phóng to -->
+  <div class="lightbox" id="lightbox" hidden><img alt="" /></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/interactions.js"></script>
+</body>
+</html>

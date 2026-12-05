@@ -1,0 +1,347 @@
+/* ============================================================
+   Thiệp cưới "Ánh Sáng Mờ Ảo Be"
+   Mục lục:
+     1. Biến (màu, font)        6. Ảnh ngang, thơ, ảnh lớn
+     2. Nền tảng & tiện ích     7. Thư mời, đếm ngược, liên hệ
+     3. Nút nổi                 8. Địa chỉ & bản đồ
+     4. Hero                    9. Xác nhận tham dự
+     5. Câu chuyện, We get married, tin rằng
+                               10. Cảm ơn & lời chúc, lightbox, hiệu ứng
+   ============================================================ */
+
+/* ---------- 1. Biến ---------- */
+:root {
+  --ink: #000;
+  --paper: #fcf7f2;           /* nền be */
+  --muted: #999;              /* đường kẻ mảnh */
+  --accent: #8b7053;          /* nâu be: đếm ngược, nút xác nhận */
+  --dark: #0e0d0d;            /* nút liên hệ */
+  --heart: #a3141c;
+  --card-width: 430px;
+
+  /* Đổi font ở đây. Font gốc (Signora, Mallong, BethanWhite) là font thương mại;
+     dưới đây là font Google thay thế có hỗ trợ tiếng Việt. */
+  --font-body: "Cormorant Garamond", "Times New Roman", serif;   /* thay Signora */
+  --font-title: "Playfair Display", "Times New Roman", serif;    /* thay Mallong */
+  --font-script: "Great Vibes", cursive;                         /* thay BethanWhite */
+  --font-sans: "Quicksand", Arial, sans-serif;
+}
+
+/* ---------- 2. Nền tảng ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #e9e3dc;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  width: 100%;
+  max-width: var(--card-width);
+  margin: 0 auto;
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: 0 0 40px rgb(0 0 0 / 0.08);
+}
+
+section { position: relative; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.zoomable { cursor: zoom-in; }
+.center { text-align: center; }
+
+.heading { font-family: var(--font-title); font-weight: 700; font-size: 22px; letter-spacing: 0.03em; }
+.h-line  { display: block; height: 1px; background: var(--muted); }
+.v-line  { display: block; width: 1px; background: var(--muted); }
+
+.full-photo { width: 100%; }
+
+/* ---------- 3. Nút nổi ---------- */
+.fab {
+  position: fixed; top: 10px; z-index: 50;
+  width: 36px; height: 36px; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgb(14 13 13 / 0.8); color: #fff;
+  transition: transform 0.2s;
+}
+.fab[hidden] { display: none; }
+.fab:hover { transform: scale(1.08); }
+.fab svg { width: 18px; height: 18px; fill: currentColor; }
+.fab--scroll { left: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
+.fab--music  { right: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
+.fab--scroll .icon-pause, .fab--scroll.is-active .icon-play { display: none; }
+.fab--scroll.is-active .icon-pause { display: block; }
+.fab--music.is-playing { animation: spin 4s linear infinite; }
+
+/* ---------- 4. Hero ---------- */
+.hero { padding-top: 30px; }
+.hero__text {
+  position: relative; z-index: 2;
+  display: flex; justify-content: space-between; gap: 10px;
+  padding: 0 10px 0 20px;
+}
+.display { font-size: 31px; line-height: 1.25; font-weight: 500; }
+.hero__left { padding-top: 26px; }
+.hero__left .display + .display { margin-top: 2px; }
+.hero__sub { font-size: 21px; line-height: 1.2; margin-top: 22px; max-width: 170px; }
+.hero__right { width: 180px; text-align: center; }
+.hero__tagline { font-size: 19px; max-width: 150px; margin: 0 auto; text-transform: uppercase; line-height: 1.15; }
+.hero__right .display { text-align: left; margin-top: 46px; padding-left: 6px; line-height: 1.1; }
+
+.hero__photo {
+  position: relative; z-index: 1;
+  width: 100%; aspect-ratio: 430 / 643; object-fit: cover;
+  margin-top: -110px;
+  /* thay cho mask "crop-shape 067": mờ dần trên & dưới */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%);
+}
+.hero__names {
+  position: relative; z-index: 2;
+  margin: -42px 0 0 auto; width: 200px; padding-right: 10px;
+  font-size: 23px; line-height: 1.6;
+}
+
+/* ---------- 5. Câu chuyện ---------- */
+.story { padding: 50px 28px 0 36px; }
+.story__text { font-size: 20px; line-height: 1.22; margin-top: 26px; }
+
+.couple-line {
+  display: flex; justify-content: flex-end; align-items: center; gap: 10px;
+  margin: 26px -6px 0 0; padding-bottom: 6px;
+  font-size: 23px; letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--muted);
+  margin-left: 102px;
+}
+.heart { width: 18px; height: 16px; fill: var(--heart); }
+
+.story__photo-wrap { position: relative; margin-top: 42px; }
+.story__photo { width: 265px; aspect-ratio: 265 / 398; object-fit: cover; margin-left: auto; margin-right: -4px; }
+.love-word {
+  position: absolute; left: -62px; top: 190px; z-index: 2;
+  font-family: var(--font-script); font-size: 124px; letter-spacing: 0.12em;
+  color: rgb(0 0 0 / 0.39); transform: rotate(-49.5deg); pointer-events: none;
+}
+
+.quote { display: flex; align-items: flex-end; gap: 12px; font-size: 19px; line-height: 1.35; letter-spacing: 0.04em; }
+.quote--right { margin: 8px -4px 0 0; text-align: right; }
+.quote--right .h-line { width: 96px; flex: none; margin-bottom: 36px; }
+.quote--right div { flex: 1; }
+
+.letter { margin: 58px 0 0; padding-right: 10px; font-size: 17.5px; line-height: 1.66; letter-spacing: 0.05em; text-align: center; }
+
+/* We get married */
+.married { padding-top: 40px; }
+.married__title { font-family: var(--font-sans); font-weight: 500; font-size: 22px; letter-spacing: 0.04em; text-align: center; margin-top: 30px; }
+.married__sub, .married__poem { font-size: 19.5px; text-align: center; padding: 0 64px; }
+.married__sub { margin-top: 30px; line-height: 1.2; }
+.married__poem { margin-top: 48px; line-height: 1.49; letter-spacing: 0.04em; padding: 0 46px; }
+
+.pair { display: grid; grid-template-columns: 208px 209px; justify-content: space-between; align-items: start; margin-top: 4px; }
+.pair img { width: 100%; object-fit: cover; }
+.pair img:first-child { aspect-ratio: 208 / 314; }
+.pair img:last-child  { aspect-ratio: 209 / 321; margin-top: 27px; }
+
+.quote--galaxy { margin: 26px 24px 0 0; justify-content: flex-end; text-align: right; font-size: 19px; line-height: 1.15; letter-spacing: 0; }
+.quote--galaxy div { width: 252px; }
+.quote--galaxy .h-line { width: 97px; flex: none; align-self: flex-start; margin-top: 18px; }
+
+/* Chúng mình luôn tin rằng */
+.believe { margin-top: 30px; min-height: 486px; }
+.believe__bg {
+  position: absolute; inset: 0 0 auto; width: 100%; height: 486px; object-fit: cover;
+  opacity: 0.19;
+}
+.believe__text {
+  position: relative; width: 268px; padding: 36px 0 0 25px;
+  font-size: 15.5px; line-height: 1.53; letter-spacing: 0.06em;
+}
+
+/* ---------- 6. Ảnh ngang, thơ, ảnh lớn ---------- */
+.landscapes { padding: 22px 28px 0; }
+.landscapes img { width: 100%; aspect-ratio: 374 / 235; object-fit: cover; }
+.landscapes img + img { margin-top: 18px; }
+.beauty { width: 274px; margin: 24px 0 0 auto; text-align: right; font-size: 19px; line-height: 1.46; letter-spacing: 0.04em; }
+.beauty__love { font-family: var(--font-sans); font-size: 18px; margin-top: 4px; }
+
+.big { margin-top: -6px; }
+.big__photo {
+  width: 100%; aspect-ratio: 430 / 637; object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%);
+}
+
+/* ---------- 7. Thư mời, đếm ngược, liên hệ ---------- */
+.event {
+  display: grid; grid-template-columns: 110px 1fr;
+  margin-top: -40px; padding: 0 0 0 29px;
+}
+.event__aside { display: flex; flex-direction: column; align-items: flex-start; }
+.event__vtitle { width: 52px; text-align: center; font-size: 21px; line-height: 1.45; letter-spacing: 0.04em; }
+.event__aside .v-line { height: 90px; margin: 6px 0 0 26px; }
+
+.countdown { display: flex; flex-direction: column; gap: 5px; margin: 6px 0 0 15px; }
+.countdown__box {
+  width: 48px; padding: 5px 0; display: flex; flex-direction: column; align-items: center;
+  color: var(--accent); background: var(--paper);
+  border: 1px solid rgb(139 112 83 / 0.25);
+}
+.countdown__box b { font-family: var(--font-sans); font-size: 17px; line-height: 23px; font-weight: 500; display: inline-block; }
+.countdown__box small { font-family: var(--font-sans); font-size: 10.5px; }
+.countdown b.flip { animation: flip 0.45s ease-out; }
+
+.event__main { display: flex; flex-direction: column; align-items: flex-end; }
+.event__time { width: 236px; text-align: center; font-size: 17.5px; line-height: 1.3; letter-spacing: 0.05em; }
+.event__invite { font-family: var(--font-script); font-size: 26px; letter-spacing: 0; }
+.event__guest { font-size: 22px; font-weight: 600; margin-bottom: 14px; }
+.event__title { font-size: 21px; font-weight: 500; line-height: 1.2; letter-spacing: 0.08em; margin-bottom: 14px; }
+.event__time p + p { margin-top: 4px; }
+.event__reception { font-size: 15.5px; }
+.event__reception b { font-weight: 700; }
+
+.contact { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.contact--bride { width: 198px; margin: 70px 1px 0 0; }
+.contact--groom { width: 172px; margin-left: -26px; }
+.circle {
+  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+  /* thay cho mask "crop-shape 079": tròn, viền mờ */
+  -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 71%);
+          mask-image: radial-gradient(circle, #000 60%, transparent 71%);
+}
+.btn-contact {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 103px; height: 34px; background: var(--dark); color: #fff;
+  font: 13.8px Arial, sans-serif; text-decoration: none;
+  transition: transform 0.2s;
+}
+.btn-contact:hover { transform: translateY(-2px); }
+.btn-contact[hidden] { display: none; }
+.btn-contact svg { width: 15px; height: 15px; fill: currentColor; }
+
+.event__bottom {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: 146px 1fr; gap: 0; align-items: start;
+  margin-top: 6px;
+}
+.event__poem { margin-top: 118px; padding-right: 10px; font-size: 15.5px; line-height: 1.69; letter-spacing: 0.05em; }
+
+/* ---------- 8. Địa chỉ & bản đồ ---------- */
+.address { padding: 30px 40px 0; }
+.address__title {
+  display: flex; align-items: flex-end; justify-content: flex-end; gap: 2px;
+  font-size: 19px; font-weight: 500; letter-spacing: 0.05em; margin-right: -4px;
+}
+.address__title svg { width: 18px; height: 18px; margin: 0 0 -20px -14px; }
+.map { position: relative; margin-top: 12px; height: 252px; background: #ebe4dc; }
+.map iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map__open {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  padding: 4px 10px; border-radius: 6px; background: #fff; color: #000;
+  font: 700 12px Arial, sans-serif; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+  animation: bounce 5s ease-in-out infinite;
+}
+.address__venue { margin-top: 18px; text-align: center; font-size: 19px; letter-spacing: 0.05em; line-height: 1.3; }
+.families { display: flex; justify-content: space-between; gap: 16px; margin-top: 22px; padding-bottom: 26px; }
+.family { flex: 1; text-align: center; }
+.family h4 { font-family: var(--font-title); font-weight: 700; font-size: 17px; letter-spacing: 0.05em; }
+.family p { font-size: 16px; line-height: 1.35; margin-top: 4px; }
+
+/* ---------- 9. Xác nhận tham dự ---------- */
+.rsvp__form {
+  width: 309px; margin: 42px auto 0; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+  background: #fff; color: #333; border: 1px solid #e0e0e0; border-radius: 4px;
+  box-shadow: 0 0 10px rgb(0 0 0 / 0.5);
+  font: 12px Arial, sans-serif;
+}
+.rsvp__form h3 { text-align: center; font-size: 15.5px; margin-bottom: 6px; }
+.rsvp__form label { display: block; }
+.rsvp__form fieldset { border: 0; display: flex; flex-direction: column; gap: 6px; }
+.rsvp__form legend { margin-bottom: 6px; }
+.rsvp__form input:not([type="radio"]), .rsvp__form select {
+  display: block; width: 100%; margin-top: 5px; padding: 4px 7px;
+  border: 1px solid #e0e0e0; border-radius: 4px; background: #fff; color: #333; font-size: 12px;
+}
+.rsvp__form .radio { display: flex; align-items: center; gap: 6px; }
+.rsvp__form .radio input { accent-color: var(--accent); }
+.rsvp__form button {
+  margin-top: 6px; padding: 6px 12px; border: 0; border-radius: 4px;
+  background: var(--accent); color: #fff; font-size: 12px;
+}
+.rsvp__done { color: var(--accent); text-align: center; font-weight: 700; }
+
+/* ---------- 10. Cảm ơn & lời chúc ---------- */
+.thanks { padding: 36px 30px 16px; text-align: center; }
+.thanks .heading { letter-spacing: 0.08em; }
+.thanks__date { font-size: 23px; font-weight: 700; letter-spacing: 0.15em; margin-top: 6px; }
+.thanks__text { font-size: 21px; line-height: 1.25; margin-top: 14px; }
+
+.wishes {
+  list-style: none; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  margin: 26px -16px 0; text-align: left;
+}
+.wishes li {
+  max-width: 92%; padding: 5px 12px; border-radius: 14px;
+  background: rgb(231 151 151 / 0.6); color: #fff;
+  font-family: Arial, sans-serif; font-size: 12px; font-weight: 400;
+  animation: wish-in 0.5s ease-out both;
+}
+.wish-bar { display: flex; gap: 8px; align-items: center; margin: 12px -16px 0; }
+.wish-form { flex: 1; display: flex; gap: 4px; min-width: 0; }
+.wish-form input {
+  min-width: 0; padding: 7px 10px; border: 0; border-radius: 16px;
+  background: rgb(0 0 0 / 0.45); color: #fff; font: 13px Arial, sans-serif;
+}
+.wish-form input[name="name"] { width: 30%; }
+.wish-form input[name="text"] { flex: 1; }
+.wish-form input::placeholder { color: #eee; font-style: italic; }
+.wish-form button { border: 0; background: none; color: var(--accent); font-size: 18px; }
+
+.heart-btn {
+  position: relative; flex: none;
+  padding: 6px 12px; border: 0; border-radius: 16px;
+  background: rgb(0 0 0 / 0.45); color: #ff6b81; font: 14px Arial, sans-serif;
+}
+.heart-btn span { color: #fff; }
+.flying-heart {
+  position: absolute; left: 50%; bottom: 100%;
+  color: #ff4d6d; font-size: 20px; pointer-events: none;
+  animation: fly-heart 1.2s ease-out forwards;
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; background: rgb(0 0 0 / 0.9); cursor: zoom-out;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 94vw; max-height: 92vh; }
+
+/* ---------- Hiệu ứng xuất hiện ([data-anim] + .is-visible) ---------- */
+[data-anim] { opacity: 0; transition: opacity 1.3s ease-out 0.3s, transform 1.3s ease-out 0.3s; }
+[data-anim="up"]    { transform: translateY(40px); }
+[data-anim="left"]  { transform: translateX(-60px); }
+[data-anim="right"] { transform: translateX(60px); }
+[data-anim].is-visible { opacity: 1; transform: none; }
+.love-word[data-anim] { transform: rotate(-49.5deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-anim] { opacity: 1; transform: none; transition: none; }
+  .love-word[data-anim] { transform: rotate(-49.5deg); }
+  *, *::before, *::after { animation: none !important; }
+}
+
+@keyframes spin     { to { transform: rotate(360deg); } }
+@keyframes bounce   { 0%, 80%, 100% { transform: translate(-50%, 0); } 88% { transform: translate(-50%, -6px); } }
+@keyframes flip     { from { transform: rotateX(90deg); opacity: 0.3; } to { transform: none; opacity: 1; } }
+@keyframes wish-in  { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fly-heart {
+  from { opacity: 1; transform: translate(-50%, 0) scale(0.6); }
+  to   { opacity: 0; transform: translate(calc(-50% + var(--dx)), -180px) scale(1.3); }
+}

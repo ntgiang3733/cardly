@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp cưới</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono&family=Pinyon+Script&display=swap&subset=vietnamese" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Nút điều khiển nổi -->
+  <button class="fab fab--scroll" id="btn-autoscroll" title="Tự động cuộn" aria-label="Tự động cuộn">
+    <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+  <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
+    <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+  </button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <main class="card">
+
+    <!-- 1. Mở đầu: Save The Date trên ảnh nền tối + 4 ảnh polaroid -->
+    <section class="hero">
+      <img class="hero__bg" data-src="hero" alt="" data-anim="fade" />
+      <img class="polaroid hero__pic hero__pic--tl" data-src="heroCorners.0" alt="" data-anim="left" />
+      <img class="polaroid hero__pic hero__pic--tr" data-src="heroCorners.1" alt="" data-anim="right" />
+      <img class="polaroid hero__pic hero__pic--bl" data-src="heroCorners.2" alt="" data-anim="left" />
+      <img class="polaroid hero__pic hero__pic--br" data-src="heroCorners.3" alt="" data-anim="right" />
+      <div class="hero__text">
+        <h1 class="std" data-anim="up">
+          <span class="std__save">Save</span>
+          <span class="std__row"><span class="std__the">The</span><span class="std__date">Date</span></span>
+        </h1>
+        <p class="hero__date" data-anim="left" data-bind="ceremonyDots"></p>
+        <p class="hero__names" data-anim="up" data-bind="coupleFull"></p>
+      </div>
+    </section>
+
+    <!-- 2. Chuyện của chúng mình -->
+    <section class="story">
+      <div class="story__head">
+        <h2 class="heading" data-anim="left">
+          <span>Chuyện</span>
+          <span class="heading__row"><small class="heading__of">Của</small>Chúng mình</span>
+        </h2>
+        <p class="story__years" data-anim="left" data-bind="storyYears"></p>
+        <img class="polaroid story__pin story__pin--1" data-src="storyPins.0" alt="" data-anim="right" />
+        <img class="polaroid story__pin story__pin--2" data-src="storyPins.1" alt="" data-anim="right" />
+      </div>
+      <div class="notebook" id="story-chapters"><!-- render từ config.story.chapters --></div>
+    </section>
+
+    <!-- 3. Chuyện của cô dâu -->
+    <section class="profile profile--bride">
+      <img class="profile__large" data-src="brideLarge" alt="Cô dâu" data-anim="right" />
+      <h2 class="heading profile__heading" data-anim="left">
+        <span>Chuyện</span>
+        <span class="heading__row"><small class="heading__of">Của</small>Cô Dâu</span>
+        <span class="profile__name" data-bind="brideFull"></span>
+      </h2>
+      <div class="note" data-anim="up" data-bind-paras="brideIntro"></div>
+      <img class="polaroid profile__small" data-src="brideSmall" alt="" data-anim="right" />
+    </section>
+
+    <!-- 4. Chuyện của chú rể -->
+    <section class="profile profile--groom">
+      <img class="profile__large" data-src="groomLarge" alt="Chú rể" data-anim="left" />
+      <h2 class="heading profile__heading" data-anim="right">
+        <span>Chuyện</span>
+        <span class="heading__row"><small class="heading__of">Của</small>Chú Rể</span>
+        <span class="profile__name" data-bind="groomFull"></span>
+      </h2>
+      <div class="note" data-anim="up" data-bind-paras="groomIntro"></div>
+      <img class="polaroid profile__small" data-src="groomSmall" alt="" data-anim="left" />
+    </section>
+
+    <!-- 5. Thiệp mời gấp 3 -->
+    <section class="invite">
+      <p class="invite__to" data-anim="up">
+        <span>Trân trọng kính mời</span>
+        <b id="guest-name"></b>
+      </p>
+      <div class="letter" data-anim="up">
+        <div class="letter__panel letter__panel--top">
+          <p class="caps" data-bind-lines="inviteTop"></p>
+          <p class="letter__names">
+            <span data-bind="groomFull"></span>
+            <span class="amp">&amp;</span>
+            <span data-bind="brideFull"></span>
+          </p>
+        </div>
+        <div class="letter__panel letter__panel--mid">
+          <p class="caps" data-bind-lines="inviteVenue"></p>
+          <p class="letter__venue" data-bind="venueName"></p>
+          <p data-bind-lines="venueAddress"></p>
+          <a class="letter__map" id="map-link" target="_blank" rel="noopener">Xem bản đồ</a>
+        </div>
+        <div class="letter__panel letter__panel--bottom">
+          <p class="letter__time" data-bind="startTime"></p>
+          <p class="small">Đón khách: <span data-bind="welcomeTime"></span></p>
+          <p data-bind="receptionDay"></p>
+          <p data-bind="receptionLunar"></p>
+          <p class="letter__thanks" data-bind-lines="inviteThanks"></p>
+        </div>
+      </div>
+      <div class="families" id="families"><!-- render từ config.families --></div>
+    </section>
+
+    <!-- 6. Phong bì + form xác nhận tham dự -->
+    <section class="rsvp" id="rsvp">
+      <img class="polaroid rsvp__side rsvp__side--l" data-src="inviteSides.0" alt="" data-anim="left" />
+      <img class="polaroid rsvp__side rsvp__side--r" data-src="inviteSides.1" alt="" data-anim="right" />
+      <div class="envelope" data-anim="up" aria-hidden="true"><span class="envelope__seal"></span></div>
+      <form class="rsvp__form" id="rsvp-form" data-anim="up">
+        <p class="rsvp__title">Save The Date</p>
+        <label>Tên của bạn
+          <input name="name" placeholder="Nhập tên của bạn" maxlength="40" required />
+        </label>
+        <fieldset>
+          <legend>Xác nhận tham dự</legend>
+          <label class="radio"><input type="radio" name="attend" value="yes" checked /> Có, tôi sẽ tham dự</label>
+          <label class="radio"><input type="radio" name="attend" value="no" /> Không, rất tiếc không thể tham dự</label>
+        </fieldset>
+        <label>Số người tham dự
+          <select name="guests">
+            <option value="1">1 người (chỉ mình tôi)</option>
+            <option value="2">2 người</option>
+            <option value="3">3 người</option>
+            <option value="4">4 người</option>
+            <option value="5">5 người trở lên</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Gửi</button>
+        <p class="rsvp__done" id="rsvp-done" hidden></p>
+      </form>
+    </section>
+
+    <!-- 7. Dải ảnh -->
+    <section class="film" id="gallery"><!-- render từ config.photos.gallery --></section>
+
+    <!-- 8. Kết thiệp -->
+    <section class="closing">
+      <h2 class="std std--dark" data-anim="up">
+        <span class="std__save">Save</span>
+        <span class="std__row"><span class="std__the">The</span><span class="std__date">Date</span></span>
+      </h2>
+      <p class="closing__date" data-anim="left" data-bind="ceremonyDots"></p>
+      <p class="closing__names" data-anim="up" data-bind="coupleFull"></p>
+      <div class="closing__text" data-anim="up" data-bind-paras="closing"></div>
+    </section>
+  </main>
+
+  <!-- Lời chúc nổi + thanh công cụ dưới -->
+  <ul class="wishes" id="wishes" aria-live="polite"></ul>
+  <div class="toolbar">
+    <a class="toolbar__icon" href="#rsvp" title="Xác nhận tham dự" aria-label="Xác nhận tham dự">
+      <svg viewBox="0 0 24 24"><path d="M3 7l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
+    </a>
+    <form class="wish-form" id="wish-form">
+      <input name="name" placeholder="Tên" maxlength="20" required />
+      <input name="text" placeholder="Gửi lời chúc..." maxlength="120" required />
+      <button type="submit" aria-label="Gửi">➤</button>
+    </form>
+    <button class="toolbar__heart" id="btn-heart" aria-label="Bắn tim">❤ <span id="heart-count">0</span></button>
+    <button class="toolbar__icon" id="btn-gift" title="Mừng cưới" aria-label="Mừng cưới" hidden>
+      <svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z"/></svg>
+    </button>
+  </div>
+
+  <!-- Hộp quà mừng cưới -->
+  <dialog class="modal" id="gift-modal">
+    <p class="rsvp__title">Hộp mừng cưới</p>
+    <div id="gift-list"></div>
+    <div class="modal__actions"><button class="btn" data-action="close">Đóng</button></div>
+  </dialog>
+
+  <!-- Xem ảnh phóng to -->
+  <div class="lightbox" id="lightbox" hidden><img alt="" /></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/interactions.js"></script>
+</body>
+</html>

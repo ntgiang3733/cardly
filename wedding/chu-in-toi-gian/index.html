@@ -8,15 +8,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Great+Vibes&family=Dancing+Script&display=swap&subset=vietnamese" />
+  <link rel="stylesheet" href="css/masks.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <!-- Nút điều khiển nổi -->
   <button class="fab fab--scroll" id="btn-autoscroll" title="Tự động cuộn" aria-label="Tự động cuộn">
-    <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    <img src="assets/decor/icon-play.png" alt="" />
   </button>
   <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
-    <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+    <img src="assets/decor/icon-music.png" alt="" />
   </button>
   <audio id="bg-music" loop preload="none"></audio>
 
@@ -50,7 +51,7 @@
           <p class="script">Trân trọng kính mời</p>
           <p class="invite__guest" id="guest-name"></p>
         </div>
-        <span class="double-happiness" data-anim="fade" aria-hidden="true">囍</span>
+        <img class="double-happiness" src="assets/decor/song-hy.png" alt="" data-anim="fade" />
       </div>
 
       <p class="caps small right" data-anim="up">Đến dự buổi tiệc chung vui cùng gia đình chúng tôi</p>
@@ -122,7 +123,7 @@
         <input name="text" placeholder="Gửi lời chúc..." maxlength="120" required />
         <button type="submit" aria-label="Gửi">➤</button>
       </form>
-      <button class="heart-btn" id="btn-heart" aria-label="Bắn tim">❤ <span id="heart-count">0</span></button>
+      <button class="heart-btn" id="btn-heart" aria-label="Bắn tim"><img src="assets/decor/icon-heart.png" alt="" /> Bắn tim <span id="heart-count">0</span></button>
     </section>
   </main>
 

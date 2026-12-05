@@ -12,7 +12,10 @@ tram-nam/
 │   ├── render.js       # Đổ dữ liệu config vào trang
 │   ├── effects.js      # Hiện dần khi cuộn, nhạc nền, tự cuộn
 │   └── interactions.js # Xác nhận tham dự, lời chúc, bắn tim, hộp mừng cưới, xem ảnh lớn
-└── assets/photos/      # Ảnh cưới
+├── assets/photos/      # Ảnh cưới
+└── assets/decor/       # Hình trang trí gốc của mẫu: hoa, ruy băng, phong bì, máy ảnh, máy đánh chữ,
+                        # hộp nhẫn, giấy note, trang sổ, 3 tấm thiệp gấp, mép giấy xé, khung ảnh răng cưa,
+                        # nền giấy, dải nền album (band-film.svg), icon RSVP / quà / bắn tim / nhạc
 ```
 
 ## Các phần của thiệp
@@ -42,4 +45,4 @@ Thanh dưới cùng: nút tới RSVP, ô gửi lời chúc (lời chúc hiện t
 
 - Xác nhận tham dự, lời chúc, số tim chỉ lưu trong `localStorage` trên máy người xem (không có server).
 - Font gốc (FZ Bohemian, SVN Dayland) là font thương mại, đã thay bằng Google Fonts có hỗ trợ tiếng Việt (Xanh Mono, Pinyon Script).
-- Các hình trang trí của mẫu gốc (hoa, ruy băng, máy đánh chữ, phong bì, hộp nhẫn...) không được tải về; phong bì, mép giấy xé, viền ảnh răng cưa được vẽ lại bằng CSS.
+- Hình trang trí dùng đúng ảnh gốc của mẫu (trong `assets/decor/`), khai báo trong `css/style.css` mục 3 ("Hình trang trí"). Muốn bỏ hình nào thì xoá thẻ `<span class="decor ...">` tương ứng trong `index.html`; muốn đổi thì thay file cùng tên. Mẫu này không dùng mask cắt ảnh nên không cần `css/masks.css`.

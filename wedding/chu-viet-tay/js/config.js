@@ -44,12 +44,13 @@ window.WEDDING_CONFIG = {
   /**
    * Lịch trình trong ngày. time: "HH:mm", hoặc dùng sẵn giờ ở trên:
    *   "@ceremony" (giờ lễ), "@welcome" (đón khách), "@start" (khai tiệc).
-   * icon: "chandelier" | "candles" | "glasses".
+   * icon: ảnh minh hoạ (có sẵn trong assets/decor/: icon-chandelier.png,
+   *       icon-candles.png, icon-ribbon-candles.png). Tối đa 3 mục.
    */
   timeline: [
-    { time: "@ceremony", title: "Wedding Ceremony", note: "The fruit of our love", icon: "candles" },
-    { time: "@welcome", title: "Guest Check-in", note: "Let’s meet with joy", icon: "chandelier" },
-    { time: "@start", title: "Wedding Banquet", note: "Let’s get the meal started.", icon: "glasses" },
+    { time: "@ceremony", title: "Wedding Ceremony", note: "The fruit of our love", icon: "assets/decor/icon-candles.png" },
+    { time: "@welcome", title: "Guest Check-in", note: "Let’s meet with joy", icon: "assets/decor/icon-chandelier.png" },
+    { time: "@start", title: "Wedding Banquet", note: "Let’s get the meal started.", icon: "assets/decor/icon-ribbon-candles.png" },
   ],
 
   /** Các đoạn chữ trên thiệp (giữ nguyên chữ mẫu, sửa tuỳ ý). Xuống dòng bằng \n. */

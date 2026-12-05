@@ -12,7 +12,8 @@ chu-viet-tay/
 │   ├── render.js       # Đổ dữ liệu config vào trang (lịch, lịch trình, bản đồ, ...)
 │   ├── effects.js      # Hiện dần khi cuộn, đếm ngược, nhạc nền, tự cuộn
 │   └── interactions.js # RSVP, lời chúc, bắn tim, xem ảnh lớn
-└── assets/photos/      # Ảnh cưới
+├── assets/photos/      # Ảnh cưới
+└── assets/decor/       # Ảnh trang trí gốc của mẫu: chữ viết tay, đường cong, phong thư, icon
 ```
 
 ## Các phần của thiệp
@@ -41,4 +42,6 @@ chu-viet-tay/
 ## Lưu ý
 
 - RSVP, lời chúc, số tim chỉ lưu trong `localStorage` trên máy người xem (không có server).
-- Chữ viết tay gốc là ảnh PNG + font thương mại; đã thay bằng font Google "Allison" và "Nunito" (có hỗ trợ tiếng Việt). Phong thư, đường cong, icon lịch trình vẽ lại bằng CSS / SVG.
+- Trang trí dùng ảnh gốc của mẫu trong `assets/decor/` (chữ viết tay "Wedding Invitation", "Save The Date", "Love", "You", "Wedding", "Groom", "Bride", "Wedding Address", "Thank You"; các đường cong đỏ; phong thư; vòng tròn khoanh ngày; icon lịch trình; icon nhạc, bắn tim). Muốn đổi thì thay file cùng tên. Đường dẫn nằm trong `css/style.css`, `js/render.js` và `timeline[].icon` trong `config.js`.
+- Tên khách trên phong thư, tên cô dâu chú rể, ngày giờ vẫn là chữ (không phải ảnh) để tự đổi theo config / `?to=`.
+- Font: "Nunito" (chữ thường) và "Allison" (tên khách trên phong thư) từ Google Fonts, có hỗ trợ tiếng Việt.

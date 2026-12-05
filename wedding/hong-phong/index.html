@@ -11,49 +11,28 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Hình hoa trang trí dùng lại nhiều lần -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <radialGradient id="g-red" cx="45%" cy="40%" r="60%">
-        <stop offset="0" stop-color="#9b2533" /><stop offset="0.7" stop-color="#6d1420" /><stop offset="1" stop-color="#4a0b14" />
-      </radialGradient>
-      <radialGradient id="g-cream" cx="45%" cy="40%" r="60%">
-        <stop offset="0" stop-color="#fffaf0" /><stop offset="0.7" stop-color="#eadcc2" /><stop offset="1" stop-color="#c9b08a" />
-      </radialGradient>
-      <g id="peony-red">
-        <circle r="22" fill="url(#g-red)" />
-        <path d="M-16-8a18 18 0 0 1 32 0M-14 8a16 16 0 0 0 28 0M-10-14a12 12 0 0 1 20 0" fill="none" stroke="#3d0710" stroke-width="1.6" opacity=".7" />
-        <circle r="6" fill="#4a0b14" />
-      </g>
-      <g id="peony-cream">
-        <circle r="15" fill="url(#g-cream)" />
-        <path d="M-10-5a11 11 0 0 1 20 0M-9 6a10 10 0 0 0 18 0" fill="none" stroke="#a88b62" stroke-width="1.2" opacity=".8" />
-        <circle r="4" fill="#c7a46b" />
-      </g>
-      <symbol id="flowers" viewBox="0 0 120 290">
-        <g fill="none" stroke="#6b4a2c" stroke-width="1.4">
-          <path d="M60 280C58 220 50 150 38 60" /><path d="M44 120C58 90 72 70 80 20" /><path d="M40 90C30 60 26 40 22 10" />
-        </g>
-        <g fill="#5a2a1f"><circle cx="38" cy="58" r="3" /><circle cx="34" cy="44" r="2.5" /><circle cx="80" cy="20" r="3" /><circle cx="76" cy="34" r="2.5" /><circle cx="22" cy="10" r="2.5" /><circle cx="25" cy="24" r="2" /><circle cx="71" cy="48" r="2" /></g>
-        <g fill="#9a8a5a" opacity=".9">
-          <path d="M30 150q-24-6-30 6q20 6 30-6z" /><path d="M86 180q22-10 30 0q-18 12-30 0z" /><path d="M20 210q-20 4-20 18q18-4 20-18z" /><path d="M70 110q18-14 30-8q-14 16-30 8z" />
-        </g>
-        <use href="#peony-red" transform="translate(40 168)" />
-        <use href="#peony-red" transform="translate(72 216) scale(.9)" />
-        <use href="#peony-cream" transform="translate(74 150)" />
-        <use href="#peony-cream" transform="translate(30 220) scale(.75)" />
-        <use href="#peony-red" transform="translate(52 120) scale(.6)" />
-        <use href="#peony-cream" transform="translate(60 250) scale(.55)" />
-      </symbol>
-    </defs>
-  </svg>
+  <!-- Màn hình mở thiệp (bấm "Mở thiệp" để vào). Link có #noi-dung sẽ bỏ qua màn này. -->
+  <div class="opener" id="opener">
+    <div class="opener__card">
+      <img class="opener__deco opener__deco--tl" src="assets/decor/heart-line.png" alt="" />
+      <img class="opener__deco opener__deco--br" src="assets/decor/heart-line.png" alt="" />
+      <div class="opener__text">
+        <h1 class="opener__names"><span data-bind="groomFull"></span><small>&amp;</small><span data-bind="brideFull"></span></h1>
+        <p class="opener__date">❦ <span data-bind="openerDate"></span></p>
+        <p class="opener__label">Kính mời</p>
+        <p class="opener__guest" data-bind="guest"></p>
+        <p class="opener__sub">đến dự buổi tiệc chung vui cùng gia đình</p>
+        <button class="opener__btn" id="btn-open">Mở thiệp</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Nút điều khiển nổi -->
   <button class="fab fab--scroll" id="btn-autoscroll" title="Tự động cuộn" aria-label="Tự động cuộn">
     <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
   </button>
   <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
-    <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+    <img src="assets/decor/icon-music.png" alt="" />
   </button>
   <audio id="bg-music" loop preload="none"></audio>
 
@@ -61,17 +40,16 @@
 
     <!-- 1. Save the date: phong bì + ảnh + tên -->
     <section class="hero">
+      <img class="castle castle--hero-1" src="assets/decor/castle.webp" alt="" />
+      <img class="castle castle--hero-2" src="assets/decor/castle.webp" alt="" />
+      <img class="castle castle--ceremony" src="assets/decor/castle.webp" alt="" />
       <p class="hero__eyebrow" data-anim="fade" data-bind="saveTheDate"></p>
 
       <div class="envelope" data-anim="up">
-        <span class="envelope__back"></span>
-        <span class="envelope__flap"></span>
+        <img class="envelope__back" src="assets/decor/envelope-back.webp" alt="" />
         <img class="envelope__photo" data-src="cover" alt="Ảnh cưới" />
-        <span class="envelope__front"></span>
-        <span class="envelope__seal" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg>
-        </span>
-        <svg class="flowers envelope__flowers" aria-hidden="true"><use href="#flowers" /></svg>
+        <img class="flowers envelope__flowers" src="assets/decor/flowers.webp" alt="" />
+        <img class="envelope__front" src="assets/decor/envelope-front.webp" alt="" />
       </div>
 
       <h1 class="names" data-anim="up">
@@ -98,11 +76,12 @@
       <div class="caps" data-bind-lines="ceremonyPlace"></div>
       <div class="when" id="when-ceremony"><!-- render: giờ, thứ, ngày, tháng, năm, âm lịch --></div>
 
-      <svg class="flowers panel__flowers panel__flowers--right" aria-hidden="true"><use href="#flowers" /></svg>
+      <img class="flowers panel__flowers panel__flowers--right" src="assets/decor/flowers.webp" alt="" />
     </section>
 
     <!-- 3. Trình chiếu ảnh -->
     <section class="slideshow-wrap">
+      <img class="castle castle--slideshow" src="assets/decor/castle.webp" alt="" />
       <div class="slideshow" id="slideshow" data-anim="up" role="button" aria-label="Xem ảnh lớn"><!-- render từ config.photos.slideshow --></div>
       <div class="slideshow__dots" id="slideshow-dots"></div>
     </section>
@@ -135,11 +114,12 @@
         </div>
       </div>
 
-      <svg class="flowers panel__flowers panel__flowers--left" aria-hidden="true"><use href="#flowers" /></svg>
+      <img class="flowers panel__flowers panel__flowers--left" src="assets/decor/flowers.webp" alt="" />
     </section>
 
     <!-- 5. Địa điểm -->
     <section class="venue">
+      <img class="castle castle--venue" src="assets/decor/castle.webp" alt="" />
       <h2 class="section-title" data-anim="up" data-bind="venueTitle"></h2>
       <p class="venue__address" data-anim="up" data-bind="venueAddress"></p>
       <div class="map" data-anim="up">
@@ -184,16 +164,7 @@
     <section class="gift" id="gift-section">
       <h2 class="section-title" data-anim="up" data-bind="giftTitle"></h2>
       <button class="gift__heart" id="btn-gift" aria-label="Xem thông tin mừng cưới" data-anim="up">
-        <svg viewBox="0 0 200 180" aria-hidden="true">
-          <defs>
-            <clipPath id="heart-clip"><path d="M100 172C40 128 6 96 6 56 6 26 30 6 58 6c18 0 32 10 42 24C110 16 124 6 142 6c28 0 52 20 52 50 0 40-34 72-94 116z"/></clipPath>
-          </defs>
-          <g clip-path="url(#heart-clip)" fill="none" stroke-linecap="round">
-            <path d="M-20 20 220 -40M-14 33 220 -24M-20 46 220 -8M-14 59 220 -1M-20 72 220 15M-14 85 220 31M-20 98 220 38M-14 111 220 54M-20 124 220 70M-14 137 220 77M-20 150 220 93M-14 163 220 109M-20 176 220 116M-14 189 220 132M-20 202 220 148" stroke="#c0262b" stroke-width="12" opacity=".9" />
-            <path d="M-10 26 215 -34M-10 39 205 -21M-10 52 215 -8M-10 65 205 5M-10 78 215 18M-10 91 205 31M-10 104 215 44M-10 117 205 57M-10 130 215 70M-10 143 205 83M-10 156 215 96M-10 169 205 109M-10 182 215 122M-10 195 205 135M-10 208 215 148" stroke="#a51d22" stroke-width="4" opacity=".6" />
-            <path d="M100 172C40 128 6 96 6 56 6 26 30 6 58 6c18 0 32 10 42 24C110 16 124 6 142 6c28 0 52 20 52 50 0 40-34 72-94 116z" stroke="#b3232a" stroke-width="6" opacity=".7" />
-          </g>
-        </svg>
+        <img src="assets/decor/gift-heart.png" alt="" />
       </button>
     </section>
 

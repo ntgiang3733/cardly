@@ -8,15 +8,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Quicksand:wght@500&display=swap&subset=vietnamese" />
+  <link rel="stylesheet" href="css/masks.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <!-- Nút điều khiển nổi -->
   <button class="fab fab--scroll" id="btn-autoscroll" title="Tự động cuộn" aria-label="Tự động cuộn">
-    <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    <img class="icon-play" src="assets/decor/icon-play.png" alt="" />
+    <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
   </button>
   <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
-    <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+    <img src="assets/decor/icon-music.png" alt="" />
   </button>
   <audio id="bg-music" loop preload="none"></audio>
 
@@ -49,7 +51,7 @@
 
       <div class="couple-line" data-anim="left">
         <span data-bind="groomShort"></span>
-        <svg class="heart" viewBox="2 3 20 18" aria-hidden="true"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg>
+        <img class="heart" src="assets/decor/heart.png" alt="" aria-hidden="true" />
         <span data-bind="brideShort"></span>
       </div>
 

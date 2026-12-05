@@ -16,7 +16,7 @@
     <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
   </button>
   <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
-    <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+    <img src="assets/decor/icon-music.png" alt="" />
   </button>
   <audio id="bg-music" loop preload="none"></audio>
 
@@ -26,12 +26,7 @@
     <section class="hero">
       <p class="hero__names" data-anim="up" data-bind="coupleFull"></p>
       <div class="hero__stage">
-        <div class="hero__pattern" aria-hidden="true">
-          <p><span>Wedding</span><span>Invitation</span></p>
-          <p><span>Wedding</span><span>Invitation</span></p>
-          <p><span>Wedding</span><span>Invitation</span></p>
-          <p><span>Wedding</span><span>Invitation</span></p>
-        </div>
+        <img class="hero__pattern" src="assets/decor/pattern-wedding-invitation.png" alt="" aria-hidden="true" />
         <div class="photo" data-anim="up"><img class="tilt zoomable" style="--r:-3deg" data-src="hero" alt="Ảnh cưới" /></div>
       </div>
       <p class="hero__tagline" data-anim="up" data-bind="tagline"></p>
@@ -40,13 +35,12 @@
     <!-- 2. Phong thư: lời mời khách + lời nhắn -->
     <section class="letter" data-anim="up">
       <div class="envelope">
-        <div class="envelope__back"></div>
+        <img class="envelope__img" src="assets/decor/envelope.png" alt="" />
         <div class="envelope__paper">
           <p class="envelope__invite">Trân trọng kính mời</p>
           <p class="envelope__guest" id="guest-name"></p>
           <p class="envelope__text" data-bind="letter"></p>
         </div>
-        <div class="envelope__front"></div>
       </div>
     </section>
 
@@ -58,24 +52,20 @@
 
     <!-- 4. Save the date -->
     <section class="save">
-      <svg class="curve curve--heart" viewBox="0 0 430 130" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 98 C 90 122, 200 112, 272 62 C 236 40, 238 6, 262 8 C 272 9, 276 20, 278 26 C 282 14, 300 4, 306 22 C 312 40, 290 52, 272 62 C 320 56, 380 50, 430 58"/>
-      </svg>
+      <img class="curve curve--heart" src="assets/decor/curve-heart.png" alt="" aria-hidden="true" />
       <div class="photo" data-anim="up"><img class="tilt zoomable" style="--r:1deg" data-src="saveTheDate" alt="Ảnh cưới" /></div>
-      <h2 class="script script--save" data-anim="right">Save The Date</h2>
+      <h2 class="deco-title deco-title--save" data-anim="right"><img src="assets/decor/text-save-the-date.png" alt="Save The Date" /></h2>
       <p class="quote quote--right" data-anim="up" data-bind="saveTheDate"></p>
     </section>
 
     <!-- 5. Love – You + đếm ngược -->
     <section class="love">
-      <svg class="curve curve--love" viewBox="0 0 430 900" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 10 C 60 20, 80 60, 90 90 M 190 120 C 210 220, 230 260, 300 300 C 360 330, 420 300, 440 330"/>
-      </svg>
+      <img class="curve curve--love" src="assets/decor/curve-swirl.png" alt="" aria-hidden="true" />
       <div class="photo photo--wide" data-anim="up"><img class="tilt zoomable" style="--r:-3deg" data-src="love" alt="Ảnh cưới" /></div>
       <p class="quote quote--left" data-anim="up" data-bind="grateful"></p>
-      <h2 class="script script--love" data-anim="left">Love</h2>
+      <h2 class="deco-title deco-title--love" data-anim="left"><img src="assets/decor/text-love.png" alt="Love" /></h2>
       <div class="photo photo--wide" data-anim="up"><img class="tilt zoomable" style="--r:-1deg" data-src="you" alt="Ảnh cưới" /></div>
-      <h2 class="script script--you" data-anim="right">You</h2>
+      <h2 class="deco-title deco-title--you" data-anim="right"><img src="assets/decor/text-you.png" alt="You" /></h2>
 
       <div class="countdown" id="countdown" data-anim="up">
         <div class="countdown__box"><b data-unit="days">0</b><small>ngày</small></div>
@@ -89,25 +79,19 @@
 
     <!-- 6. Wedding + lịch trình -->
     <section class="wedding">
-      <svg class="curve curve--wedding" viewBox="0 0 430 200" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M440 10 C 400 40, 360 60, 300 70 M 60 140 C 40 170, 20 185, -10 190"/>
-      </svg>
+      <img class="curve curve--wedding" src="assets/decor/curve-wave.png" alt="" aria-hidden="true" />
       <div class="photo" data-anim="up"><img class="tilt zoomable" style="--r:-1deg" data-src="wedding" alt="Ảnh cưới" /></div>
-      <h2 class="script script--wedding" data-anim="left">Wedding</h2>
+      <h2 class="deco-title deco-title--wedding" data-anim="left"><img src="assets/decor/text-wedding.png" alt="Wedding" /></h2>
 
       <div class="timeline">
-        <svg class="timeline__line" viewBox="0 0 430 640" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0 C 70 60, 120 90, 135 130 C 170 210, 230 250, 230 300 C 230 330, 200 350, 212 362 C 225 372, 232 350, 222 345 C 205 340, 225 420, 268 500 C 285 540, 250 570, 240 610 M 228 596 L 240 612 L 254 598"/>
-        </svg>
-        <div class="timeline__items" id="timeline"><!-- render từ config.timeline --></div>
+        <img class="timeline__line" src="assets/decor/timeline-line.png" alt="" aria-hidden="true" data-anim="right" />
+        <img class="timeline__arrow" src="assets/decor/timeline-line.png" alt="" aria-hidden="true" />
+        <div class="timeline__items" id="timeline"><!-- render từ config.timeline (tối đa 3 mục) --></div>
       </div>
     </section>
 
     <!-- 7. Groom & Bride -->
     <section class="couple">
-      <svg class="curve curve--couple" viewBox="0 0 430 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M200 0 C 260 20, 300 40, 340 60 C 380 80, 400 110, 410 150 C 420 200, 400 240, 440 270"/>
-      </svg>
       <div class="photo" data-anim="up"><img class="tilt zoomable" style="--r:-3deg" data-src="couple" alt="Ảnh cưới" /></div>
       <div class="couple__names" id="families"><!-- render từ config.groom/bride/families --></div>
       <p class="quote quote--center" data-anim="up" data-bind="counting"></p>
@@ -115,10 +99,8 @@
 
     <!-- 8. Địa điểm + bản đồ -->
     <section class="address">
-      <svg class="curve curve--address" viewBox="0 0 430 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M440 60 C 420 100, 400 110, 340 120 C 300 126, 300 140, 290 150 M 0 250 C 30 240, 50 236, 70 240"/>
-      </svg>
-      <h2 class="script script--address" data-anim="up">Wedding Address</h2>
+      <img class="curve curve--address" src="assets/decor/curve-swirl.png" alt="" aria-hidden="true" />
+      <h2 class="deco-title deco-title--address" data-anim="up"><img src="assets/decor/text-wedding-address.png" alt="Wedding Address" /></h2>
       <p class="address__name" data-anim="up" data-bind="venueName"></p>
       <p class="address__line" data-anim="up" data-bind="venueAddress"></p>
       <div class="map" data-anim="up">
@@ -128,9 +110,7 @@
       <div class="photo photo--wide" data-anim="up"><img class="tilt zoomable" style="--r:2deg" data-src="address" alt="Ảnh cưới" /></div>
       <p class="caps center" data-anim="up" data-bind="ending"></p>
       <div class="photo photo--narrow" data-anim="up"><img class="tilt zoomable" style="--r:-3deg" data-src="ending" alt="Ảnh cưới" /></div>
-      <svg class="curve curve--heart2" viewBox="0 0 430 130" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 30 C 60 80, 140 110, 230 96 C 200 70, 210 40, 228 44 C 236 46, 238 56, 240 60 C 244 50, 262 44, 262 62 C 262 80, 245 90, 230 96 C 300 100, 380 90, 430 80"/>
-      </svg>
+      <img class="curve curve--heart2" src="assets/decor/curve-heart-2.png" alt="" aria-hidden="true" />
     </section>
 
     <!-- 9. Xác nhận tham dự -->
@@ -158,7 +138,7 @@
 
     <!-- 10. Lời cảm ơn -->
     <section class="thanks">
-      <h2 class="script script--thanks" data-anim="up">Thank You</h2>
+      <h2 class="deco-title deco-title--thanks" data-anim="up"><img src="assets/decor/text-thank-you.png" alt="Thank You" /></h2>
     </section>
   </main>
 
@@ -172,7 +152,7 @@
         <input name="text" placeholder="Gửi lời chúc..." maxlength="120" required />
         <button type="submit" aria-label="Gửi">➤</button>
       </form>
-      <button class="heart-btn" id="btn-heart" aria-label="Bắn tim">❤ <span id="heart-count">0</span></button>
+      <button class="heart-btn" id="btn-heart" aria-label="Bắn tim"><img src="assets/decor/icon-heart.png" alt="" /> Bắn tim <span id="heart-count">0</span></button>
     </div>
   </div>
 

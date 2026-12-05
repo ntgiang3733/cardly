@@ -51,6 +51,9 @@ window.WEDDING_CONFIG = {
   /** Tên hiển thị khi link không có ?to= */
   defaultGuest: "Quý Khách",
 
+  /** Màn hình "Mở thiệp" khi vừa vào trang. false để tắt (hoặc thêm #noi-dung vào link). */
+  opener: true,
+
   saveTheDate: "Save the date",
   announcement: ["Trân trọng báo tin lễ thành hôn", "của con chúng tôi"],
   invitation: ["Trân trọng kính mời", "{guest}", "đến dự bữa tiệc chung vui cùng gia đình chúng tôi"],

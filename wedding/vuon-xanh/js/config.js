@@ -47,11 +47,9 @@ window.WEDDING_CONFIG = {
   /** Tên hiển thị khi link không có ?to= */
   defaultGuest: "Quý Khách",
 
-  /** Các đoạn chữ của thiệp. */
+  /** Các đoạn chữ của thiệp. (Chữ dạng ảnh — viết tay, chữ cong, "Happy Wedding", "Thank you" — nằm trong assets/decor/.) */
   texts: {
     heroTitle: ["WE", "GET", "MARRIED"],
-    handNote: "Lâu rồi không gặp, hẹn nhau ở hôn lễ",
-    loveQuote: ["I love you not for who you are", "but for who I am with you"],
     intro: [
       "Bình minh và hoàng hôn, vòng tuần hoàn của các mùa",
       "ngày này mang một ý nghĩa đặc biệt.",
@@ -59,7 +57,6 @@ window.WEDDING_CONFIG = {
       "người đã vượt qua hàng ngàn dặm đường để đến với chúng tôi.",
       "Sự hiện diện của bạn làm cho ngày này càng thêm trọn vẹn.",
     ],
-    welcomeArc: "WELCOME TO OUR WEDDING",
     inviteBand: ["Trân trọng mời bạn đến dự", "hôn lễ của chúng tôi"],
     story: [
       "Mỗi câu chuyện chúng ta từng chia sẻ đều độc đáo,",
@@ -68,13 +65,11 @@ window.WEDDING_CONFIG = {
       "vẫn mang đến cho trái tim tôi một cảm giác ấm áp.",
     ],
     luck: "May mắn là có tình yêu, không sợ núi non hay biển cả!",
-    songQuote: ["It such as a song to meet", "To know each other as a mirror", "Together the end of the world"],
     eyes: [
       "Qua ánh mắt của nhau, chúng tôi tìm thấy điểm tựa",
       "một nụ cười thấu hiểu, hơi ấm từ bàn tay nhau",
       "những điều đó đã trở thành những chi tiết cảm động nhất trong lời mở đầu.",
     ],
-    poemTitle: "HAPPY WEDDING",
     poem: [
       "Nơi câu chuyện bắt đầu",
       "Chúng tôi đã dành một quãng thời gian thật dài",

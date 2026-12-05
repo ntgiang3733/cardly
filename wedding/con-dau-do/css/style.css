@@ -11,7 +11,6 @@
 /* ---------- 1. Biến ---------- */
 :root {
   --wine: #752323;            /* đỏ đô — nền & chữ nhấn */
-  --seal: #b3141b;            /* màu con dấu */
   --paper: #fffffa;           /* giấy mời */
   --ink: #050000;
   --muted: #8a7a7a;
@@ -78,19 +77,9 @@ button { cursor: pointer; }
     radial-gradient(circle at calc(100% - 19px) 50%, var(--wine) 18.5px, transparent 19px);
 }
 
-/* Con dấu Hỷ (thay cho ảnh PNG con dấu gốc) */
-.seal {
-  display: inline-grid; place-items: center;
-  font-family: serif; font-weight: 700; line-height: 1; color: var(--seal);
-  border: 5px solid var(--seal); border-radius: 14px;
-  outline: 2px solid var(--seal); outline-offset: -11px;
-  opacity: 0.9;
-  mix-blend-mode: multiply;
-  /* hiệu ứng mực loang lổ */
-  -webkit-mask-image: radial-gradient(circle at 30% 30%, #000 60%, rgb(0 0 0 / 0.75) 100%);
-          mask-image: radial-gradient(circle at 30% 30%, #000 60%, rgb(0 0 0 / 0.75) 100%);
-}
-.seal--small { width: 96px; height: 96px; font-size: 60px; margin: 8px auto 16px; }
+/* Con dấu Hỷ (ảnh gốc của template) */
+.seal { display: block; object-fit: contain; }
+.seal--small { width: 98px; height: 98px; margin: 8px auto 16px; }
 
 /* ---------- 3. Nút nổi ---------- */
 .fab {
@@ -103,6 +92,7 @@ button { cursor: pointer; }
 .fab[hidden] { display: none; }
 .fab:hover { transform: scale(1.08); }
 .fab svg { width: 18px; height: 18px; fill: currentColor; }
+.fab img { width: 30px; height: 30px; }
 .fab--scroll { left: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
 .fab--music  { right: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
 .fab--scroll .icon-pause, .fab--scroll.is-active .icon-play { display: none; }
@@ -120,8 +110,7 @@ button { cursor: pointer; }
   object-fit: contain; object-position: center bottom; z-index: 1;
 }
 .seal--hero {
-  position: absolute; top: 6px; right: 58px; width: 104px; height: 108px; font-size: 74px;
-  mix-blend-mode: normal; z-index: 0;
+  position: absolute; top: 6px; left: 176px; width: 172px; height: 172px; z-index: 0;
 }
 
 /* ---------- 5. Giấy mời & đếm ngược ---------- */
@@ -135,9 +124,10 @@ button { cursor: pointer; }
 .portrait { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .portrait__photo {
   width: 146px; height: 146px; border-radius: 50%; object-fit: cover; cursor: zoom-in;
-  /* viền mờ thay cho mask crop-shape gốc */
-  -webkit-mask-image: radial-gradient(circle, #000 64%, transparent 71%);
-          mask-image: radial-gradient(circle, #000 64%, transparent 71%);
+  border-radius: 0;
+  /* mask crop-shape gốc: hình tròn viền mờ */
+  -webkit-mask: var(--mask-soft-circle) center / 100% 100% no-repeat;
+          mask: var(--mask-soft-circle) center / 100% 100% no-repeat;
   background: var(--wine);
   box-shadow: 0 0 0 0 transparent;
 }
@@ -188,12 +178,13 @@ button { cursor: pointer; }
 .calendar__grid b { font-weight: 400; color: #000; font-size: 12.5px; padding-bottom: 6px; }
 .calendar__grid .is-day { position: relative; color: #fff; z-index: 0; }
 .calendar__grid .is-day::before {
-  content: "❤"; position: absolute; left: 50%; top: 50%; z-index: -1;
-  font-size: 34px; color: #d6323c; transform: translate(-50%, -54%);
+  content: ""; position: absolute; left: 50%; top: 50%; z-index: -1;
+  width: 34px; height: 34px; transform: translate(-50%, -54%);
+  background: url("../assets/decor/heart-calendar.png") center / contain no-repeat;
   animation: beat 1.4s ease-in-out infinite;
 }
 
-.title .pin { width: 26px; height: 26px; vertical-align: -2px; fill: #d95e3c; }
+.title .pin { display: inline-block; width: 38px; height: 34px; vertical-align: -4px; margin-left: -4px; }
 .venue { font-size: 15.5px; line-height: 1.4; margin-top: 8px; }
 
 .map {
@@ -234,17 +225,15 @@ button { cursor: pointer; }
 
 /* ---------- 8. Khoảng nghỉ, tên & album ---------- */
 .interlude { padding: 0 20px 36px; color: #fff; text-align: center; }
-.interlude__art { position: relative; height: 250px; }
-.dress { width: 160px; height: 220px; margin: 10px auto 0; display: block; }
-.dress path { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
-.dress path:nth-child(2) { fill: rgb(255 255 255 / 0.9); stroke: #f3dede; }
-.dress .fold { stroke: rgb(117 35 35 / 0.25); }
-.dress .veil { stroke: rgb(255 255 255 / 0.55); stroke-dasharray: 2 3; }
-.deco { position: absolute; font-size: 38px; }
-.deco--tl { left: 18px; top: 18px; transform: rotate(-10deg); }
-.deco--tr { right: 20px; top: 20px; }
-.deco--bl { left: 34px; bottom: 30px; }
-.deco--br { right: 30px; bottom: 50px; transform: rotate(20deg); }
+.interlude__art { position: relative; height: 255px; margin: 0 -20px; }
+/* Vị trí theo thiệp gốc (toạ độ tính trên khung 430px) */
+.deco { position: absolute; object-fit: contain; }
+.deco--cert    { left: 39px;  top: 10px;  width: 54px;  rotate: -10deg; }
+.deco--ring    { left: 340px; top: 15px;  width: 44px; }
+.deco--veil    { left: 146px; top: 15px;  width: 123px; z-index: 1; }
+.deco--dress   { left: 114px; top: 38px;  width: 187px; }
+.deco--bouquet { left: 324px; top: 151px; width: 51px; height: 59px; rotate: 20.5deg; }
+.deco--shoes   { left: 54px;  top: 162px; width: 48px; }
 .interlude__quote { font-family: var(--font-hand); font-size: 17px; font-weight: 700; margin-top: 8px; }
 
 .story { display: grid; grid-template-columns: minmax(0, 1fr) 214px; align-items: center; gap: 0; padding: 16px 16px 16px 0; }
@@ -306,9 +295,11 @@ button { cursor: pointer; }
 .heart-btn {
   position: absolute; right: 14px; bottom: 14px;
   padding: 6px 12px; border: 0; border-radius: 16px;
-  background: rgb(0 0 0 / 0.55); color: #ff6b81; font: 13px var(--font-ui);
+  background: rgb(0 0 0 / 0.55); color: #fff; font: 13px var(--font-ui);
 }
 .heart-btn span { color: #fff; }
+.heart-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.heart-btn img { width: 22px; height: 22px; }
 .flying-heart {
   position: absolute; left: 50%; bottom: 100%;
   color: #ff4d6d; font-size: 20px; pointer-events: none;

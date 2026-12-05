@@ -6,13 +6,16 @@ Trang tĩnh thuần HTML/CSS/JS, không cần build. Mở `index.html` bằng tr
 con-dau-do/
 ├── index.html          # Bố cục 6 phần của thiệp (chỉ khung, không chứa dữ liệu)
 ├── css/style.css       # Toàn bộ giao diện, biến màu/font ở đầu file
+├── css/masks.css       # Tự sinh từ assets/decor/mask-*.png — chạy lại: python3 tools/build-masks.py
 ├── js/
 │   ├── config.js       # ← SỬA FILE NÀY: tên, ngày giờ, gia đình, địa điểm, ảnh, nhạc
 │   ├── format.js       # Định dạng ngày giờ, tự tính thứ trong tuần
 │   ├── render.js       # Đổ dữ liệu config vào trang, dựng lịch tháng & bản đồ
 │   ├── effects.js      # Hiện dần khi cuộn, đếm ngược, nhạc nền, tự cuộn
 │   └── interactions.js # Xác nhận tham dự, lời chúc, bắn tim, xem ảnh lớn
-└── assets/photos/      # Ảnh cưới
+├── assets/photos/      # Ảnh cưới
+├── assets/decor/       # Hình trang trí gốc (con dấu Hỷ, váy cưới, hoa, icon, mask ảnh tròn)
+└── tools/build-masks.py
 ```
 
 ## Các phần của thiệp
@@ -40,4 +43,7 @@ con-dau-do/
 - Xác nhận tham dự, lời chúc, số tim chỉ lưu trong `localStorage` trên máy người xem (không có server).
   Muốn nhận RSVP thật cần nối form với Google Form/Sheet hoặc backend riêng.
 - Font gốc (FaugllinBalseyn, Carlytte, Katty Diona, Right Here, ...) là font thương mại, đã thay bằng Google Fonts có hỗ trợ tiếng Việt.
-- Con dấu Hỷ, hình váy cưới và các biểu tượng trang trí được vẽ bằng CSS/SVG/emoji thay cho ảnh của template gốc.
+- Hình trang trí nằm trong `assets/decor/` (con dấu, váy, khăn voan, giày, hộp nhẫn, giấy đăng ký kết hôn, hoa cưới,
+  tim trên lịch, icon bản đồ / nhạc / bắn tim). Thay file cùng tên để đổi hình.
+- Mask ảnh tròn (`assets/decor/mask-soft-circle.png`) được nhúng base64 vào `css/masks.css` vì trình duyệt chặn
+  `mask-image` trỏ tới file cục bộ khi mở bằng `file://`. Đổi file mask xong thì chạy `python3 tools/build-masks.py` (cần Pillow).

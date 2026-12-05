@@ -18,7 +18,6 @@
   --cream: #ece4d8;           /* chữ trên nền đỏ */
   --cream-muted: rgb(236 228 216 / 0.7);
   --heart: #c0262b;
-  --gold: #c9a45c;
   --card-width: 430px;
 
   /* Đổi font ở đây. Font gốc (BaskervilleBook, Times New Normal, Monsieur La Doulaise...)
@@ -48,10 +47,7 @@ body {
   max-width: var(--card-width);
   margin: 0 auto;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 20% 10%, rgb(255 255 255 / 0.55), transparent 60%),
-    radial-gradient(ellipse at 80% 60%, rgb(255 255 255 / 0.35), transparent 55%),
-    var(--paper);
+  background: var(--paper) url("../assets/decor/paper.png") top center / 100% auto repeat;
   box-shadow: 0 0 40px rgb(0 0 0 / 0.12);
 }
 
@@ -74,7 +70,7 @@ button { cursor: pointer; }
 }
 .pill--dark { background: var(--wine); color: var(--cream); }
 
-.flowers { position: absolute; width: 100px; height: 240px; pointer-events: none; }
+.flowers { position: absolute; width: 100px; height: 238px; max-width: none; pointer-events: none; }
 
 /* ---------- 3. Nút nổi ---------- */
 .fab {
@@ -86,6 +82,8 @@ button { cursor: pointer; }
 }
 .fab:hover { transform: scale(1.08); }
 .fab svg { width: 18px; height: 18px; fill: currentColor; }
+.fab img { width: 100%; height: 100%; }
+.fab--music { padding: 0; background: var(--wine); }
 .fab--scroll { left: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
 .fab--music  { right: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
 .fab--scroll .icon-pause, .fab--scroll.is-active .icon-play { display: none; }
@@ -93,51 +91,35 @@ button { cursor: pointer; }
 .fab--music.is-playing { animation: spin 4s linear infinite; }
 
 /* ---------- 4. Save the date & phong bì ---------- */
-.hero { padding: 40px 0 70px; text-align: center; }
+.hero { padding: 40px 0 100px; text-align: center; }
 .hero__eyebrow {
   font-family: var(--font-eyebrow); font-style: italic; font-weight: 500;
   font-size: 21.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wine-deep);
 }
 
-.envelope { position: relative; width: 288px; height: 352px; margin: 50px auto 0; }
-.envelope__back {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 57%;
-  background: linear-gradient(#5e151d, #6d1a23);
-}
-.envelope__flap {           /* nắp sau mở ra, nhô lên phía trên */
-  position: absolute; left: 0; right: 0; bottom: 56%; height: 26%;
-  background: linear-gradient(to top, #6d1a23, #4e0f17);
-  clip-path: polygon(0 100%, 50% 0, 100% 100%);
-}
+/* Phong bì: ảnh gốc của template (assets/decor/envelope-*.webp), ảnh cưới kẹp giữa */
+.envelope { position: relative; width: 288px; height: 352px; margin: 85px auto 0; }
+.envelope > img { position: absolute; }
+.envelope__back  { z-index: 0; top: 21px; left: 0; width: 287px; height: 331px; }
 .envelope__photo {
-  position: absolute; z-index: 1; top: 0; left: 88px; width: 200px; height: 274px;
-  object-fit: cover; object-position: 50% 20%;
-  border: 6px solid #fff; box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+  z-index: 1; top: 0; left: 86px; width: 201px; height: 274px;
+  object-fit: cover; object-position: 50% 20%; border: 6px solid #fff;
   transform: rotate(9.4deg); cursor: zoom-in;
 }
-.envelope__front {          /* mặt trước: viền chữ V */
-  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 57%;
-  background:
-    linear-gradient(to top right, transparent calc(50% - 1px), rgb(0 0 0 / 0.18) 50%, transparent calc(50% + 1px)) left bottom / 50% 100% no-repeat,
-    linear-gradient(to top left, transparent calc(50% - 1px), rgb(0 0 0 / 0.18) 50%, transparent calc(50% + 1px)) right bottom / 50% 100% no-repeat,
-    linear-gradient(#7c2029, #6a1820);
-  clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
-  filter: drop-shadow(0 -2px 2px rgb(0 0 0 / 0.3));
-  box-shadow: 0 10px 24px rgb(0 0 0 / 0.2);
-}
-.envelope__seal {           /* con dấu sáp vàng */
-  position: absolute; z-index: 3; left: 50%; top: 59%;
-  width: 52px; height: 52px; margin-left: -26px;
-  border-radius: 48% 52% 50% 50%;
-  background: radial-gradient(circle at 35% 30%, #f6dc9a, #c9a45c 45%, #8e6a2b 100%);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.35), inset 0 0 0 4px rgb(255 255 255 / 0.15);
-  display: grid; place-items: center;
-}
-.envelope__seal svg { width: 26px; height: 26px; fill: none; stroke: #7a5520; stroke-width: 1.8; }
-.envelope__flowers { z-index: 4; left: -22px; top: -22px; width: 120px; height: 286px; transform: rotate(-18deg); }
+.envelope__flowers { z-index: 2; top: -19px; left: -24px; width: 120px; height: 286px; transform: rotate(-18.5deg); }
+.envelope__front { z-index: 3; top: 163px; left: 1px; width: 287px; height: 189px; }
+
+/* Lâu đài mờ phía sau (assets/decor/castle.webp) */
+.card { isolation: isolate; }
+.castle { position: absolute; z-index: -1; width: 528px; max-width: none; height: auto; opacity: 0.24; pointer-events: none; }
+.castle--hero-1   { top: 226px; left: -49px; }
+.castle--hero-2   { top: 736px; left: -41px; }
+.castle--ceremony { top: calc(100% + 443px); left: -16px; width: 429px; opacity: 0.14; }
+.castle--slideshow { top: 96px; left: -72px; }
+.castle--venue    { top: 145px; left: -44px; width: 546px; opacity: 0.14; }
 
 .names {
-  position: relative; margin-top: 76px;
+  position: relative; margin-top: 172px;
   font-family: var(--font-names); font-weight: 400; font-size: 45.5px; line-height: 1.2;
   color: var(--wine); display: flex; flex-direction: column; align-items: center;
 }
@@ -158,8 +140,8 @@ button { cursor: pointer; }
   font-family: var(--font-heading); font-weight: 700; font-size: 20.5px;
   text-transform: uppercase; letter-spacing: 0.01em; margin-bottom: 20px;
 }
-.panel__flowers--right { right: -52px; top: 230px; transform: rotate(8deg); }
-.panel__flowers--left  { left: -58px; top: 300px; transform: rotate(-7deg); }
+.panel__flowers--right { left: 323px; top: 166px; transform: rotate(8deg); }
+.panel__flowers--left  { left: -35px; top: 199px; transform: rotate(-7deg); }
 
 .families { display: flex; justify-content: center; align-items: stretch; margin-bottom: 26px; font-size: 14.6px; line-height: 1.6; }
 .family { flex: 1; }
@@ -181,7 +163,7 @@ button { cursor: pointer; }
 .invitation { font-size: 14.6px; line-height: 1.5; color: var(--cream-muted); margin-bottom: 14px; }
 .invitation__guest { font-family: var(--font-names); font-size: 28px; color: var(--cream); line-height: 1.4; }
 
-.countdown { display: flex; justify-content: space-around; margin: 26px 0 22px; }
+.countdown { display: flex; justify-content: space-around; margin: 26px 0 22px 36px; }
 .countdown > div { display: flex; flex-direction: column; align-items: center; min-width: 56px; line-height: 1.5; }
 .countdown b { font-weight: 400; font-size: 15.5px; display: inline-block; }
 .countdown small { font-size: 15.5px; }
@@ -195,7 +177,7 @@ button { cursor: pointer; }
 .calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 6px; font-size: 14.6px; }
 .calendar__grid span { position: relative; height: 40px; display: grid; place-items: center; }
 .calendar__grid .calendar__wd { height: 26px; font-size: 11px; color: var(--cream-muted); }
-.calendar__grid .is-day svg { position: absolute; width: 42px; height: 42px; fill: var(--heart); animation: beat 1.4s ease-in-out infinite; }
+.calendar__grid .is-day img { position: absolute; width: 40px; height: 40px; object-fit: contain; animation: beat 1.4s ease-in-out infinite; }
 .calendar__grid .is-day b { position: relative; font-weight: 600; }
 
 .add-cal { position: relative; margin-top: 26px; }
@@ -240,7 +222,7 @@ button { cursor: pointer; }
 .dresscode__colors span { width: 53px; height: 53px; border-radius: 50%; box-shadow: 0 2px 6px rgb(0 0 0 / 0.15); }
 
 /* ---------- 8. Xác nhận tham dự ---------- */
-.rsvp-wrap { padding: 70px 29px 0 31px; }
+.rsvp-wrap { padding: 70px 29px 40px 31px; }
 .rsvp {
   padding: 24px 14px 28px; border: 1px solid #e3dbd0; border-radius: 6px;
   background: rgb(255 255 255 / 0.55); color: var(--wine); font-size: 13.8px;
@@ -266,11 +248,11 @@ button { cursor: pointer; }
 /* ---------- 9. Mừng cưới & cảm ơn ---------- */
 .gift { padding: 32px 20px 20px; text-align: center; }
 .gift__heart {
-  display: block; width: 206px; height: 206px; margin: 4px auto 0; padding: 14px;
+  display: block; width: 206px; height: 206px; margin: 4px auto 0; padding: 0;
   border: 0; background: none;
 }
-.gift__heart svg { width: 100%; height: 100%; animation: wobble 4s ease-in-out infinite; }
-.gift__heart:hover svg { filter: drop-shadow(0 4px 8px rgb(192 38 43 / 0.35)); }
+.gift__heart img { width: 100%; height: 100%; object-fit: contain; animation: wobble 4s ease-in-out infinite; }
+.gift__heart:hover img { filter: drop-shadow(0 4px 8px rgb(192 38 43 / 0.35)); }
 
 .thanks { height: 314px; color: #fff; overflow: hidden; }
 .thanks__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; cursor: zoom-in; }
@@ -282,7 +264,38 @@ button { cursor: pointer; }
 .thanks__title { font-family: var(--font-script); font-size: 40px; line-height: 1.2; }
 .thanks__body { font-size: 13.2px; line-height: 1.5; }
 
-/* ---------- 10. Modal mừng cưới & lightbox ---------- */
+/* ---------- 10. Màn hình mở thiệp, modal mừng cưới & lightbox ---------- */
+body.is-locked { overflow: hidden; }
+.opener {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px;
+  background: var(--paper) url("../assets/decor/paper.png") center / 430px auto repeat;
+  transition: opacity 0.7s ease, visibility 0.7s;
+}
+.opener.is-closing { opacity: 0; visibility: hidden; }
+.opener__card {
+  position: relative; width: min(310px, 100%); overflow: hidden; border-radius: 8px;
+  background: rgb(255 250 247 / 0.95); border: 1px solid rgb(124 21 26 / 0.12);
+  box-shadow: 0 25px 60px -12px rgb(0 0 0 / 0.45), 0 8px 24px rgb(0 0 0 / 0.2);
+  color: #7c151a; text-align: center;
+}
+.opener__deco { position: absolute; z-index: 0; width: 200px; max-width: none; opacity: 0.8; pointer-events: none; }
+.opener__deco--tl { top: 10px; left: -20px; transform: rotate(-25deg); }
+.opener__deco--br { bottom: 10px; right: -20px; transform: rotate(-25deg) scaleX(-1); }
+.opener__text { position: relative; z-index: 1; padding: 112px 24px 56px; }
+.opener__names { font-family: var(--font-names); font-weight: 400; font-size: 28px; line-height: 1.2; display: flex; flex-direction: column; }
+.opener__names small { font-family: var(--font-amp); font-size: 30px; line-height: 1; }
+.opener__date { font-size: 15px; margin: 12px 0 14px; }
+.opener__label { font-size: 17px; font-style: italic; }
+.opener__guest {
+  display: inline-block; margin: 6px 0 8px; padding: 7px 16px; border-radius: 12px;
+  background: rgb(124 21 26 / 0.1); font-size: 16px; font-weight: 600;
+}
+.opener__sub { font-size: 14px; margin-bottom: 22px; }
+.opener__btn {
+  padding: 10px 30px; border: 0; border-radius: 999px;
+  background: #7c151a; color: #fff; font-size: 17px; box-shadow: 0 4px 14px rgb(124 21 26 / 0.35);
+}
+
 .modal {
   margin: auto; width: min(92vw, 380px); padding: 22px 18px; border: 0; border-radius: 16px;
   background: var(--paper); color: var(--wine); text-align: center;

@@ -28,6 +28,8 @@
     giftTitle: cfg.gift.title,
     thanksTitle: cfg.thanks.title,
     thanksText: withGuest(cfg.thanks.text),
+    guest,
+    openerDate: `${reception.getDate()} tháng ${reception.getMonth() + 1}, ${reception.getFullYear()}`,
   };
 
   document.title = `Thiệp cưới ${view.coupleShort}`;
@@ -92,7 +94,7 @@
     for (let i = 0; i < lead; i++) cells.push("<span></span>");
     for (let d = 1; d <= days; d++) {
       cells.push(d === reception.getDate()
-        ? `<span class="is-day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg><b>${d}</b></span>`
+        ? `<span class="is-day"><img src="assets/decor/calendar-heart.png" alt=""><b>${d}</b></span>`
         : `<span>${d}</span>`);
     }
     document.getElementById("calendar").innerHTML = head.join("") + cells.join("");

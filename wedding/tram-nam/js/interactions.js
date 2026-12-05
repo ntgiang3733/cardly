@@ -113,7 +113,6 @@
     for (let i = 0; i < 6; i++) {
       const h = document.createElement("span");
       h.className = "flying-heart";
-      h.textContent = "❤";
       h.style.setProperty("--dx", `${(Math.random() - 0.5) * 120}px`);
       h.style.animationDelay = `${i * 80}ms`;
       heartBtn.appendChild(h);

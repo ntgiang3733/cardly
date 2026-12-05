@@ -12,7 +12,10 @@ chu-in-toi-gian-trang/
 │   ├── render.js       # Đổ dữ liệu config vào trang
 │   ├── effects.js      # Hiện dần khi cuộn, đếm ngược, nhạc nền, tự cuộn
 │   └── interactions.js # Ký tên, lời chúc, bắn tim, xem ảnh lớn
-└── assets/photos/      # Ảnh cưới
+├── assets/photos/      # Ảnh cưới
+├── assets/decor/       # Hình trang trí gốc (chữ Hỷ, mask ảnh, icon)
+├── css/masks.css       # Tự sinh từ assets/decor/mask-*.png — chạy lại: python3 tools/build-masks.py
+└── tools/build-masks.py
 ```
 
 ## Các phần của thiệp

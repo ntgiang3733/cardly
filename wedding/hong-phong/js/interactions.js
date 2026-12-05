@@ -19,6 +19,19 @@
     set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
   };
 
+  /* ================= Màn hình mở thiệp ================= */
+  const opener = document.getElementById("opener");
+  if (cfg.opener === false || location.hash === "#noi-dung") {
+    opener.remove();
+  } else {
+    document.body.classList.add("is-locked");
+    document.getElementById("btn-open").addEventListener("click", () => {
+      opener.classList.add("is-closing");
+      document.body.classList.remove("is-locked");
+      setTimeout(() => opener.remove(), 700);
+    });
+  }
+
   /* ================= Thêm vào lịch ================= */
   const couple = `${cfg.groom.shortName} & ${cfg.bride.shortName}`;
   const start = V.receptionStart;

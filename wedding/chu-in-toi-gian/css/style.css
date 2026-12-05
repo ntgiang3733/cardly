@@ -69,16 +69,16 @@ button { font: inherit; cursor: pointer; }
   position: fixed; top: 10px; z-index: 50;
   width: 36px; height: 36px; border: 0; border-radius: 50%;
   display: grid; place-items: center;
-  background: rgb(0 0 0 / 0.75); color: #fff;
-  transition: transform 0.2s;
+  background: none; padding: 0;
+  transition: transform 0.2s, opacity 0.2s;
 }
 .fab[hidden] { display: none; }
 .fab:hover { transform: scale(1.08); }
-.fab svg { width: 18px; height: 18px; fill: currentColor; }
+.fab img { width: 100%; height: 100%; }
+.fab--music img { border-radius: 50%; background: #020202; }
 .fab--scroll { left: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
 .fab--music  { right: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
-.fab--scroll .icon-pause, .fab--scroll.is-active .icon-play { display: none; }
-.fab--scroll.is-active .icon-pause { display: block; }
+.fab--scroll.is-active { opacity: 0.45; }
 .fab--music.is-playing { animation: spin 4s linear infinite; }
 
 /* ---------- 4. Hero & ảnh bìa ---------- */
@@ -101,7 +101,7 @@ button { font: inherit; cursor: pointer; }
 .invite__head { display: flex; justify-content: space-between; align-items: flex-end; }
 .invite__to { text-align: center; padding-left: 20px; }
 .invite__guest { font-size: 32px; font-weight: 500; line-height: 1.6; }
-.double-happiness { font-size: 84px; line-height: 1; color: var(--accent); font-family: serif; margin-top: 40px; }
+.double-happiness { width: 88px; height: 116px; object-fit: contain; margin-top: 40px; }
 
 .invite > .caps.small { margin: 14px 0 18px; }
 
@@ -144,10 +144,9 @@ button { font: inherit; cursor: pointer; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
 }
 .guestbook__photo {
-  width: 190px; height: 195px; object-fit: cover;
-  /* khung "vết cọ" thay cho mask ảnh gốc */
-  border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%;
-  transform: rotate(-12deg);
+  width: 193px; height: 197px; object-fit: cover;
+  -webkit-mask: var(--mask-brush) center / 100% 100% no-repeat;
+          mask: var(--mask-brush) center / 100% 100% no-repeat;
 }
 .guestbook__signatures { position: absolute; inset: 0; pointer-events: none; }
 .guestbook__signatures img { position: absolute; width: 42%; opacity: 0.9; }
@@ -163,9 +162,8 @@ button { font: inherit; cursor: pointer; }
 .thanks { padding: 0; height: 600px; color: var(--ink); }
 .thanks__photo {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  filter: grayscale(1) brightness(1.05);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 88%, transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 88%, transparent 100%);
+  -webkit-mask: var(--mask-fade) center / 100% 100% no-repeat;
+          mask: var(--mask-fade) center / 100% 100% no-repeat;
 }
 .thanks__text { position: relative; text-align: center; padding-top: 10px; }
 .thanks__small { font-family: var(--font-hand); font-size: 26px; }
@@ -198,8 +196,10 @@ button { font: inherit; cursor: pointer; }
 .heart-btn {
   position: absolute; right: 14px; bottom: 14px;
   padding: 6px 12px; border: 0; border-radius: 16px;
-  background: rgb(0 0 0 / 0.55); color: #ff6b81; font: 14px Arial, sans-serif;
+  background: rgb(0 0 0 / 0.55); color: #fff; font: 13px Arial, sans-serif;
+  display: flex; align-items: center; gap: 6px;
 }
+.heart-btn img { width: 22px; height: 22px; }
 .heart-btn span { color: #fff; }
 .flying-heart {
   position: absolute; left: 50%; bottom: 100%;

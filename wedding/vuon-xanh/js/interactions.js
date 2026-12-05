@@ -170,9 +170,10 @@
     heartCount.textContent = n;
 
     for (let i = 0; i < 6; i++) {
-      const h = document.createElement("span");
+      const h = document.createElement("img");
       h.className = "flying-heart";
-      h.textContent = "❤";
+      h.src = "assets/decor/heart.png";
+      h.alt = "";
       h.style.setProperty("--dx", `${(Math.random() - 0.5) * 120}px`);
       h.style.animationDelay = `${i * 80}ms`;
       heartBtn.appendChild(h);

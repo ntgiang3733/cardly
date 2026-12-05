@@ -1,20 +1,20 @@
 /* ============================================================
    Thiệp cưới "Trăm Năm" — phong cách scrapbook: ảnh polaroid, giấy note, máy chữ
    Mục lục:
-     1. Biến (màu, font)          6. Cô dâu / chú rể
-     2. Nền tảng & tiện ích       7. Thiệp mời gấp 3 & nhà trai/gái
-     3. Nút nổi                   8. Phong bì & xác nhận tham dự
-     4. Hero "Save The Date"      9. Dải ảnh & kết thiệp
-     5. Chuyện của chúng mình    10. Thanh dưới, lời chúc, modal, hiệu ứng
+     1. Biến (màu, font)          7. Cô dâu / chú rể
+     2. Nền tảng & tiện ích       8. Thiệp mời gấp 3 & nhà trai/gái
+     3. Hình trang trí (decor)    9. Phong bì & xác nhận tham dự
+     4. Nút nổi                  10. Máy đánh chữ, dải ảnh & kết thiệp
+     5. Hero "Save The Date"     11. Thanh dưới, lời chúc, modal, hiệu ứng
+     6. Chuyện của chúng mình
+   Toạ độ các hình trang trí lấy theo bản gốc (khung 430px).
    ============================================================ */
 
 /* ---------- 1. Biến ---------- */
 :root {
   --ink: #111;
   --paper: #fef7ec;            /* nền kem của thiệp */
-  --note: #fdf9ef;             /* giấy note */
-  --gold: #a37423;             /* chữ "Của" và ruy băng */
-  --seal: #5b1f1f;             /* sáp niêm phong */
+  --gold: #a37423;             /* chữ "Của" */
   --card-width: 430px;
 
   /* Đổi font ở đây. Font gốc (FZ Bohemian, SVN Dayland) là font thương mại;
@@ -60,17 +60,6 @@ button { cursor: pointer; }
   rotate: var(--rot);
   cursor: zoom-in;
 }
-/* Viền răng cưa như ảnh in cổ (thay cho mask ảnh gốc) */
-.polaroid--wavy {
-  border: 0; border-radius: 0; padding: 7px;
-  background: #fff; box-shadow: none;
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    radial-gradient(circle 4.5px, #0000 96%, #000) -6px -6px / 12px 12px;
-          mask:
-    linear-gradient(#000 0 0) content-box,
-    radial-gradient(circle 4.5px, #0000 96%, #000) -6px -6px / 12px 12px;
-}
 
 /* Tiêu đề "Chuyện / Của ..." */
 .heading {
@@ -92,7 +81,36 @@ button { cursor: pointer; }
 .std__date { font-size: 56px; }
 .std--dark { color: var(--ink); }
 
-/* ---------- 3. Nút nổi ---------- */
+/* ---------- 3. Hình trang trí (ảnh gốc của mẫu, trong assets/decor/) ----------
+   Mỗi .decor là một ô ảnh nền đặt tuyệt đối trong khối cha; kích thước + vị trí
+   theo bản gốc. Muốn bỏ hình nào thì xoá thẻ <span class="decor ..."> trong index.html. */
+.decor {
+  position: absolute; z-index: 5; pointer-events: none;
+  background: center / 100% 100% no-repeat;
+}
+.decor--torn-edge        { background-image: url(../assets/decor/torn-edge.png); }
+.decor--ribbon-long      { background-image: url(../assets/decor/ribbon-long.png); }
+.decor--ribbon-short,
+.decor--ribbon-letter    { background-image: url(../assets/decor/ribbon-short.png); }
+.decor--camera           { background-image: url(../assets/decor/camera.png); }
+.decor--scroll-right     { background-image: url(../assets/decor/scroll-right.png); }
+.decor--scroll-left      { background-image: url(../assets/decor/scroll-left.png); }
+.decor--flower-blur      { background-image: url(../assets/decor/flower-blur.png); }
+.decor--flower-freesia,
+.decor--flower-letter    { background-image: url(../assets/decor/flower-freesia.png); }
+.decor--flower-hellebore { background-image: url(../assets/decor/flower-hellebore.png); }
+.decor--parcel           { background-image: url(../assets/decor/parcel.png); }
+.decor--envelope,
+.decor--envelope-behind  { background-image: url(../assets/decor/envelope.png); }
+.decor--ring-box         { background-image: url(../assets/decor/ring-box.png); }
+.decor--typewriter       { background-image: url(../assets/decor/typewriter.png); }
+
+/* Nền giấy kem cho các phần (mép mờ dần) */
+.story, .profile, .invite {
+  background: url(../assets/decor/paper-bg.png) center 0 / 100% auto no-repeat;
+}
+
+/* ---------- 4. Nút nổi ---------- */
 .fab {
   position: fixed; top: 10px; z-index: 50;
   width: 36px; height: 36px; border: 0; border-radius: 50%;
@@ -102,141 +120,172 @@ button { cursor: pointer; }
 }
 .fab:hover { transform: scale(1.08); }
 .fab svg { width: 18px; height: 18px; fill: currentColor; }
+.fab__img { width: 100%; height: 100%; background: url(../assets/decor/icon-music.png) center / 100% 100% no-repeat; }
 .fab--scroll { left: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
 .fab--music  { right: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
 .fab--scroll .icon-pause, .fab--scroll.is-active .icon-play { display: none; }
 .fab--scroll.is-active .icon-pause { display: block; }
 .fab--music.is-playing { animation: spin 4s linear infinite; }
 
-/* ---------- 4. Hero "Save The Date" ---------- */
+/* ---------- 5. Hero "Save The Date" ---------- */
 .hero { height: 400px; }
 .hero__bg {
-  position: absolute; inset: 0 0 18px; width: 100%; height: calc(100% - 18px);
+  position: absolute; top: 0; left: 0; width: 100%; height: 378px;
   object-fit: cover; object-position: 60% 40%;
-  filter: brightness(0.62);
-  /* mép giấy xé ở cạnh dưới */
-  clip-path: polygon(0 0, 100% 0, 100% 93%, 94% 95%, 88% 92.5%, 81% 95.5%, 73% 93%, 66% 96%, 58% 93.5%,
-    50% 96.5%, 42% 93%, 34% 95.5%, 26% 92.5%, 18% 96%, 10% 93%, 4% 95.5%, 0 93%);
 }
-.hero__pic { position: absolute; }
+.hero__pic { position: absolute; z-index: 6; }
 .hero__pic--tl { --rot: -10.7deg; top: -14px; left: -29px; width: 165px; height: 151px; }
-.hero__pic--tr { --rot: 11.7deg;  top: -9px;  right: -19px; width: 134px; height: 148px; }
+.hero__pic--tr { --rot: 11.7deg;  top: -9px;  left: 315px; width: 134px; height: 148px; }
 .hero__pic--bl { --rot: 12.7deg;  top: 237px; left: -7px;  width: 97px;  height: 104px; }
-.hero__pic--br { --rot: -12.7deg; top: 244px; right: -1px; width: 97px;  height: 104px; }
-.hero__text { position: absolute; left: 0; right: 0; top: 205px; text-align: center; color: #fff; }
+.hero__pic--br { --rot: -12.7deg; top: 244px; left: 334px; width: 97px;  height: 104px; }
+.hero__text { position: absolute; z-index: 7; left: 0; right: 0; top: 205px; text-align: center; color: #fff; }
 .hero__date  { font-size: 13px; margin: 4px 0 0 -90px; }
 .hero__names { font-size: 18px; font-weight: 700; margin-top: 2px; letter-spacing: 0.02em; }
+.hero .decor--torn-edge   { top: 350px; left: -12px; width: 470px; height: 64px; z-index: 8; }
+.hero .decor--ribbon-long { top: 315px; left: -49px; width: 205px; height: 217px; rotate: -2.4deg; z-index: 9; }
 
-/* ---------- 5. Chuyện của chúng mình ---------- */
-.story { padding: 24px 0 30px; }
-.story__head { position: relative; height: 170px; padding: 20px 0 0 62px; }
+/* ---------- 6. Chuyện của chúng mình ---------- */
+.story__head { position: relative; height: 137px; padding: 42px 0 0 62px; }
 .story__years { font-size: 16px; margin: 10px 0 0 52px; }
-.story__pin { position: absolute; width: 78px; height: 111px; border-width: 4px; border-radius: 0; }
-.story__pin--1 { --rot: -10deg; top: -10px; right: 32px; }
-.story__pin--2 { --rot: 16deg;  top: 40px;  right: -12px; }
+.story__pin { position: absolute; z-index: 6; width: 78px; height: 111px; border-width: 4px; border-radius: 0; }
+.story__pin--1 { --rot: -10deg; top: -9px; left: 320px; }
+.story__pin--2 { --rot: 16deg;  top: 40px; left: 391px; }
+.story .decor--camera       { top: -54px; left: 354px; width: 143px; height: 134px; z-index: 7; }
+.story .decor--ribbon-short { top: 32px;  left: 286px; width: 192px; height: 199px; rotate: -2.4deg; z-index: 8; }
 
-.notebook {
-  margin: 0 14px; padding: 28px 18px 40px;
-  background: linear-gradient(90deg, #ececec 0, #fafafa 6%, #f4f4f4 50%, #fbfbfb 94%, #e8e8e8 100%);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
-  border-radius: 3px;
-  display: flex; flex-direction: column; gap: 34px;
+/* Trang sổ mở (ảnh notebook.png rộng hơn thiệp, chỉ thấy nửa phải) */
+.notebook { position: relative; z-index: 0; min-height: 563px; padding-top: 41px; }
+.notebook::before {
+  content: ""; position: absolute; z-index: -1; top: 0; left: -367px; width: 843px; height: 728px;
+  background: url(../assets/decor/notebook.png) center / 100% 100% no-repeat;
 }
-.chapter { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 14px; }
-.chapter__photo { --rot: -12deg; width: 140px; height: 190px; }
+.notebook .decor--scroll-right { top: 333px; left: 305px; width: 225px; height: 247px; }
+.notebook .decor--flower-blur  { top: 434px; left: -127px; width: 204px; height: 205px; }
+
+.chapter { display: flex; align-items: center; padding-left: 22px; }
+.chapter + .chapter { margin-top: -50px; }
+.chapter__frame { position: relative; flex: none; width: 208px; height: 254px; }
+.chapter__frame::before {   /* khung viền răng cưa gốc */
+  content: ""; position: absolute; inset: 0;
+  background: url(../assets/decor/frame-wavy.png) center / 100% 100% no-repeat;
+}
+.chapter__photo {
+  position: absolute; top: 40px; left: 44px; width: 120px; height: 168px;
+  object-fit: cover; rotate: -13deg; cursor: zoom-in;
+}
 .chapter__text {
-  font-size: 11.5px; line-height: 1.35; text-align: center;
-  rotate: -8deg;
+  flex: none; width: 172px; margin: -20px 0 0 -11px;
+  font-size: 11px; line-height: 1.35; text-align: center; rotate: -8.7deg;
 }
-.chapter--flip { grid-template-columns: 1fr 150px; }
-.chapter--flip .chapter__photo { order: 2; --rot: -3deg; }
-.chapter--flip .chapter__text  { order: 1; }
+.chapter--flip { padding-left: 81px; }
+.chapter--flip .chapter__frame { order: 2; width: 232px; height: 282px; margin-left: -38px; }
+.chapter--flip .chapter__frame::before { rotate: 10deg; }
+.chapter--flip .chapter__photo { top: 43px; left: 49px; width: 135px; height: 191px; rotate: -2.8deg; }
+.chapter--flip .chapter__text  { order: 1; margin: 20px 0 0; }
 
-/* ---------- 6. Cô dâu / chú rể ---------- */
+/* ---------- 7. Cô dâu / chú rể ---------- */
 .profile {
-  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
-  padding: 50px 14px 30px;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: start;
+  padding: 30px 14px 10px;
 }
 .profile__large {
-  width: 205px; height: 310px; object-fit: cover; justify-self: end;
-  rotate: -10deg; box-shadow: 0 6px 18px rgb(0 0 0 / 0.2); cursor: zoom-in;
+  width: 218px; height: 327px; object-fit: cover; justify-self: end; margin-right: -19px;
+  rotate: -10.4deg; box-shadow: 0 6px 18px rgb(0 0 0 / 0.2); cursor: zoom-in;
 }
-.profile__heading { align-self: start; margin-top: 20px; }
+.profile__heading { margin-top: 59px; position: relative; z-index: 3; }
 .profile__name {
   font-family: var(--font-script); font-weight: 400; font-size: 40px; line-height: 1.1;
   margin-left: -6px; white-space: nowrap;
 }
+
+/* Tờ giấy note (ảnh note-paper.png) + chữ nghiêng */
 .note {
   grid-column: 1 / -1; position: relative; z-index: 2;
-  margin: -40px 10px 0; padding: 36px 30px 80px;
-  background: var(--note);
-  box-shadow: 0 8px 20px rgb(0 0 0 / 0.15);
+  width: 400px; min-height: 372px; margin: -128px 0 0 -15px; padding: 48px 36px 40px 58px;
   font-size: 12px; line-height: 1.5;
-  rotate: 4deg;
 }
-.note p + p { margin-top: 14px; }
+.note::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; rotate: 2.2deg;
+  background: url(../assets/decor/note-paper.png) center / 100% 100% no-repeat;
+}
+.note__text { rotate: 9.7deg; }
+.note__text p + p { margin-top: 14px; }
+.note .decor--scroll-left    { top: 211px; left: -45px; width: 239px; height: 270px; }
+.note .decor--flower-freesia { top: 195px; left: -31px; width: 159px; height: 159px; }
+
 .profile__small {
   --rot: 6.7deg; grid-column: 2; justify-self: end; position: relative; z-index: 3;
-  width: 129px; height: 172px; margin-top: -50px;
+  width: 129px; height: 172px; margin: -131px 8px 0 0;
 }
 
-/* Bố cục đảo cho chú rể: ảnh trái, tiêu đề phải */
 .profile--bride .profile__large   { grid-column: 2; grid-row: 1; }
 .profile--bride .profile__heading { grid-column: 1; grid-row: 1; }
-.profile--groom .profile__large   { grid-column: 1; grid-row: 1; justify-self: start; rotate: 10deg; }
-.profile--groom .profile__heading { grid-column: 2; grid-row: 1; align-self: center; }
-.profile--groom .note { rotate: -4deg; }
-.profile--groom .profile__small { grid-column: 1; justify-self: start; --rot: -11deg; }
 
-/* ---------- 7. Thiệp mời gấp 3 ---------- */
-.invite { padding: 40px 14px 20px; }
-.invite__to { text-align: center; margin-bottom: 18px; display: flex; flex-direction: column; }
+/* Bố cục đảo cho chú rể: ảnh trái, tiêu đề phải */
+.profile--groom { padding-top: 11px; background-position: -40px 60px; background-size: 502px auto; }
+.profile--groom .profile__large   { grid-column: 1; grid-row: 1; justify-self: start; margin: 0 0 0 -22px; width: 226px; height: 309px; rotate: 10deg; }
+.profile--groom .profile__heading { grid-column: 2; grid-row: 1; margin: 75px 0 0 -34px; }
+.profile--groom .note { margin: -82px 0 0 17px; padding: 58px 56px 40px 30px; }
+.profile--groom .note::before { rotate: -18.5deg; }
+.profile--groom .note__text { rotate: -11.1deg; }
+.profile--groom .profile__small { grid-column: 1; justify-self: start; --rot: -10.9deg; margin: -123px 0 0 16px; }
+.note .decor--scroll-right     { top: 252px; left: 271px; width: 175px; height: 192px; }
+.note .decor--flower-hellebore { top: 244px; left: 265px; width: 154px; height: 155px; z-index: 6; }
+
+/* ---------- 8. Thiệp mời gấp 3 ---------- */
+.invite { padding: 40px 0 20px; background-position: -74px 150px; background-size: 585px auto; }
+.invite__to { text-align: center; display: flex; flex-direction: column; }
 .invite__to span { font-family: var(--font-script); font-size: 30px; line-height: 1.3; }
 .invite__to b { font-size: 20px; }
 
+.letter-wrap { position: relative; margin-top: 128px; }
+.letter-wrap .decor--parcel          { top: -118px; left: -73px; width: 227px; height: 201px; }
+.letter-wrap .decor--envelope-behind { top: 111px; left: 312px; width: 241px; height: 198px; rotate: 10deg; z-index: 0; }
+.letter-wrap .decor--ribbon-letter   { top: 440px; left: 286px; width: 215px; height: 223px; rotate: -14.8deg; }
+.letter-wrap .decor--ring-box        { top: 454px; left: 349px; width: 121px; height: 172px; z-index: 6; }
+.letter-wrap .decor--flower-letter   { top: 458px; left: -39px; width: 134px; height: 134px; rotate: 6.9deg; }
+
+/* 3 tấm giấy gấp (ảnh gốc gồm cả bóng đổ nên rộng hơn thiệp một chút) */
 .letter {
+  position: relative; z-index: 1; width: 439px; margin-left: 15px;
   text-align: center; font-size: 13px; line-height: 1.5;
-  box-shadow: 0 10px 24px rgb(0 0 0 / 0.18);
 }
-.letter__panel { padding: 22px 16px; }
-.letter__panel--top    { background: linear-gradient(#fff, #ececec); }
-.letter__panel--mid    { background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.08); position: relative; }
-.letter__panel--bottom { background: linear-gradient(#e4e4e4, #fbfbfb); }
+.letter__panel {
+  min-height: 211px; padding: 30px 37px 20px 8px;
+  background: center / 100% 100% no-repeat;
+}
+.letter__panel--top    { background-image: url(../assets/decor/letter-top.png); }
+.letter__panel--mid    { background-image: url(../assets/decor/letter-mid.png); margin-top: -37px; padding-top: 22px; position: relative; }
+.letter__panel--bottom { background-image: url(../assets/decor/letter-bottom.png); margin-top: -28px; padding-top: 28px; position: relative; }
 .letter__panel .caps { font-weight: 700; }
 .letter__names {
   font-family: var(--font-script); font-size: 30px; line-height: 1.4; margin-top: 6px;
   display: flex; justify-content: center; align-items: baseline; gap: 10px; flex-wrap: wrap;
 }
-.letter__venue { font-size: 26px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin: 14px 0 8px; line-height: 1.2; }
+.letter__venue { font-size: 26px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin: 10px 0 6px; line-height: 1.2; }
 .letter__map {
-  display: inline-block; margin-top: 10px; padding: 3px 12px;
+  display: inline-block; margin-top: 8px; padding: 2px 12px;
   border: 1px solid var(--ink); border-radius: 14px; color: var(--ink); text-decoration: none; font-size: 12px;
 }
 .letter__time { font-size: 34px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.2; }
-.letter__panel--bottom .small { margin-bottom: 6px; }
-.letter__thanks { margin-top: 12px; }
+.letter__panel--bottom .small { margin-bottom: 4px; }
+.letter__thanks { margin-top: 10px; }
 
-.families { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; text-align: center; font-size: 12px; line-height: 1.5; }
+.families {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 80px 14px 0;
+  text-align: center; font-size: 12px; line-height: 1.5;
+}
 .family h3 { font-family: var(--font-script); font-weight: 400; font-size: 28px; line-height: 1.3; }
 
-/* ---------- 8. Phong bì & xác nhận tham dự ---------- */
-.rsvp { padding: 40px 0 30px; }
-.envelope {
-  position: relative; width: 230px; height: 150px; margin: 0 auto -20px; z-index: 1;
-  background: linear-gradient(160deg, #f5f1e6, #e4ddca);
-  box-shadow: 0 8px 18px rgb(0 0 0 / 0.2); rotate: -8deg;
+/* ---------- 9. Phong bì & xác nhận tham dự ---------- */
+.rsvp { padding: 20px 0 0; }
+.rsvp .decor--envelope {
+  position: relative; display: block; width: 252px; height: 207px;
+  margin: 0 0 -40px 97px; rotate: -25.8deg; z-index: 1;
 }
-.envelope::before, .envelope::after { content: ""; position: absolute; inset: 0; }
-.envelope::before { background: linear-gradient(#ece6d6, #f8f5ec); clip-path: polygon(0 0, 100% 0, 50% 58%); }
-.envelope::after  { background: rgb(0 0 0 / 0.04); clip-path: polygon(0 100%, 50% 45%, 100% 100%); }
-.envelope__seal {
-  position: absolute; left: 50%; top: 58%; z-index: 2; width: 38px; height: 38px; translate: -50% -50%;
-  border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 40% 35%, #8a3a3a, var(--seal) 70%);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.4), inset 0 0 0 5px rgb(0 0 0 / 0.15);
-}
-.rsvp__side { position: absolute; width: 129px; height: 172px; top: 10px; }
-.rsvp__side--l { --rot: 19deg; left: -40px; }
-.rsvp__side--r { --rot: 9deg;  right: -36px; }
+.rsvp__side { position: absolute; z-index: 3; }
+.rsvp__side--l { --rot: 19.3deg; top: 82px; left: -35px; width: 133px; height: 134px; }
+.rsvp__side--r { --rot: 9.2deg;  top: 70px; left: 337px; width: 129px; height: 172px; }
 
 .rsvp__form {
   position: relative; z-index: 2; width: 305px; margin: 0 auto; padding: 16px 16px 18px;
@@ -259,23 +308,32 @@ button { cursor: pointer; }
 }
 .btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
 
-/* ---------- 9. Dải ảnh & kết thiệp ---------- */
-.film {
-  display: flex; gap: 6px; width: 116%; margin-left: -8%; padding: 24px 0;
-  rotate: -4.7deg;
+/* ---------- 10. Máy đánh chữ, dải ảnh & kết thiệp ---------- */
+.film { padding-top: 10px; }
+.film .decor--typewriter { position: relative; display: block; width: 439px; height: 236px; margin-left: -4px; z-index: 2; }
+.film__band { position: relative; height: 247px; margin-top: -43px; }
+.film__band::before {   /* dải giấy kem nghiêng phía sau ảnh */
+  content: ""; position: absolute; top: 0; left: -214px; width: 862px; height: 247px;
+  background: url(../assets/decor/band-film.svg) center / 100% 100% no-repeat;
+}
+.film__strip {
+  position: absolute; top: 44px; left: -31px;
+  display: flex; gap: 6px; rotate: -4.7deg;
 }
 .film__photo {
-  flex: 1; min-width: 0; aspect-ratio: 3 / 4; object-fit: cover;
+  flex: none; width: 118px; height: 157px; object-fit: cover;
   border: 4px solid #fff; box-shadow: 0 3px 10px rgb(0 0 0 / 0.25); cursor: zoom-in;
 }
 
 .closing { padding: 40px 30px 150px; text-align: center; }
+.closing .decor--ribbon-long { top: -34px; left: -53px; width: 207px; height: 218px; z-index: 0; }
+.closing > :not(.decor) { position: relative; z-index: 1; }
 .closing__date  { font-size: 12px; margin: 4px 0 0 -110px; }
 .closing__names { font-size: 18px; font-weight: 700; margin-top: 4px; }
 .closing__text { margin-top: 30px; font-size: 14.5px; line-height: 1.45; letter-spacing: 0.08em; }
 .closing__text p + p { margin-top: 16px; }
 
-/* ---------- 10. Thanh dưới & lời chúc ---------- */
+/* ---------- 11. Thanh dưới & lời chúc ---------- */
 .toolbar {
   position: fixed; bottom: 10px; z-index: 40;
   left: 50%; translate: -50% 0; width: min(100% - 20px, var(--card-width) - 20px);
@@ -283,10 +341,11 @@ button { cursor: pointer; }
   font-family: Arial, sans-serif;
 }
 .toolbar__icon {
-  flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%;
-  display: grid; place-items: center; background: rgb(0 0 0 / 0.45); color: #fff;
+  flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%;
+  background: center / 100% 100% no-repeat;
 }
-.toolbar__icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.toolbar__icon--rsvp { background-image: url(../assets/decor/icon-rsvp.png); }
+.toolbar__icon--gift { background-image: url(../assets/decor/icon-gift.png); }
 .wish-form {
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 2px;
   padding: 0 4px 0 10px; height: 36px; border-radius: 18px; background: rgb(0 0 0 / 0.45);
@@ -299,13 +358,15 @@ button { cursor: pointer; }
 .wish-form input::placeholder { color: #ddd; font-style: italic; }
 .wish-form button { border: 0; background: none; color: #fff; font-size: 16px; padding: 0 6px; }
 .toolbar__heart {
-  position: relative; flex: none; height: 36px; padding: 0 12px; border: 0; border-radius: 18px;
-  background: rgb(0 0 0 / 0.45); color: #ff6b81; font-size: 14px;
+  position: relative; flex: none; height: 36px; padding: 0 10px 0 4px; border: 0; border-radius: 18px;
+  display: flex; align-items: center; gap: 4px;
+  background: rgb(0 0 0 / 0.45); color: #fff; font-size: 12px;
 }
-.toolbar__heart span { color: #fff; }
+.toolbar__heart-img { width: 30px; height: 30px; background: url(../assets/decor/icon-heart.png) center / contain no-repeat; }
+.toolbar__heart #heart-count { opacity: 0.8; }
 .flying-heart {
-  position: absolute; left: 50%; bottom: 100%;
-  color: #ff4d6d; font-size: 20px; pointer-events: none;
+  position: absolute; left: 20px; bottom: 100%; width: 26px; height: 26px; pointer-events: none;
+  background: url(../assets/decor/icon-heart.png) center / contain no-repeat;
   animation: fly-heart 1.2s ease-out forwards;
 }
 
@@ -326,7 +387,7 @@ button { cursor: pointer; }
 /* ---------- Modal hộp mừng cưới & lightbox ---------- */
 .modal {
   margin: auto; width: min(92vw, 360px); padding: 18px; border: 0; border-radius: 10px;
-  text-align: center; background: var(--note);
+  text-align: center; background: var(--paper);
 }
 .modal::backdrop { background: rgb(0 0 0 / 0.5); }
 .gift { padding: 12px 0; border-bottom: 1px dashed #ccc; font-size: 14px; line-height: 1.5; }

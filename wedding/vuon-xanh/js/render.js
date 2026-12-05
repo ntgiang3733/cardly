@@ -28,9 +28,7 @@
     startTime: cfg.reception.startTime,
     venueTitle: cfg.venue.title,
     venueAddress: cfg.venue.address,
-    handNote: T.handNote,
     luck: T.luck,
-    poemTitle: T.poemTitle,
     guestbookTitle: T.guestbookTitle,
   };
 
@@ -51,7 +49,6 @@
   });
 
   document.getElementById("hero-title").innerHTML = T.heroTitle.map(escapeHtml).join("<br>");
-  document.getElementById("arc-text").textContent = T.welcomeArc;
 
   // Tên khách mời lấy từ ?to=...
   const guest = new URLSearchParams(location.search).get("to");
@@ -68,7 +65,7 @@
     for (let d = 1; d <= days; d++) {
       cells.push(
         d === ceremony.getDate()
-          ? `<span class="is-day"><svg><use href="#heart"/></svg><b>${d}</b></span>`
+          ? `<span class="is-day"><img src="assets/decor/calendar-heart.png" alt=""><b>${d}</b></span>`
           : `<span>${d}</span>`
       );
     }

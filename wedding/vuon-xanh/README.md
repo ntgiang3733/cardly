@@ -6,13 +6,16 @@ Trang tĩnh thuần HTML/CSS/JS, không cần build. Mở `index.html` bằng tr
 vuon-xanh/
 ├── index.html          # Bố cục 11 phần của thiệp (chỉ khung, không chứa dữ liệu)
 ├── css/style.css       # Toàn bộ giao diện, biến màu/font ở đầu file
+├── css/masks.css       # Tự sinh từ assets/decor/mask-*.png — chạy lại: python3 tools/build-masks.py
 ├── js/
 │   ├── config.js       # ← SỬA FILE NÀY: tên, ngày giờ, địa chỉ, chữ, ảnh, nhạc, mừng cưới
 │   ├── format.js       # Định dạng ngày giờ, tự tính thứ trong tuần và ngày âm lịch
 │   ├── render.js       # Đổ dữ liệu config vào trang (kể cả lịch tháng, bản đồ)
 │   ├── effects.js      # Hiện dần khi cuộn, đếm ngược, nhạc nền, tự cuộn
 │   └── interactions.js # Ký tên, xác nhận tham dự, lời chúc, bắn tim, mừng cưới, xem ảnh lớn
-└── assets/photos/      # Ảnh cưới
+├── assets/photos/      # Ảnh cưới
+├── assets/decor/       # Hình trang trí gốc của mẫu (chữ viết tay, chữ cong, nơ, tim, chữ Hỷ, Thank you, icon, mask ảnh)
+└── tools/build-masks.py
 ```
 
 ## Các phần của thiệp
@@ -45,4 +48,5 @@ vuon-xanh/
 
 - Chữ ký, lời chúc, xác nhận tham dự, số tim chỉ lưu trong `localStorage` trên máy người xem (không có server).
 - Font gốc (Miller Banner, Antro Vectra, Helvetica Now, ...) là font thương mại, đã thay bằng Google Fonts có hỗ trợ tiếng Việt.
-- Các chữ dạng ảnh của mẫu gốc (chữ viết tay, chữ cong, nơ, trái tim, chữ Hỷ, "Thank you") đã được làm lại bằng chữ/CSS/SVG để sửa được.
+- Hình trang trí gốc nằm trong `assets/decor/` (thay file cùng tên để đổi). Các chữ dạng ảnh ("好久不见、婚礼见", "I love you not for who you are…", "Welcome to our wedding", "It such as a song to meet…", "Happy Wedding", "Thank you") là ảnh, không sửa trong `config.js`.
+- Mask ảnh (ảnh bìa mờ dần, khung vòm): trình duyệt chặn `mask-image` trỏ tới file cục bộ khi mở qua `file://`, nên mask được nhúng base64 trong `css/masks.css`. Sau khi đổi `assets/decor/mask-*.png`, chạy lại `python3 tools/build-masks.py` (cần Pillow).

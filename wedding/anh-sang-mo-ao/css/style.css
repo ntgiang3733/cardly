@@ -16,8 +16,9 @@
   --muted: #999;              /* đường kẻ mảnh */
   --accent: #8b7053;          /* nâu be: đếm ngược, nút xác nhận */
   --dark: #0e0d0d;            /* nút liên hệ */
-  --heart: #a3141c;
   --card-width: 430px;
+  /* Mask ảnh gốc: --mask-fade, --mask-circle nằm trong css/masks.css
+     (tự sinh từ assets/decor/mask-*.png bằng tools/build-masks.py). */
 
   /* Đổi font ở đây. Font gốc (Signora, Mallong, BethanWhite) là font thương mại;
      dưới đây là font Google thay thế có hỗ trợ tiếng Việt. */
@@ -64,17 +65,22 @@ button { cursor: pointer; }
 /* ---------- 3. Nút nổi ---------- */
 .fab {
   position: fixed; top: 10px; z-index: 50;
-  width: 36px; height: 36px; border: 0; border-radius: 50%;
-  display: grid; place-items: center;
-  background: rgb(14 13 13 / 0.8); color: #fff;
+  width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; overflow: hidden;
+  background: none; color: #fff;
   transition: transform 0.2s;
 }
 .fab[hidden] { display: none; }
 .fab:hover { transform: scale(1.08); }
-.fab svg { width: 18px; height: 18px; fill: currentColor; }
+.fab > * { grid-area: 1 / 1; }
+.fab img { width: 100%; height: 100%; }
 .fab--scroll { left: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
-.fab--music  { right: max(10px, calc(50% - var(--card-width) / 2 + 10px)); }
-.fab--scroll .icon-pause, .fab--scroll.is-active .icon-play { display: none; }
+.fab--music  { right: max(10px, calc(50% - var(--card-width) / 2 + 10px)); background: var(--dark); }
+.fab--music img { width: 100%; height: 100%; }
+/* Đang tự cuộn: làm mờ icon gốc, hiện biểu tượng tạm dừng */
+.fab--scroll .icon-pause { display: none; width: 16px; height: 16px; fill: #fff; }
+.fab--scroll.is-active { background: rgb(14 13 13 / 0.8); }
+.fab--scroll.is-active .icon-play { opacity: 0.35; }
 .fab--scroll.is-active .icon-pause { display: block; }
 .fab--music.is-playing { animation: spin 4s linear infinite; }
 
@@ -97,9 +103,9 @@ button { cursor: pointer; }
   position: relative; z-index: 1;
   width: 100%; aspect-ratio: 430 / 643; object-fit: cover;
   margin-top: -110px;
-  /* thay cho mask "crop-shape 067": mờ dần trên & dưới */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%);
+  /* mask gốc "crop-shape 067": mờ dần trên & dưới */
+  -webkit-mask: var(--mask-fade) center / 100% 100% no-repeat;
+          mask: var(--mask-fade) center / 100% 100% no-repeat;
 }
 .hero__names {
   position: relative; z-index: 2;
@@ -118,7 +124,7 @@ button { cursor: pointer; }
   border-bottom: 2px solid var(--muted);
   margin-left: 102px;
 }
-.heart { width: 18px; height: 16px; fill: var(--heart); }
+.heart { width: 18px; height: 16px; }
 
 .story__photo-wrap { position: relative; margin-top: 42px; }
 .story__photo { width: 265px; aspect-ratio: 265 / 398; object-fit: cover; margin-left: auto; margin-right: -4px; }
@@ -172,8 +178,8 @@ button { cursor: pointer; }
 .big { margin-top: -6px; }
 .big__photo {
   width: 100%; aspect-ratio: 430 / 637; object-fit: cover;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%);
+  -webkit-mask: var(--mask-fade) center / 100% 100% no-repeat;
+          mask: var(--mask-fade) center / 100% 100% no-repeat;
 }
 
 /* ---------- 7. Thư mời, đếm ngược, liên hệ ---------- */
@@ -208,11 +214,12 @@ button { cursor: pointer; }
 .contact--bride { width: 198px; margin: 70px 1px 0 0; }
 .contact--groom { width: 172px; margin-left: -26px; }
 .circle {
-  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
-  /* thay cho mask "crop-shape 079": tròn, viền mờ */
-  -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 71%);
-          mask-image: radial-gradient(circle, #000 60%, transparent 71%);
+  width: 100%; aspect-ratio: 198 / 203; object-fit: cover;
+  /* mask gốc "crop-shape 079": tròn, viền mờ */
+  -webkit-mask: var(--mask-circle) center / 100% 100% no-repeat;
+          mask: var(--mask-circle) center / 100% 100% no-repeat;
 }
+.contact--groom .circle { aspect-ratio: 1; }
 .btn-contact {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   width: 103px; height: 34px; background: var(--dark); color: #fff;

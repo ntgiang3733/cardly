@@ -64,12 +64,14 @@
     "https://www.google.com/maps/search/?api=1&query=" +
       encodeURIComponent([cfg.venue.name, ...cfg.venue.address].join(" "));
 
-  // Chuyện tình yêu: ảnh và chữ so le trái / phải
+  // Chuyện tình yêu: ảnh (trong khung viền răng cưa) và chữ so le trái / phải
   document.getElementById("story-chapters").innerHTML = cfg.story.chapters
     .map(
       (c, i) => `
       <div class="chapter ${i % 2 ? "chapter--flip" : ""}">
-        <img class="polaroid polaroid--wavy chapter__photo" src="${escapeHtml(c.photo)}" alt="" loading="lazy" data-anim="${i % 2 ? "right" : "left"}">
+        <div class="chapter__frame" data-anim="${i % 2 ? "right" : "left"}">
+          <img class="chapter__photo" src="${escapeHtml(c.photo)}" alt="" loading="lazy">
+        </div>
         <p class="chapter__text" data-anim="${i % 2 ? "left" : "right"}">${escapeHtml(c.text)}</p>
       </div>`
     )

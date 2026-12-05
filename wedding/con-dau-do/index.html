@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Lora:wght@400;500;700&family=Great+Vibes&family=Dancing+Script:wght@500;700&display=swap&subset=vietnamese" />
+  <link rel="stylesheet" href="css/masks.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -16,7 +17,7 @@
     <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
   </button>
   <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
-    <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+    <img src="assets/decor/icon-music.png" alt="" />
   </button>
   <audio id="bg-music" loop preload="none"></audio>
 
@@ -29,7 +30,7 @@
       <h1 class="hero__names" data-anim="up" data-bind="coupleDash"></h1>
       <div class="hero__stage">
         <img class="hero__photo" data-src="hero" alt="Ảnh cưới" data-anim="fade" />
-        <span class="seal seal--hero" data-anim="right" aria-hidden="true">囍</span>
+        <img class="seal seal--hero" src="assets/decor/stamp-hy.png" alt="" data-anim="right" />
       </div>
     </section>
 
@@ -92,7 +93,7 @@
 
       <h2 class="title" data-anim="up">
         Địa Điểm Tổ Chức
-        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <img class="pin" src="assets/decor/icon-map.png" alt="" />
       </h2>
       <p class="venue" data-anim="up"><span data-bind="venueName"></span><br /><span data-bind="venueAddress"></span></p>
       <div class="map" data-anim="up">
@@ -103,7 +104,7 @@
       <div class="notch" data-anim="up"></div>
 
       <h2 class="title title--script" data-anim="up">Xác nhận tham dự</h2>
-      <span class="seal seal--small" data-anim="up" aria-hidden="true">囍</span>
+      <img class="seal seal--small" src="assets/decor/stamp-double-happiness.png" alt="" data-anim="up" />
       <form class="rsvp" id="rsvp-form" data-anim="up">
         <h3>Xác nhận tham dự</h3>
         <label>Họ và tên
@@ -127,18 +128,13 @@
 
     <!-- 3. Khoảng nghỉ: hình minh hoạ váy cưới + câu trích dẫn -->
     <section class="interlude">
-      <div class="interlude__art" data-anim="up">
-        <span class="deco deco--tl" data-anim="left">🧧</span>
-        <span class="deco deco--tr" data-anim="right">💍</span>
-        <span class="deco deco--bl" data-anim="left">👠</span>
-        <span class="deco deco--br" data-anim="right">💐</span>
-        <svg class="dress" viewBox="0 0 160 220" aria-hidden="true">
-          <path d="M80 40c10-4 22-14 26-26M80 40C70 36 58 26 54 14"/>
-          <path d="M80 40l-22 16 10 34c-30 40-52 90-58 116 30 10 110 10 140 0-6-26-28-76-58-116l10-34z"/>
-          <path d="M58 56c14 6 30 6 44 0M68 90c8 4 16 4 24 0"/>
-          <path d="M48 120c-6 30-12 60-14 92M112 120c6 30 12 60 14 92M80 92v122M64 104c-8 34-14 72-14 108M96 104c8 34 14 72 14 108" class="fold"/>
-          <path d="M80 6c-34 10-50 80-60 140M80 6c34 10 50 80 60 140" class="veil"/>
-        </svg>
+      <div class="interlude__art">
+        <img class="deco deco--cert" src="assets/decor/marriage-cert.png" alt="" data-anim="left" />
+        <img class="deco deco--ring" src="assets/decor/ring-box.png" alt="" data-anim="right" />
+        <img class="deco deco--dress" src="assets/decor/dress.png" alt="" data-anim="up" />
+        <img class="deco deco--veil" src="assets/decor/veil.png" alt="" data-anim="up" />
+        <img class="deco deco--bouquet" src="assets/decor/bouquet.png" alt="" data-anim="right" />
+        <img class="deco deco--shoes" src="assets/decor/shoes.png" alt="" data-anim="left" />
       </div>
       <p class="interlude__quote" data-anim="up" data-bind="quoteInterlude"></p>
     </section>
@@ -173,7 +169,7 @@
         <input name="text" placeholder="Gửi lời chúc..." maxlength="120" required />
         <button type="submit" aria-label="Gửi">➤</button>
       </form>
-      <button class="heart-btn" id="btn-heart" aria-label="Bắn tim">❤ Bắn tim <span id="heart-count">0</span></button>
+      <button class="heart-btn" id="btn-heart" aria-label="Bắn tim"><img src="assets/decor/icon-hearts.png" alt="" /> Bắn tim <span id="heart-count">0</span></button>
     </section>
   </main>
 

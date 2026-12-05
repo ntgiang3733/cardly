@@ -10,27 +10,27 @@
  */
 window.WEDDING_CONFIG = {
   groom: {
-    fullName: "Trần Hải",
-    shortName: "Hải",
+    fullName: "Nguyễn Thanh",
+    shortName: "Thanh",
   },
   bride: {
-    fullName: "Lê Lan",
-    shortName: "Lan",
+    fullName: "Trần Xuân",
+    shortName: "Xuân",
   },
 
   /** Lễ thành hôn — dùng cho phần đầu thiệp và đồng hồ đếm ngược. */
-  ceremony: "2026-12-29T15:00",
+  ceremony: "2027-01-01T15:00",
 
   /** Tiệc chung vui. */
   reception: {
-    date: "2026-12-28",
+    date: "2027-01-01",
     welcomeTime: "16:00", // đón khách
     startTime: "16:30",   // khai tiệc
   },
 
   families: [
-    { label: "Nhà Trai", address: ["Số 1 Lương Yên,", "Bạch Đằng - Hà Nội"] },
-    { label: "Nhà Gái", address: ["Số 1 Lương Yên,", "Bạch Đằng - Hà Nội"] },
+    { label: "Nhà Trai", address: ["Số 1 Nguyễn Trãi,", "Thanh Xuân - Hà Nội"] },
+    { label: "Nhà Gái", address: ["Số 2 Nguyễn Trãi,", "Thanh Xuân - Hà Nội"] },
   ],
 
   /** Tên hiển thị khi link không có ?to= */

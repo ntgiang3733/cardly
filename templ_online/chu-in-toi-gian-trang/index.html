@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp cưới</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Great+Vibes&family=Dancing+Script&display=swap&subset=vietnamese" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Nút điều khiển nổi -->
+  <button class="fab fab--scroll" id="btn-autoscroll" title="Tự động cuộn" aria-label="Tự động cuộn">
+    <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+  <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
+    <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+  </button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <main class="card">
+
+    <!-- 1. Mở đầu: tên cô dâu chú rể -->
+    <section class="hero">
+      <p class="eyebrow" data-anim="up">Wedding Invitation</p>
+      <span class="v-line" data-anim="fade"></span>
+      <h1 class="hero__names" data-anim="up">
+        <span data-bind="groomFull"></span>
+        <span class="amp">&amp;</span>
+        <span data-bind="brideFull"></span>
+      </h1>
+      <span class="v-line" data-anim="fade"></span>
+      <p class="label" data-anim="up">Our Wedding Day</p>
+      <p class="hero__date" data-anim="up" data-bind="ceremonyLong"></p>
+    </section>
+
+    <!-- 2. Ảnh cưới lớn -->
+    <section class="cover">
+      <img class="cover__photo" data-src="cover" alt="Ảnh cưới" data-anim="up" />
+      <h2 class="title-serif" data-anim="up" data-bind="coupleShort"></h2>
+      <p class="spaced" data-anim="up" data-bind="ceremonyDots"></p>
+    </section>
+
+    <!-- 3. Lời mời + lịch tiệc + địa chỉ -->
+    <section class="invite">
+      <div class="invite__head">
+        <div class="invite__to" data-anim="left">
+          <p class="script">Trân trọng kính mời</p>
+          <p class="invite__guest" id="guest-name"></p>
+        </div>
+        <span class="double-happiness" data-anim="fade" aria-hidden="true">囍</span>
+      </div>
+
+      <p class="caps small right" data-anim="up">Đến dự buổi tiệc chung vui cùng gia đình chúng tôi</p>
+
+      <div class="schedule" data-anim="right">
+        <div class="schedule__col">
+          <p class="caps" data-bind="receptionWeekday"></p>
+          <p class="caps tiny">Đón khách</p>
+          <p class="schedule__time" data-bind="welcomeTime"></p>
+        </div>
+        <span class="schedule__divider"></span>
+        <div class="schedule__col">
+          <p class="caps" data-bind="receptionDate"></p>
+          <p class="caps tiny">Khai tiệc</p>
+          <p class="schedule__time" data-bind="startTime"></p>
+        </div>
+      </div>
+
+      <div id="families"><!-- render từ config.families --></div>
+    </section>
+
+    <!-- 4. Lời mời lễ thành hôn + đếm ngược -->
+    <section class="ceremony">
+      <div class="caps center" data-anim="up">
+        <p>Kính mời Quý Khách</p>
+        <p>Đến dự tiệc mừng lễ thành hôn của chúng tôi</p>
+        <p data-bind="ceremonyTime"></p>
+        <p data-bind="ceremonyWeekdayDate"></p>
+      </div>
+      <img class="ceremony__photo" data-src="portrait" alt="Ảnh cưới" data-anim="up" />
+
+      <div class="countdown" id="countdown" data-anim="up">
+        <div class="countdown__box"><b data-unit="days">00</b><small>Ngày</small></div>
+        <div class="countdown__box"><b data-unit="hours">00</b><small>Giờ</small></div>
+        <div class="countdown__box"><b data-unit="minutes">00</b><small>Phút</small></div>
+        <div class="countdown__box"><b data-unit="seconds">00</b><small>Giây</small></div>
+      </div>
+
+      <div class="caps small center" data-anim="up">
+        <p>Sự hiện diện của quý khách</p>
+        <p>là niềm vinh dự cho gia đình chúng tôi.</p>
+      </div>
+    </section>
+
+    <!-- 5. Album ảnh -->
+    <section class="gallery" id="gallery"><!-- render từ config.photos.gallery --></section>
+
+    <!-- 6. Sổ ký tên -->
+    <section class="guestbook">
+      <h2 class="caps title-caps" data-anim="fade">We are<br />getting married</h2>
+      <div class="guestbook__frame" data-anim="up">
+        <div class="guestbook__signatures" id="signatures"></div>
+        <img class="guestbook__photo" data-src="guestbook" alt="" />
+        <p class="spaced small" data-bind="ceremonyDots"></p>
+      </div>
+      <button class="btn btn--pulse" id="btn-sign">Nhấn để ký tên</button>
+    </section>
+
+    <!-- 7. Lời cảm ơn + lời chúc -->
+    <section class="thanks">
+      <img class="thanks__photo" data-src="footer" alt="" />
+      <div class="thanks__text" data-anim="fade">
+        <p class="thanks__small">Thank You,</p>
+        <p class="thanks__big">See you soon!</p>
+      </div>
+      <ul class="wishes" id="wishes"></ul>
+      <form class="wish-form" id="wish-form">
+        <input name="name" placeholder="Tên bạn" maxlength="30" required />
+        <input name="text" placeholder="Gửi lời chúc..." maxlength="120" required />
+        <button type="submit" aria-label="Gửi">➤</button>
+      </form>
+      <button class="heart-btn" id="btn-heart" aria-label="Bắn tim">❤ <span id="heart-count">0</span></button>
+    </section>
+  </main>
+
+  <!-- Hộp thoại ký tên -->
+  <dialog class="modal" id="sign-modal">
+    <p class="caps">Ký tên chúc mừng</p>
+    <canvas id="sign-pad" width="600" height="300"></canvas>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" data-action="clear">Xoá</button>
+      <button class="btn btn--ghost" data-action="close">Huỷ</button>
+      <button class="btn" data-action="save">Lưu</button>
+    </div>
+  </dialog>
+
+  <!-- Xem ảnh phóng to -->
+  <div class="lightbox" id="lightbox" hidden><img alt="" /></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/interactions.js"></script>
+</body>
+</html>

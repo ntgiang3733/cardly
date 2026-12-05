@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp cưới – Minimalism đỏ đậm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --wine: #5e1219; --wine-2: #7a1d26; --wine-l: #a4525a; --gold: #c9a24a; --gold-d: #9c7a2e;
+      --paper: #f3ece1; --paper-2: #e9dfd0; --ink: #4a1a1e; --cream: #f6eee2; --muted: #a48b82;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Cormorant Garamond", serif; color: var(--ink); background: #ddd3c5;
+      font-size: 17px; line-height: 1.5;
+    }
+    .page {
+      max-width: 480px; margin: 0 auto; position: relative; overflow: hidden; padding-bottom: 60px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,.55), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,.4), transparent 45%),
+        var(--paper);
+      box-shadow: 0 0 40px rgba(60,20,20,.15);
+    }
+    /* nền giấy + phác thảo kiến trúc mờ */
+    .page::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .sketch { position: absolute; left: 50%; transform: translateX(-50%); width: 130%; max-width: 640px; opacity: .13; pointer-events: none; z-index: 0; }
+    #building { fill: none; stroke: #6b4a3a; stroke-width: 1.2; }
+    section, header { position: relative; z-index: 1; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- HERO ---------- */
+    header { text-align: center; padding: 46px 20px 10px; }
+    .std { letter-spacing: .35em; font-size: .85rem; font-weight: 600; color: var(--wine); }
+    .env-wrap { position: relative; width: 300px; height: 300px; margin: 26px auto 0; }
+    .env { position: absolute; left: 30px; right: 10px; bottom: 0; height: 175px; }
+    .env .back { position: absolute; inset: 0; background: linear-gradient(160deg, #6a1720, #4c0d13); border-radius: 3px; box-shadow: 0 18px 30px rgba(60,10,15,.35); }
+    .env .front {
+      position: absolute; inset: 0; z-index: 3; border-radius: 3px;
+      background: linear-gradient(170deg, #7d2029, #571118);
+      clip-path: polygon(0 18%, 50% 62%, 100% 18%, 100% 100%, 0 100%);
+    }
+    .env .front::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 5px); }
+    .photo {
+      position: absolute; z-index: 2; left: 70px; width: 150px; height: 190px; bottom: 30px;
+      background: #fff; padding: 8px 8px 8px; box-shadow: 0 8px 20px rgba(0,0,0,.25);
+      transform: translateY(110px) rotate(0deg); animation: slideUp 1.6s .6s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @keyframes slideUp { to { transform: translateY(-10px) rotate(9deg); } }
+    .seal {
+      position: absolute; z-index: 4; left: 50%; top: 52%; width: 50px; height: 50px; margin-left: -5px;
+      border-radius: 47% 53% 50% 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 35% 30%, #f3d98c, var(--gold) 45%, var(--gold-d) 85%);
+      box-shadow: 0 3px 6px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.2);
+      color: #7a5a17; font-family: "Great Vibes", cursive; font-size: 1.5rem;
+    }
+    .seal::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1.5px solid rgba(122,90,23,.45); }
+    .floral { position: absolute; pointer-events: none; z-index: 5; }
+    .floral svg { width: 100%; height: 100%; overflow: visible; }
+    .env-wrap .floral { width: 150px; height: 170px; left: -10px; top: 40px; }
+
+    .names { font-family: "Playfair Display", serif; font-weight: 400; color: var(--wine); font-size: 2.6rem; line-height: 1.15; margin-top: 34px; position: relative; }
+    .names .amp { font-family: "Great Vibes", cursive; color: var(--wine-l); font-size: 2.2rem; opacity: .55; display: block; margin: -16px 0 -18px; }
+    .guest { margin-top: 18px; font-style: italic; color: var(--muted); }
+    .guest b { color: var(--wine); font-style: normal; font-weight: 600; }
+
+    /* ---------- CARD ĐỎ ---------- */
+    .wcard {
+      position: relative; margin: 40px 36px 0; background: linear-gradient(170deg, var(--wine-2), var(--wine));
+      color: var(--cream); border-radius: 8px; padding: 34px 24px 30px; text-align: center;
+      box-shadow: 0 18px 40px rgba(60,10,15,.35);
+    }
+    .wcard::before { content: ""; position: absolute; inset: 0; border-radius: 8px; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.02) 0 2px, transparent 2px 6px); pointer-events: none; }
+    .wcard .floral { width: 120px; height: 200px; }
+    .fl-r { right: -58px; top: 30%; }
+    .fl-l { left: -58px; top: 6%; transform: scaleX(-1); }
+    .ttl { font-family: "Playfair Display", serif; letter-spacing: .12em; font-size: 1.05rem; color: #e8cfc0; text-transform: uppercase; }
+    .parents { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 14px; margin: 20px 0 22px; font-size: .9rem; line-height: 1.5; }
+    .parents .sep { background: rgba(255,255,255,.3); }
+    .parents small { display: block; opacity: .6; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 2px; }
+    .lead { font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+    .full { font-family: "Playfair Display", serif; font-size: 1.85rem; line-height: 1.2; margin: 18px 0; }
+    .full .amp { display: block; font-family: "Great Vibes", cursive; font-size: 1.9rem; opacity: .75; margin: 8px 0; }
+    .where { text-transform: uppercase; letter-spacing: .08em; font-size: .95rem; margin-top: 24px; }
+    .when { display: flex; justify-content: center; gap: 28px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 14px 0 8px; }
+    .date { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .date .d { font-family: "Playfair Display", serif; font-size: 2.6rem; line-height: 1; }
+    .date .bar { width: 1px; height: 42px; background: rgba(255,255,255,.45); }
+    .date .m { text-align: left; font-size: .95rem; line-height: 1.5; text-transform: uppercase; letter-spacing: .05em; }
+    .lunar { margin-top: 12px; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; opacity: .65; }
+
+    /* ---------- ALBUM ---------- */
+    .sec-h { text-align: center; font-family: "Playfair Display", serif; color: var(--wine); letter-spacing: .14em; text-transform: uppercase; font-size: 1.05rem; margin: 56px 0 6px; }
+    .sec-sub { text-align: center; color: var(--muted); font-style: italic; margin-bottom: 14px; }
+    .flow { position: relative; height: 340px; perspective: 1000px; margin-top: 16px; touch-action: pan-y; }
+    .flow .it {
+      position: absolute; left: 50%; top: 10px; width: 200px; height: 300px; margin-left: -100px; border-radius: 6px; overflow: hidden;
+      transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s, filter .6s; cursor: pointer;
+      box-shadow: 0 14px 30px rgba(60,20,20,.25); background: #ddd;
+    }
+    .flow .it img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .flow .nav { position: absolute; top: 50%; z-index: 50; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%; border: none; background: rgba(255,255,255,.8); color: var(--wine); font-size: 1.1rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+    .flow .prev { left: 10px; } .flow .next { right: 10px; }
+    .dots { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: #d4c2b4; transition: .3s; }
+    .dots i.on { background: var(--wine); width: 18px; border-radius: 3px; }
+
+    /* ---------- TIỆC CƯỚI ---------- */
+    .wcard h3 { font-family: "Playfair Display", serif; font-weight: 400; font-size: 1.45rem; letter-spacing: .06em; margin: 14px 0 10px; color: #f1ddd0; text-transform: uppercase; }
+    .times { display: flex; justify-content: center; gap: 36px; margin-top: 18px; }
+    .times small { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+    .times b { font-family: "Playfair Display", serif; font-weight: 400; font-size: 1.3rem; }
+    .cd-h { margin-top: 26px; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
+    .cd { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+    .cd div { width: 58px; padding: 8px 0; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; background: rgba(255,255,255,.04); }
+    .cd b { display: block; font-family: "Playfair Display", serif; font-weight: 400; font-size: 1.4rem; }
+    .cd small { font-size: .7rem; opacity: .65; text-transform: uppercase; letter-spacing: .08em; }
+    .cal { margin: 26px 4px 0; background: #e4cfc4; color: var(--ink); border-radius: 6px; padding: 16px 14px 18px; }
+    .cal .mh { font-family: "Great Vibes", cursive; font-size: 1.6rem; color: var(--wine); border-bottom: 1.5px solid var(--wine); padding-bottom: 4px; margin-bottom: 10px; }
+    .cal .g { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 6px; font-size: .85rem; }
+    .cal .g span { height: 28px; display: grid; place-items: center; position: relative; }
+    .cal .g .wd { font-size: .72rem; color: var(--muted); text-transform: uppercase; }
+    .cal .g .hit { color: #fff; font-weight: 600; z-index: 0; }
+    .cal .g .hit::before {
+      content: "♥"; position: absolute; z-index: -1; font-size: 2.3rem; color: var(--wine); line-height: 1; top: 50%; left: 50%; transform: translate(-50%, -54%);
+      animation: beat 1.4s infinite;
+    }
+    @keyframes beat { 0%, 100% { transform: translate(-50%, -54%) scale(1); } 15% { transform: translate(-50%, -54%) scale(1.15); } 30% { transform: translate(-50%, -54%) scale(1); } }
+    .lnk { display: inline-block; margin-top: 18px; color: #f1ddd0; font-size: .9rem; text-underline-offset: 3px; }
+    .btn {
+      display: inline-block; border: none; cursor: pointer; font: inherit; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem;
+      padding: 10px 24px; border-radius: 30px; background: #d9b9ad; color: var(--wine); margin-top: 14px; text-decoration: none; transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); background: #ecd2c6; }
+    .btn.dark { background: var(--wine); color: var(--cream); }
+    .btn.dark:hover { background: var(--wine-2); }
+
+    /* ---------- ĐỊA ĐIỂM ---------- */
+    .venue { text-align: center; padding: 0 30px; }
+    .venue .ph { font-family: "Playfair Display", serif; color: var(--wine); font-size: 1.1rem; }
+    .venue .ad { color: var(--muted); font-size: .95rem; }
+    .map { margin: 18px 30px 0; height: 220px; border-radius: 8px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 10px 24px rgba(60,20,20,.15); background: var(--paper-2); }
+    .map iframe { width: 100%; height: 100%; border: 0; filter: sepia(.35) saturate(.8); }
+    .venue .go { display: inline-block; margin-top: 12px; color: var(--wine); font-style: italic; }
+    .ev-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .ev-tabs button { font: inherit; font-size: .9rem; border: 1px solid #d4bdb0; background: transparent; color: var(--wine); padding: 4px 14px; border-radius: 20px; cursor: pointer; }
+    .ev-tabs button.on { background: var(--wine); color: var(--cream); border-color: var(--wine); }
+
+    /* ---------- DRESS CODE ---------- */
+    .swatch { display: flex; justify-content: center; gap: 14px; margin-top: 12px; }
+    .swatch i { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,.15), inset 0 0 0 3px rgba(255,255,255,.35); }
+
+    /* ---------- LỊCH TRÌNH ---------- */
+    .tl { position: relative; margin-top: 20px; text-align: left; }
+    .tl::before { content: ""; position: absolute; left: 50%; top: 8px; bottom: 8px; width: 1px; background: rgba(255,255,255,.3); }
+    .tl .row { display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center; padding: 11px 0; }
+    .tl .t { text-align: right; font-family: "Playfair Display", serif; font-size: 1.05rem; }
+    .tl .t span { margin-right: 10px; opacity: .7; }
+    .tl .dot { width: 9px; height: 9px; border-radius: 50%; background: #e8cfc0; margin: 0 auto; box-shadow: 0 0 0 4px rgba(232,207,192,.18); }
+    .tl .n { font-size: .98rem; opacity: .9; }
+
+    /* ---------- SỔ LƯU BÚT ---------- */
+    .book { position: relative; margin: 50px 40px 0; background: #fbf6ee; border-radius: 10px; padding: 30px 26px 26px; box-shadow: 0 16px 36px rgba(60,20,20,.18); text-align: center; }
+    .book .floral { width: 110px; height: 120px; left: -40px; bottom: -40px; }
+    .book h4 { font-family: "Playfair Display", serif; font-weight: 400; color: var(--wine); letter-spacing: .14em; font-size: 1.1rem; margin-bottom: 16px; }
+    .book input, .book textarea { width: 100%; font: inherit; font-size: .95rem; padding: 9px 12px; border: 1px solid #b98a86; border-radius: 6px; background: transparent; color: var(--ink); margin-bottom: 10px; resize: vertical; }
+    .book input:focus, .book textarea:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 0 3px rgba(94,18,25,.1); }
+    .book .right { text-align: right; }
+    .wishes { margin: 30px 30px 0; display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; padding: 4px; }
+    .wish { background: rgba(255,255,255,.65); border: 1px solid #e2d2c4; border-radius: 6px; padding: 10px 14px; animation: fadeIn .5s; }
+    .wish .hd { display: flex; justify-content: space-between; font-size: .85rem; }
+    .wish .hd b { color: var(--wine); } .wish .hd small { color: var(--muted); }
+    .wish p { font-size: .95rem; margin-top: 2px; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } }
+
+    /* ---------- MỪNG CƯỚI ---------- */
+    .gifts { display: grid; gap: 14px; margin: 16px 36px 0; }
+    .gift { background: linear-gradient(170deg, var(--wine-2), var(--wine)); color: var(--cream); border-radius: 8px; padding: 18px; text-align: center; }
+    .gift small { opacity: .7; letter-spacing: .1em; text-transform: uppercase; font-size: .75rem; }
+    .gift b { display: block; font-family: "Playfair Display", serif; font-weight: 400; font-size: 1.3rem; margin: 4px 0; letter-spacing: .06em; }
+    .gift img { width: 130px; background: #fff; padding: 6px; border-radius: 6px; margin: 8px auto 0; display: block; }
+    .gift button { font: inherit; font-size: .8rem; background: transparent; color: #e8cfc0; border: 1px solid rgba(255,255,255,.35); border-radius: 20px; padding: 3px 12px; margin-top: 8px; cursor: pointer; }
+
+    .thanks { text-align: center; margin-top: 50px; padding: 0 30px; font-style: italic; color: var(--ink); }
+    .thanks .sig { font-family: "Great Vibes", cursive; font-size: 2rem; color: var(--wine); font-style: normal; margin-top: 6px; }
+
+    /* ---------- NỔI ---------- */
+    .fab-rsvp { position: fixed; left: 14px; bottom: 16px; z-index: 30; background: var(--wine); color: var(--cream); border: none; font: inherit; font-weight: 600; font-size: .85rem; padding: 9px 16px; border-radius: 30px; cursor: pointer; box-shadow: 0 6px 18px rgba(60,10,15,.35); }
+    .fab-music { position: fixed; right: 14px; bottom: 16px; z-index: 30; width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--wine); color: var(--cream); cursor: pointer; box-shadow: 0 6px 18px rgba(60,10,15,.35); font-size: 1rem; }
+    .fab-music.playing { animation: spin 4s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .modal { position: fixed; inset: 0; z-index: 40; background: rgba(40,10,14,.55); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal.show { display: flex; }
+    .modal .box { background: #fbf6ee; border-radius: 10px; padding: 28px 24px; width: 100%; max-width: 360px; text-align: center; position: relative; animation: fadeIn .35s; }
+    .modal h4 { font-family: "Playfair Display", serif; font-weight: 400; color: var(--wine); letter-spacing: .1em; margin-bottom: 14px; }
+    .modal input, .modal select { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid #b98a86; border-radius: 6px; background: #fff; margin-bottom: 10px; color: var(--ink); }
+    .modal .x { position: absolute; right: 10px; top: 6px; border: none; background: none; font-size: 1.4rem; color: var(--muted); cursor: pointer; }
+    .opts { display: flex; gap: 8px; margin-bottom: 10px; }
+    .opts label { flex: 1; border: 1px solid #d4bdb0; border-radius: 6px; padding: 8px 4px; cursor: pointer; font-size: .9rem; }
+    .opts input { display: none; }
+    .opts label:has(input:checked) { background: var(--wine); color: var(--cream); border-color: var(--wine); }
+    .toast { position: fixed; left: 50%; top: 20px; transform: translate(-50%, -80px); background: var(--wine); color: var(--cream); padding: 8px 18px; border-radius: 30px; z-index: 50; transition: transform .35s; }
+    .toast.show { transform: translate(-50%, 0); }
+
+    @media (max-width: 400px) {
+      .wcard { margin-left: 24px; margin-right: 24px; padding-left: 16px; padding-right: 16px; }
+      .names { font-size: 2.2rem; }
+      .full { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- phác thảo kiến trúc mờ phía sau -->
+    <svg class="sketch" style="top: 380px" viewBox="0 0 400 420"><use href="#building" /></svg>
+    <svg class="sketch" style="top: 1900px" viewBox="0 0 400 420"><use href="#building" /></svg>
+    <svg class="sketch" style="top: 3300px" viewBox="0 0 400 420"><use href="#building" /></svg>
+
+    <header>
+      <div class="std">SAVE THE DATE</div>
+      <div class="env-wrap">
+        <div class="env"><div class="back"></div><div class="front"></div><div class="seal" id="seal"></div></div>
+        <div class="photo"><img id="hero-img" alt="" /></div>
+        <div class="floral" data-flower="hero"></div>
+      </div>
+      <h1 class="names reveal"><span id="n-groom"></span><span class="amp">&</span><span id="n-bride"></span></h1>
+      <p class="guest reveal">Trân trọng kính mời <b id="guest"></b></p>
+    </header>
+
+    <!-- THÔNG TIN LỄ CƯỚI -->
+    <section class="wcard reveal">
+      <div class="floral fl-r" data-flower="tall"></div>
+      <div class="ttl">Thông tin lễ cưới</div>
+      <div class="parents">
+        <div><small>Nhà trai</small><span id="p-groom"></span></div>
+        <div class="sep"></div>
+        <div><small>Nhà gái</small><span id="p-bride"></span></div>
+      </div>
+      <div class="lead">Trân trọng báo tin<br />lễ thành hôn của con chúng tôi</div>
+      <div class="full"><span id="f-groom"></span><span class="amp">&</span><span id="f-bride"></span></div>
+      <div class="where" id="ceremony-name"></div>
+      <div class="when"><span id="c-time"></span><span id="c-wd"></span></div>
+      <div class="date"><span class="d" id="c-d"></span><span class="bar"></span><span class="m" id="c-m"></span></div>
+      <div class="lunar" id="c-lunar"></div>
+    </section>
+
+    <!-- ALBUM -->
+    <h2 class="sec-h reveal">Album ảnh</h2>
+    <div class="flow reveal" id="flow">
+      <button class="nav prev" aria-label="Ảnh trước">‹</button>
+      <button class="nav next" aria-label="Ảnh sau">›</button>
+    </div>
+    <div class="dots" id="dots"></div>
+
+    <!-- THÔNG TIN TIỆC CƯỚI -->
+    <section class="wcard reveal" style="margin-top: 56px">
+      <div class="floral fl-l" data-flower="tall"></div>
+      <div class="ttl">Thông tin tiệc cưới</div>
+      <h3>Tiệc cưới sẽ diễn ra</h3>
+      <div class="when"><span id="p-wd"></span></div>
+      <div class="date"><span class="d" id="p-d"></span><span class="bar"></span><span class="m" id="p-m"></span></div>
+      <div class="lunar" id="p-lunar"></div>
+      <div class="times">
+        <div><small>Đón khách</small><b id="t-welcome"></b></div>
+        <div><small>Khai tiệc</small><b id="t-start"></b></div>
+      </div>
+      <div class="cd-h">Cùng đếm ngược</div>
+      <div class="cd" id="cd"></div>
+      <div class="cal">
+        <div class="mh" id="cal-h"></div>
+        <div class="g" id="cal"></div>
+      </div>
+      <a class="lnk" id="gcal" target="_blank" rel="noopener">Thêm vào lịch</a><br />
+      <button class="btn" data-rsvp>Xác nhận tham dự</button>
+    </section>
+
+    <!-- ĐỊA ĐIỂM -->
+    <h2 class="sec-h reveal">Địa điểm tổ chức</h2>
+    <div class="venue reveal">
+      <div class="ev-tabs" id="ev-tabs"></div>
+      <div class="ph" id="v-place"></div>
+      <div class="ad" id="v-addr"></div>
+    </div>
+    <div class="map reveal"><iframe id="v-map" loading="lazy" title="Bản đồ"></iframe></div>
+    <div class="venue"><a class="go" id="v-go" target="_blank" rel="noopener">➤ Chỉ đường</a></div>
+
+    <!-- TRANG PHỤC -->
+    <h2 class="sec-h reveal">Trang phục</h2>
+    <p class="sec-sub reveal">Gợi ý tông màu khi đến chung vui</p>
+    <div class="swatch reveal" id="swatch"></div>
+
+    <!-- LỊCH TRÌNH -->
+    <section class="wcard reveal" style="margin-top: 56px">
+      <div class="floral fl-r" data-flower="tall" style="top: 10%"></div>
+      <div class="ttl">Lịch trình ngày cưới</div>
+      <div class="tl" id="tl"></div>
+    </section>
+
+    <!-- SỔ LƯU BÚT -->
+    <form class="book reveal" id="wish-form">
+      <div class="floral" data-flower="small"></div>
+      <h4>SỔ LƯU BÚT</h4>
+      <input name="name" placeholder="Nhập tên*" required maxlength="40" />
+      <textarea name="msg" rows="4" placeholder="Nhập lời chúc*" required maxlength="300"></textarea>
+      <div class="right"><button class="btn dark" type="submit">Gửi lời chúc</button></div>
+    </form>
+    <div class="wishes" id="wishes"></div>
+
+    <!-- MỪNG CƯỚI -->
+    <h2 class="sec-h reveal">Hộp mừng cưới</h2>
+    <p class="sec-sub reveal">Sự hiện diện của bạn là món quà quý nhất</p>
+    <div class="gifts reveal" id="gifts"></div>
+
+    <div class="thanks reveal">
+      Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi!
+      <div class="sig" id="sig"></div>
+    </div>
+  </div>
+
+  <button class="fab-rsvp" data-rsvp>✓ Xác nhận tham gia</button>
+  <button class="fab-music" id="music-btn" aria-label="Bật/tắt nhạc">♪</button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <div class="modal" id="rsvp">
+    <form class="box" id="rsvp-form">
+      <button type="button" class="x" aria-label="Đóng">×</button>
+      <h4>XÁC NHẬN THAM DỰ</h4>
+      <input name="name" placeholder="Tên của bạn*" required maxlength="40" />
+      <div class="opts">
+        <label><input type="radio" name="attend" value="yes" checked />Sẽ đến</label>
+        <label><input type="radio" name="attend" value="maybe" />Chưa chắc</label>
+        <label><input type="radio" name="attend" value="no" />Bận rồi</label>
+      </div>
+      <select name="count">
+        <option value="1">Đi 1 mình</option><option value="2">Đi 2 người</option><option value="3">Đi 3 người</option><option value="4">Đi 4+ người</option>
+      </select>
+      <button class="btn dark" type="submit">Gửi xác nhận</button>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <!-- SVG dùng lại: phác thảo toà nhà cổ điển -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="building">
+        <path d="M200 20 v20 M190 40 h20 M150 120 Q150 50 200 45 Q250 50 250 120" />
+        <path d="M160 120 Q160 62 200 58 Q240 62 240 120" />
+        <rect x="140" y="120" width="120" height="30" />
+        <path d="M165 120 v30 M180 120 v30 M200 120 v30 M220 120 v30 M235 120 v30" />
+        <path d="M60 200 L200 150 L340 200 Z" />
+        <path d="M95 192 L200 160 L305 192" />
+        <rect x="50" y="200" width="300" height="16" />
+        <path d="M70 216 v150 M95 216 v150 M120 216 v150 M145 216 v150 M255 216 v150 M280 216 v150 M305 216 v150 M330 216 v150" />
+        <path d="M64 216 h12 M89 216 h12 M114 216 h12 M139 216 h12 M249 216 h12 M274 216 h12 M299 216 h12 M324 216 h12" />
+        <path d="M170 366 v-90 Q200 250 230 276 v90" />
+        <path d="M180 366 v-80 Q200 262 220 286 v80" />
+        <rect x="40" y="366" width="320" height="14" />
+        <rect x="30" y="380" width="340" height="14" />
+        <path d="M0 410 h400" />
+        <path d="M10 394 v-120 h30 v120 M360 394 v-120 h30 v120 M10 274 l15 -20 l15 20 M360 274 l15 -20 l15 20" />
+        <circle cx="200" cy="190" r="10" />
+      </g>
+      <radialGradient id="peony-r" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#3a060b" /><stop offset=".55" stop-color="#7a1a24" /><stop offset="1" stop-color="#9a2e38" /></radialGradient>
+      <radialGradient id="peony-c" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#c9a87a" /><stop offset=".6" stop-color="#efe0c4" /><stop offset="1" stop-color="#fbf3e4" /></radialGradient>
+    </defs>
+  </svg>
+
+  <script src="../config.js"></script>
+  <script>
+    const W = window.WEDDING;
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const pad = (n) => String(n).padStart(2, "0");
+    const WD = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
+    const params = new URLSearchParams(location.search);
+    const guest = params.get("to");
+    const date = new Date(W.weddingDate);
+    const events = W.events || [];
+    const ceremony = events[0] || {};
+    const party = events[events.length - 1] || {};
+
+    // ----- Hoa mẫu đơn vẽ bằng SVG -----
+    function peony(cx, cy, r, fill) {
+      let s = "";
+      for (let layer = 0; layer < 3; layer++) {
+        const n = 7 - layer, rr = r * (1 - layer * 0.28);
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * 360 + layer * 23;
+          s += `<ellipse cx="${cx}" cy="${cy - rr * 0.45}" rx="${rr * 0.5}" ry="${rr * 0.62}" fill="url(#${fill})" stroke="rgba(0,0,0,.15)" stroke-width=".6" transform="rotate(${a} ${cx} ${cy})"/>`;
+        }
+      }
+      return s + `<circle cx="${cx}" cy="${cy}" r="${r * 0.16}" fill="${fill === "peony-r" ? "#2a0307" : "#b48c4e"}"/>`;
+    }
+    const leaf = (x, y, a, l = 26) => `<path d="M0 0 Q${l / 2} -${l / 4} ${l} 0 Q${l / 2} ${l / 4} 0 0Z" fill="#8a8a5a" opacity=".85" transform="translate(${x} ${y}) rotate(${a})"/>`;
+    const berries = (x, y, a) => { let s = `<path d="M${x} ${y} l${Math.cos(a) * 40} ${Math.sin(a) * 40}" stroke="#5a2a20" stroke-width="1" fill="none"/>`; for (let i = 1; i <= 5; i++) s += `<circle cx="${x + Math.cos(a) * i * 8 + (i % 2 ? 3 : -3)}" cy="${y + Math.sin(a) * i * 8}" r="2.6" fill="#5e1219"/>`; return s; };
+    const FLOWERS = {
+      hero: `<svg viewBox="0 0 150 170">${berries(60, 40, -2)}${berries(40, 60, -2.6)}${leaf(20, 120, 200)}${leaf(80, 140, 30)}${leaf(110, 90, -20)}${leaf(30, 80, 230)}${peony(55, 100, 32, "peony-r")}${peony(100, 75, 20, "peony-c")}${peony(85, 128, 22, "peony-r")}${peony(30, 140, 14, "peony-c")}</svg>`,
+      tall: `<svg viewBox="0 0 120 200">${berries(70, 40, -1.8)}${berries(50, 50, -2.3)}${leaf(30, 70, 220)}${leaf(90, 100, -30)}${leaf(20, 150, 160)}${leaf(80, 175, 40)}${peony(60, 85, 26, "peony-r")}${peony(55, 140, 30, "peony-r")}${peony(95, 120, 16, "peony-c")}${peony(25, 112, 13, "peony-c")}${peony(78, 172, 12, "peony-c")}</svg>`,
+      small: `<svg viewBox="0 0 110 120">${berries(30, 40, -2)}${leaf(10, 70, 200)}${leaf(80, 90, 0)}${peony(45, 70, 26, "peony-r")}${peony(80, 55, 14, "peony-c")}${peony(25, 100, 12, "peony-c")}</svg>`,
+    };
+    document.querySelectorAll("[data-flower]").forEach((el) => (el.innerHTML = FLOWERS[el.dataset.flower]));
+
+    // ----- Hero -----
+    $("#hero-img").src = W.gallery[0] || W.groom.photo;
+    $("#seal").textContent = (W.groom.short[0] + W.bride.short[0]).toUpperCase();
+    $("#n-groom").textContent = W.groom.full.split(" ").slice(-2).join(" ");
+    $("#n-bride").textContent = W.bride.full.split(" ").slice(-2).join(" ");
+    if (guest) $("#guest").textContent = guest; else $(".guest").style.display = "none";
+
+    // ----- Lễ cưới -----
+    const getTime = (ev) => (ev.time || "").match(/(\d{1,2}):(\d{2})/);
+    const evDate = (ev) => {
+      const m = (ev.time || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      const t = getTime(ev);
+      const d = m ? new Date(+m[3], +m[2] - 1, +m[1]) : new Date(date);
+      if (t) d.setHours(+t[1], +t[2], 0, 0);
+      return d;
+    };
+    $("#p-groom").innerHTML = esc(W.groom.parents.replace(/^Con\s+/i, "")).replace(/ &amp; /, "<br/>");
+    $("#p-bride").innerHTML = esc(W.bride.parents.replace(/^Con\s+/i, "")).replace(/ &amp; /, "<br/>");
+    $("#f-groom").textContent = W.groom.full;
+    $("#f-bride").textContent = W.bride.full;
+    const fillDate = (prefix, ev) => {
+      const d = evDate(ev);
+      $(`#${prefix}-d`).textContent = pad(d.getDate());
+      $(`#${prefix}-m`).innerHTML = `Tháng ${pad(d.getMonth() + 1)}<br/>${d.getFullYear()}`;
+      $(`#${prefix}-lunar`).textContent = ev.lunar ? `(${ev.lunar})` : "";
+      return d;
+    };
+    const cd0 = fillDate("c", ceremony);
+    $("#ceremony-name").textContent = `${ceremony.name || "Lễ thành hôn"} được cử hành tại ${ceremony.place || ""}`;
+    $("#c-time").textContent = `Vào lúc ${pad(cd0.getHours())}:${pad(cd0.getMinutes())}`;
+    $("#c-wd").textContent = WD[cd0.getDay()];
+
+    // ----- Album coverflow -----
+    const imgs = W.gallery.length ? W.gallery : [W.groom.photo, W.bride.photo];
+    let cur = 0;
+    const flow = $("#flow");
+    flow.insertAdjacentHTML("afterbegin", imgs.map((src, i) => `<div class="it" data-i="${i}"><img src="${esc(src)}" alt="" loading="lazy"/></div>`).join(""));
+    $("#dots").innerHTML = imgs.map(() => "<i></i>").join("");
+    const items = [...flow.querySelectorAll(".it")];
+    function layout() {
+      const n = imgs.length;
+      items.forEach((el, i) => {
+        let off = i - cur;
+        if (off > n / 2) off -= n; if (off < -n / 2) off += n;
+        const a = Math.abs(off);
+        el.style.transform = `translateX(${off * 62}px) translateZ(${-a * 90}px) rotateY(${-off * 22}deg) scale(${1 - a * 0.06})`;
+        el.style.zIndex = 20 - a;
+        el.style.opacity = a > 3 ? 0 : 1;
+        el.style.filter = a ? `brightness(${1 - a * 0.12}) sepia(${a * 0.15})` : "none";
+      });
+      [...$("#dots").children].forEach((d, i) => d.classList.toggle("on", i === cur));
+    }
+    const go = (k) => { cur = (cur + k + imgs.length) % imgs.length; layout(); };
+    flow.querySelector(".prev").onclick = () => go(-1);
+    flow.querySelector(".next").onclick = () => go(1);
+    items.forEach((el) => (el.onclick = () => { cur = +el.dataset.i; layout(); }));
+    let sx = null;
+    flow.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+    flow.addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); sx = null; });
+    let auto = setInterval(() => go(1), 4000);
+    flow.addEventListener("pointerenter", () => clearInterval(auto));
+    layout();
+
+    // ----- Tiệc cưới -----
+    const pd = fillDate("p", party);
+    $("#p-wd").textContent = WD[pd.getDay()];
+    const hm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const addMin = (d, m) => new Date(d.getTime() + m * 60000);
+    $("#t-welcome").textContent = hm(addMin(pd, -30));
+    $("#t-start").textContent = hm(pd);
+
+    $("#cd").innerHTML = ["Ngày", "Giờ", "Phút", "Giây"].map((l) => `<div><b>0</b><small>${l}</small></div>`).join("");
+    const cdB = [...$("#cd").querySelectorAll("b")];
+    function tick() {
+      let s = Math.max(0, Math.floor((date - Date.now()) / 1000));
+      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => (cdB[i].textContent = i ? pad(v) : v));
+    }
+    tick(); setInterval(tick, 1000);
+
+    // lịch tháng (bắt đầu từ thứ hai)
+    $("#cal-h").textContent = `Tháng ${pd.getMonth() + 1} / ${pd.getFullYear()}`;
+    const first = new Date(pd.getFullYear(), pd.getMonth(), 1);
+    const days = new Date(pd.getFullYear(), pd.getMonth() + 1, 0).getDate();
+    const lead = (first.getDay() + 6) % 7;
+    let cal = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((d) => `<span class="wd">${d}</span>`).join("");
+    cal += "<span></span>".repeat(lead);
+    for (let d = 1; d <= days; d++) cal += `<span class="${d === pd.getDate() ? "hit" : ""}">${d}</span>`;
+    $("#cal").innerHTML = cal;
+
+    const gfmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    $("#gcal").href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Đám cưới ${W.groom.short} & ${W.bride.short}`)}&dates=${gfmt(addMin(pd, -30))}/${gfmt(addMin(pd, 180))}&location=${encodeURIComponent(`${party.place}, ${party.address}`)}`;
+
+    // ----- Địa điểm -----
+    function showVenue(i) {
+      const ev = events[i];
+      $("#v-place").textContent = ev.place;
+      $("#v-addr").textContent = ev.address;
+      $("#v-map").src = `https://maps.google.com/maps?q=${encodeURIComponent(ev.address)}&z=15&output=embed`;
+      $("#v-go").href = ev.map || `https://maps.google.com/?q=${encodeURIComponent(ev.address)}`;
+      [...$("#ev-tabs").children].forEach((b, j) => b.classList.toggle("on", j === i));
+    }
+    $("#ev-tabs").innerHTML = events.length > 1 ? events.map((e, i) => `<button data-i="${i}">${esc(e.name)}</button>`).join("") : "";
+    $("#ev-tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) showVenue(+b.dataset.i); };
+    showVenue(events.length - 1);
+
+    // ----- Trang phục -----
+    $("#swatch").innerHTML = (W.dressCode || ["#c9a24a", "#8e2a35", "#efe3d0"]).map((c) => `<i style="background:${esc(c)}"></i>`).join("");
+
+    // ----- Lịch trình (có thể ghi đè bằng W.schedule = [{ time, name }]) -----
+    const schedule = W.schedule || [
+      { time: hm(addMin(pd, -30)), name: "Đón khách", icon: "🥂" },
+      { time: hm(pd), name: "Khai tiệc", icon: "🍽" },
+      { time: hm(addMin(pd, 30)), name: "Nghi thức cưới", icon: "💍" },
+      { time: hm(addMin(pd, 60)), name: "Cắt bánh & nâng ly", icon: "🎂" },
+      { time: hm(addMin(pd, 150)), name: "Kết thúc tiệc", icon: "✨" },
+    ];
+    $("#tl").innerHTML = schedule.map((s) => `<div class="row"><div class="t"><span>${s.icon || ""}</span>${esc(s.time)}</div><i class="dot"></i><div class="n">${esc(s.name)}</div></div>`).join("");
+
+    // ----- Sổ lưu bút -----
+    const store = { get: (k) => JSON.parse(localStorage.getItem(k) || "[]"), push: (k, v) => localStorage.setItem(k, JSON.stringify([...store.get(k), v])) };
+    const base = Date.now();
+    const defaultWishes = [
+      { name: "Khánh Vy", msg: "Chúc cô dâu chú rể luôn giữ được nụ cười này mãi mãi nhé!", at: base - 3.6e6 * 5 },
+      { name: "Tuấn Anh", msg: "Mừng hạnh phúc hai bạn! Chúc gia đình nhỏ luôn đầy ắp tiếng cười.", at: base - 3.6e6 * 9 },
+      { name: "Lan Chi", msg: "Đẹp đôi quá! Chúc hai bạn sống bên nhau đến bạc răng long.", at: base - 3.6e6 * 20 },
+    ];
+    const fmtAt = (t) => { const d = new Date(t); return `${hm(d)} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`; };
+    function renderWishes() {
+      const all = [...store.get("wishes").map((w) => ({ name: w.name, msg: w.msg || w.message || w.text || "", at: w.at })), ...defaultWishes].sort((a, b) => b.at - a.at);
+      $("#wishes").innerHTML = all.map((w) => `<div class="wish"><div class="hd"><b>${esc(w.name)}</b><small>${fmtAt(w.at)}</small></div><p>${esc(w.msg)}</p></div>`).join("");
+    }
+    renderWishes();
+    if (guest) $("#wish-form").name.value = guest;
+    $("#wish-form").onsubmit = (e) => {
+      e.preventDefault();
+      const f = e.target;
+      store.push("wishes", { name: f.name.value.trim(), msg: f.msg.value.trim(), at: Date.now() });
+      f.msg.value = "";
+      renderWishes();
+      toast("Cảm ơn lời chúc của bạn ♥");
+    };
+
+    // ----- Mừng cưới -----
+    $("#gifts").innerHTML = (W.gifts || []).map((g) => `
+      <div class="gift"><small>${esc(g.side)}</small><b>${esc(g.account)}</b><div>${esc(g.bank)} · ${esc(g.holder)}</div>
+      ${g.qr ? `<img src="${esc(g.qr)}" alt="QR"/>` : ""}<button data-copy="${esc(g.account)}">Sao chép số tài khoản</button></div>`).join("");
+    $("#gifts").onclick = (e) => {
+      const b = e.target.closest("[data-copy]"); if (!b) return;
+      navigator.clipboard?.writeText(b.dataset.copy).then(() => toast("Đã sao chép ✓"), () => prompt("Số tài khoản:", b.dataset.copy));
+    };
+    $("#sig").textContent = `${W.groom.short} & ${W.bride.short}`;
+
+    // ----- RSVP -----
+    const modal = $("#rsvp");
+    document.querySelectorAll("[data-rsvp]").forEach((b) => (b.onclick = () => { modal.classList.add("show"); if (guest && !$("#rsvp-form").name.value) $("#rsvp-form").name.value = guest; }));
+    modal.onclick = (e) => { if (e.target === modal || e.target.classList.contains("x")) modal.classList.remove("show"); };
+    $("#rsvp-form").onsubmit = (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      localStorage.setItem("rsvp-burgundy", JSON.stringify({ name: f.get("name"), attend: f.get("attend"), count: f.get("count"), at: Date.now() }));
+      modal.classList.remove("show");
+      toast(f.get("attend") === "no" ? "Tiếc quá! Cảm ơn bạn đã báo ♥" : "Đã ghi nhận, hẹn gặp bạn nhé ♥");
+    };
+
+    // ----- Nhạc -----
+    const music = $("#bg-music"), mBtn = $("#music-btn");
+    if (W.music) music.src = W.music; else mBtn.style.display = "none";
+    const play = () => music.play().then(() => mBtn.classList.add("playing")).catch(() => {});
+    mBtn.onclick = (e) => { e.stopPropagation(); mBtn.dataset.touched = 1; if (music.paused) play(); else { music.pause(); mBtn.classList.remove("playing"); } };
+    document.addEventListener("click", function once() { if (W.music && music.paused && !mBtn.dataset.touched) play(); document.removeEventListener("click", once); }, { once: true });
+
+    // ----- Hiệu ứng xuất hiện khi cuộn -----
+    const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200); }
+  </script>
+</body>
+</html>

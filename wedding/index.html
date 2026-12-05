@@ -59,7 +59,7 @@
 
   <footer>
     💡 Mỗi mẫu đọc <code>?to=Tên khách</code> từ link để ghi tên người nhận. Nhập tên ở ô phía trên để mọi link bên dưới tự cập nhật, rồi bấm <b>Sao chép link</b> để gửi.<br />
-    ✈️ Mẫu Vé máy bay hỗ trợ thêm <code>&seat=12</code> (số bàn) · 📖 Mẫu Sách hỗ trợ <code>&page=2</code>.<br />
+    ✈️ Mẫu Vé máy bay hỗ trợ thêm <code>&seat=12</code> (số bàn).<br />
     🎵 Nhạc nền: đặt file <code>music.mp3</code> cạnh <code>config.js</code>.
   </footer>
   <div class="toast" id="toast"></div>
@@ -67,16 +67,16 @@
   <script>
     const TEMPLATES = [
       { dir: "envelope",    icon: "💌", bg: "#f6e4e1", name: "Phong bì & sáp niêm phong", desc: "Mở phong bì, đếm ngược, timeline, album, RSVP, sổ lưu bút, hộp mừng cưới.", tags: ["Đầy đủ", "Lãng mạn"] },
+      { dir: "burgundy",    icon: "🌹", bg: "#ead2d2", name: "Minimalism đỏ đậm", desc: "Phong bì đỏ rượu & sáp vàng, album coverflow, lịch có tim, lịch trình, sổ lưu bút.", tags: ["Đầy đủ", "Sang trọng"] },
+      { dir: "summer",      icon: "🌼", bg: "#e1eae8", name: "Nắm tay mùa hạ", desc: "Phong cảnh đồng cỏ hoa cúc, lịch dán băng keo, vé dự tiệc, polaroid kỷ niệm, hồi âm thư tay.", tags: ["Đầy đủ", "Lãng mạn"] },
+      { dir: "nhatbinh",    icon: "🏮", bg: "#f6dcd0", name: "Nhật Bình đỏ", desc: "Phong cách truyền thống: chữ Hỷ, đèn lồng, hoa mai, mây tường vân, bao lì xì mừng cưới.", tags: ["Đầy đủ", "Cổ điển"] },
       { dir: "boarding",    icon: "✈️", bg: "#e8f1f8", name: "Vé máy bay", desc: "Boarding pass “Độc thân → Hạnh phúc”, số bàn, check-in đóng dấu.", tags: ["Sáng tạo"], extra: "&seat=12" },
       { dir: "chat",        icon: "💬", bg: "#f3e9ef", name: "Tin nhắn mời cưới", desc: "Cô dâu chú rể nhắn tin mời, khách bấm trả lời nhanh để RSVP.", tags: ["Tương tác", "Vui nhộn"] },
-      { dir: "book",        icon: "📖", bg: "#e3ebe5", name: "Cuốn sách tình yêu", desc: "Sách lật trang 3D: bìa, cặp đôi, chuyện tình, sự kiện, lời cảm ơn.", tags: ["Lãng mạn", "Sang trọng"] },
-      { dir: "polaroid",    icon: "📸", bg: "#efe6da", name: "Bàn ảnh Polaroid", desc: "Kéo các tấm ảnh polaroid ra để tìm thiệp mời bên dưới.", tags: ["Tương tác", "Lãng mạn"] },
       { dir: "newspaper",   icon: "📰", bg: "#eee6d4", name: "Báo cưới", desc: "Tờ báo cổ điển với tin nóng: hai bạn chính thức về chung nhà.", tags: ["Sáng tạo", "Cổ điển"] },
       { dir: "cinema",      icon: "🎬", bg: "#f2dada", name: "Phim chiếu rạp", desc: "Intro đếm ngược kiểu phim, poster, dàn diễn viên, đặt vé chọn ghế.", tags: ["Sáng tạo", "Sang trọng"] },
       { dir: "vinyl",       icon: "💿", bg: "#f5e3cf", name: "Đĩa than tình yêu", desc: "Máy hát đĩa than, mỗi bài hát là một chương chuyện tình.", tags: ["Sáng tạo", "Cổ điển"] },
       { dir: "journey",     icon: "🗺️", bg: "#e6efdc", name: "Bản đồ hành trình", desc: "Cuộn trang, chiếc xe chạy dọc con đường qua các mốc kỷ niệm.", tags: ["Lãng mạn", "Sáng tạo"] },
       { dir: "game",        icon: "🎮", bg: "#dff0ec", name: "Game: Đường đến lễ đường", desc: "Game pixel chạy nhảy nhặt tim, đủ 10 tim thì gặp cô dâu & mở thiệp.", tags: ["Tương tác", "Vui nhộn"] },
-      { dir: "giftbox",     icon: "🎁", bg: "#f9e1e6", name: "Hộp quà 3D", desc: "Xoay hộp quà 3D, chạm để mở nắp, thiệp bay lên giữa hạt lấp lánh.", tags: ["3D", "Lãng mạn"] },
       { dir: "gallery3d",   icon: "🖼️", bg: "#efe9e0", name: "Phòng triển lãm 3D", desc: "Dạo bước trong phòng tranh ảo, ảnh chuyện tình treo tường, khung cuối là thiệp mời.", tags: ["3D", "Sang trọng"] },
       { dir: "planet",      icon: "🪐", bg: "#e4e0f7", name: "Hành tinh tình yêu", desc: "Xoay hành tinh low-poly, chạm các lá cờ kỷ niệm và nơi tổ chức để mở thiệp.", tags: ["3D", "Tương tác"] },
     ];

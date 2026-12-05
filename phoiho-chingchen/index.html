@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp cưới</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Viaoda+Libre&family=The+Nautigal&family=Noto+Serif:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Moon+Dance&family=Great+Vibes&family=Cormorant+SC:wght@400;500&display=swap&subset=vietnamese" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Màn hình mở thiệp: phong bì đỏ rượu (assets/decor/envelope-closed.png). Link có #noi-dung sẽ bỏ qua màn này.
+       Gồm 2 lớp: lớp sau (lòng phong bì) và lớp trước (thân + nắp + con dấu). Khi mở, trang chính
+       được kẹp giữa 2 lớp để trông như trượt từ trong phong bì ra. -->
+  <div class="opener opener--back" id="opener-back" aria-hidden="true">
+    <div class="opener__frame">
+      <div class="opener__stage"><div class="opener__back"></div></div>
+    </div>
+  </div>
+  <div class="opener opener--front" id="opener" role="button" tabindex="0" aria-label="Mở thiệp">
+    <div class="opener__frame">
+      <!-- Túi trước phong bì khi đã mở (cắt từ assets/decor/775a4441f6e2eb2e8b08ed22f74f14fb.png) -->
+      <img class="opener__pocket-open" src="assets/decor/envelope-pocket.png" alt="" />
+      <div class="opener__stage">
+        <div class="opener__pocket"></div>
+        <div class="opener__flap">
+          <div class="opener__flap-img"></div>
+          <div class="opener__heading">
+            <p class="opener__line opener__line--top" data-type>You're invited to</p>
+            <p class="opener__line opener__line--names" data-type data-bind="coupleShort"></p>
+            <p class="opener__line opener__line--sub" data-type>Wedding day</p>
+          </div>
+        </div>
+        <div class="opener__seal" aria-hidden="true">
+          <img src="assets/decor/wax-seal-blank.webp" alt="" />
+          <span class="opener__seal-text" id="opener-seal-text"></span>
+        </div>
+      </div>
+      <p class="opener__line opener__line--cta" data-type>Click to open</p>
+    </div>
+  </div>
+
+  <!-- Nút điều khiển nổi -->
+  <button class="fab fab--scroll" id="btn-autoscroll" title="Tự động cuộn" aria-label="Tự động cuộn">
+    <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+  <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
+    <img src="assets/decor/icon-music.png" alt="" />
+  </button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <main class="card">
+
+    <!-- 1. Save the date: phong bì + ảnh + tên -->
+    <section class="hero">
+      <img class="castle castle--hero-1" src="assets/decor/castle.webp" alt="" />
+      <img class="castle castle--hero-2" src="assets/decor/castle.webp" alt="" />
+      <img class="castle castle--ceremony" src="assets/decor/castle.webp" alt="" />
+      <p class="hero__eyebrow" data-anim="fade" data-bind="saveTheDate"></p>
+
+      <div class="envelope" data-anim="up">
+        <img class="envelope__back" src="assets/decor/envelope-back.webp" alt="" />
+        <img class="envelope__photo" data-src="cover" alt="Ảnh cưới" />
+        <img class="flowers envelope__flowers" src="assets/decor/flowers.webp" alt="" />
+        <img class="envelope__front" src="assets/decor/envelope-front.webp" alt="" />
+      </div>
+
+      <h1 class="names" data-anim="up">
+        <span data-bind="groomFull"></span>
+        <span class="names__amp" aria-hidden="true">&amp;</span>
+        <span data-bind="brideFull"></span>
+      </h1>
+    </section>
+
+    <!-- 2. Thông tin lễ cưới (khung đỏ) -->
+    <section class="panel panel--ceremony" data-anim="up">
+      <h2 class="panel__title">Thông tin lễ cưới</h2>
+
+      <div class="families" id="families"><!-- render từ config.families --></div>
+
+      <div class="caps" data-bind-lines="announcement"></div>
+
+      <h3 class="names names--light">
+        <span data-bind="groomFull"></span>
+        <span class="names__amp names__amp--small" aria-hidden="true">&amp;</span>
+        <span data-bind="brideFull"></span>
+      </h3>
+
+      <div class="caps" data-bind-lines="ceremonyPlace"></div>
+      <div class="when" id="when-ceremony"><!-- render: giờ, thứ, ngày, tháng, năm, âm lịch --></div>
+
+      <img class="flowers panel__flowers panel__flowers--right" src="assets/decor/flowers.webp" alt="" />
+    </section>
+
+    <!-- 3. Trình chiếu ảnh -->
+    <section class="slideshow-wrap">
+      <img class="castle castle--slideshow" src="assets/decor/castle.webp" alt="" />
+      <div class="slideshow" id="slideshow" data-anim="up" role="button" aria-label="Xem ảnh lớn"><!-- render từ config.photos.slideshow --></div>
+      <div class="slideshow__dots" id="slideshow-dots"></div>
+    </section>
+
+    <!-- 4. Thông tin tiệc cưới + đếm ngược + lịch -->
+    <section class="panel panel--reception" data-anim="up">
+      <h2 class="panel__title">Thông tin tiệc cưới</h2>
+
+      <div class="invitation" id="invitation"></div>
+
+      <div class="when" id="when-reception"></div>
+
+      <div class="countdown" id="countdown">
+        <div><b data-unit="days">0</b><small>ngày</small></div>
+        <div><b data-unit="hours">0</b><small>giờ</small></div>
+        <div><b data-unit="minutes">0</b><small>phút</small></div>
+        <div><b data-unit="seconds">0</b><small>giây</small></div>
+      </div>
+
+      <div class="calendar">
+        <p class="calendar__head" data-bind="calendarTitle"></p>
+        <div class="calendar__grid" id="calendar"><!-- render: lịch tháng tiệc cưới --></div>
+      </div>
+
+      <div class="add-cal">
+        <button class="pill" id="btn-addcal" aria-haspopup="true" aria-expanded="false">Thêm vào lịch</button>
+        <div class="add-cal__menu" id="addcal-menu" hidden>
+          <a id="addcal-google" target="_blank" rel="noopener">Google Calendar</a>
+          <a id="addcal-ics" download="thiep-cuoi.ics">Apple / Outlook (.ics)</a>
+        </div>
+      </div>
+
+      <img class="flowers panel__flowers panel__flowers--left" src="assets/decor/flowers.webp" alt="" />
+    </section>
+
+    <!-- 5. Địa điểm -->
+    <section class="venue">
+      <img class="castle castle--venue" src="assets/decor/castle.webp" alt="" />
+      <h2 class="section-title" data-anim="up" data-bind="venueTitle"></h2>
+      <p class="venue__address" data-anim="up" data-bind="venueAddress"></p>
+      <div class="map" data-anim="up">
+        <iframe id="map-frame" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="map__open" id="map-link" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          Mở trong Google Map
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. Dress code -->
+    <section class="dresscode" id="dresscode-section">
+      <h2 class="section-title" data-anim="up">Dress code</h2>
+      <div class="dresscode__colors" id="dresscode" data-anim="up"></div>
+    </section>
+
+    <!-- 6b. Video (tự phát, lặp, mặc định tắt tiếng) -->
+    <section class="video-wrap">
+      <!-- Video: tự phát, lặp, mặc định tắt tiếng (trình duyệt chỉ cho tự phát khi tắt tiếng) -->
+      <div class="venue-video" data-anim="up">
+        <video id="venue-video" src="assets/videos/2aOboRHSE7yYoL8m7BEjsW1ZH24dRulimtrKidcm.mp4"
+               autoplay muted loop playsinline preload="metadata"></video>
+      </div>
+    </section>
+
+    <!-- 7. Xác nhận tham dự -->
+    <section class="rsvp-wrap" id="rsvp-section">
+      <form class="rsvp" id="rsvp-form" data-anim="up">
+        <h2 class="rsvp__title">Xác nhận tham dự</h2>
+        <label for="rsvp-name">Họ và tên</label>
+        <input id="rsvp-name" name="name" placeholder="Nhập tên của bạn" maxlength="60" required />
+
+        <p class="rsvp__label">Bạn sẽ tham dự chứ?</p>
+        <label class="rsvp__radio"><input type="radio" name="attend" value="yes" checked /> Có, tôi sẽ tham dự</label>
+        <label class="rsvp__radio"><input type="radio" name="attend" value="no" /> Tôi bận, rất tiếc không thể tham dự</label>
+
+        <div class="rsvp__count">
+          <label for="rsvp-count">Số lượng người tham dự</label>
+          <select id="rsvp-count" name="count" required>
+            <option value="" disabled selected>Chọn số người tham dự</option>
+          </select>
+        </div>
+
+        <button class="rsvp__submit" type="submit">Gửi xác nhận</button>
+        <p class="rsvp__done" id="rsvp-done" hidden></p>
+      </form>
+    </section>
+
+    <!-- 8. Mừng cưới -->
+    <section class="gift" id="gift-section">
+      <h2 class="section-title" data-anim="up" data-bind="giftTitle"></h2>
+      <button class="gift__heart" id="btn-gift" aria-label="Xem thông tin mừng cưới" data-anim="up">
+        <img src="assets/decor/gift-heart.png" alt="" />
+      </button>
+    </section>
+
+    <!-- 9. Cảm ơn -->
+    <section class="thanks">
+      <img class="thanks__photo" data-src="thanks" alt="" />
+      <div class="thanks__text" data-anim="up">
+        <p class="thanks__title" data-bind="thanksTitle"></p>
+        <p class="thanks__body" data-bind="thanksText"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hộp mừng cưới -->
+  <dialog class="modal" id="gift-modal">
+    <p class="modal__title" data-bind="giftTitle"></p>
+    <div class="accounts" id="accounts"></div>
+    <button class="pill pill--dark" data-action="close">Đóng</button>
+  </dialog>
+
+  <!-- Xem ảnh phóng to -->
+  <div class="lightbox" id="lightbox" hidden><img alt="" /></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/opener.js"></script>
+  <script src="js/interactions.js"></script>
+</body>
+</html>

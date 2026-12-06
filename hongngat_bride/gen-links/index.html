@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Lấy link thiệp mời</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Great+Vibes&display=swap&subset=vietnamese" />
+  <style>
+    :root {
+      --paper: #f3eee5; --wine: #4f6b2a; --wine-deep: #3a521d; --line: rgb(58 82 29 / 0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; padding: 32px 16px; font-family: "Lora", "Times New Roman", serif; font-size: 15px;
+      color: var(--wine); background: #d9d2c6 url("../assets/decor/paper.png") center / 430px auto;
+    }
+    .box {
+      width: min(560px, 100%); margin: 0 auto; padding: 28px 22px; border-radius: 16px;
+      background: rgb(255 250 247 / 0.92); box-shadow: 0 12px 40px rgb(0 0 0 / 0.12);
+    }
+    h1 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 44px; text-align: center; color: var(--wine-deep); }
+    .sub { text-align: center; margin: 2px 0 24px; opacity: 0.75; }
+    label { display: block; font-weight: 600; margin: 16px 0 6px; }
+    .hint { font-size: 13px; opacity: 0.65; margin-top: 4px; }
+    input {
+      width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px;
+      font: inherit; color: inherit; background: #fff;
+    }
+    input:focus { outline: 2px solid rgb(58 82 29 / 0.35); outline-offset: 1px; }
+    .row { display: flex; gap: 8px; }
+    .row input { flex: 1; min-width: 0; }
+    button, .btn {
+      flex: none; padding: 10px 16px; border: 0; border-radius: 10px; cursor: pointer;
+      font: inherit; font-weight: 600; color: #fff; background: var(--wine); text-decoration: none;
+    }
+    button:hover, .btn:hover { background: var(--wine-deep); }
+    .btn--ghost { color: var(--wine); background: rgb(58 82 29 / 0.08); }
+    .btn--ghost:hover { background: rgb(58 82 29 / 0.15); }
+    .btn--small { padding: 7px 12px; font-size: 13px; }
+    .btn.is-done { background: #2e7d32; color: #fff; }
+    details { margin-top: 10px; font-size: 14px; }
+    summary { cursor: pointer; opacity: 0.75; }
+
+    .list { margin-top: 26px; }
+    .list__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .list__head h2 { font-size: 16px; }
+    .list__empty { opacity: 0.6; font-style: italic; text-align: center; padding: 14px 0; }
+    .item { padding: 12px 0; border-top: 1px solid var(--line); }
+    .item__name { font-weight: 600; }
+    .item__url {
+      display: block; margin: 4px 0 8px; font-size: 13px; word-break: break-all; color: var(--wine-deep); opacity: 0.85;
+    }
+    .item__actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <h1>Lấy link thiệp mời</h1>
+    <p class="sub">Nhập tên khách mời để lấy link thiệp riêng cho từng người</p>
+
+    <form id="form" autocomplete="off">
+      <label for="guest">Tên khách mời</label>
+      <div class="row">
+        <input id="guest" maxlength="80" placeholder="Ví dụ: Anh Minh & Người thương" required autofocus />
+        <button type="submit">Lấy link</button>
+      </div>
+      <p class="hint">Tên này sẽ hiện ở thiệp: "Trân trọng kính mời <em>[tên]</em>".</p>
+
+      <details>
+        <summary>Địa chỉ thiệp (đổi khi đưa thiệp lên tên miền khác)</summary>
+        <input id="base" type="url" style="margin-top:8px" />
+        <p class="hint">Mặc định là trang thiệp nằm ngay ngoài thư mục <code>gen-links/</code>.</p>
+      </details>
+    </form>
+
+    <section class="list">
+      <div class="list__head">
+        <h2>Link đã lấy</h2>
+        <button class="btn btn--ghost btn--small" id="copy-all" type="button" hidden>Sao chép tất cả</button>
+      </div>
+      <div id="items"><p class="list__empty">Chưa có link nào.</p></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const KEY = "hongngat.genLinks"; // riêng cho thiệp này, tránh lẫn với thiệp khác cùng tên miền
+      const form = document.getElementById("form");
+      const guestInput = document.getElementById("guest");
+      const baseInput = document.getElementById("base");
+      const itemsBox = document.getElementById("items");
+      const copyAllBtn = document.getElementById("copy-all");
+
+      // Trang thiệp là index.html ở thư mục cha của gen-links/
+      // (mở bằng file:// thì phải trỏ thẳng index.html, lên server thì để gọn dạng thư mục)
+      const defaultBase = new URL(location.protocol === "file:" ? "../index.html" : "../", location.href).href;
+      baseInput.value = localStorage.getItem(KEY + ".base") || defaultBase;
+      baseInput.addEventListener("change", () => {
+        const v = baseInput.value.trim();
+        if (v && v !== defaultBase) localStorage.setItem(KEY + ".base", v);
+        else { localStorage.removeItem(KEY + ".base"); baseInput.value = defaultBase; }
+        render();
+      });
+
+      // Mỗi link: { name, v } — v là epoch (giây) lúc lấy link, gắn vào &v= để Zalo/Facebook
+      // coi là link mới và tải lại ảnh/tiêu đề xem trước thay vì dùng bản cũ đã lưu.
+      const now = () => Math.floor(Date.now() / 1000);
+      let items = [];
+      try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch { items = []; }
+      items = items.map((it) => (typeof it === "string" ? { name: it, v: now() } : it)); // dữ liệu cũ chỉ có tên
+      const save = () => localStorage.setItem(KEY, JSON.stringify(items));
+
+      function linkFor({ name, v }) {
+        const url = new URL(baseInput.value.trim() || defaultBase);
+        url.searchParams.set("to", name);
+        url.searchParams.set("v", v);
+        // Dấu cách hiện dạng %20 thay vì "+" cho dễ đọc khi gửi qua Zalo/Messenger
+        return url.href.replace(/\+/g, "%20");
+      }
+
+      async function copy(text, btn) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          // Dự phòng khi trình duyệt chặn clipboard API (vd. mở bằng file:// hoặc http)
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); ta.remove();
+        }
+        const old = btn.textContent;
+        btn.textContent = "Đã sao chép ✓"; btn.classList.add("is-done");
+        setTimeout(() => { btn.textContent = old; btn.classList.remove("is-done"); }, 1500);
+      }
+
+      function render() {
+        copyAllBtn.hidden = items.length < 2;
+        if (!items.length) { itemsBox.innerHTML = '<p class="list__empty">Chưa có link nào.</p>'; return; }
+        itemsBox.innerHTML = "";
+        items.forEach((item, i) => {
+          const url = linkFor(item);
+          const el = document.createElement("div");
+          el.className = "item";
+          el.innerHTML = `
+            <div class="item__name"></div>
+            <a class="item__url" target="_blank" rel="noopener"></a>
+            <div class="item__actions">
+              <button type="button" class="btn btn--small" data-act="copy">Sao chép</button>
+              <a class="btn btn--ghost btn--small" target="_blank" rel="noopener" data-act="open">Mở thử</a>
+              <button type="button" class="btn btn--ghost btn--small" data-act="remove">Xoá</button>
+            </div>`;
+          el.querySelector(".item__name").textContent = item.name;
+          const a = el.querySelector(".item__url");
+          a.textContent = url; a.href = url;
+          el.querySelector('[data-act="open"]').href = url;
+          el.querySelector('[data-act="copy"]').addEventListener("click", (e) => copy(url, e.currentTarget));
+          el.querySelector('[data-act="remove"]').addEventListener("click", () => {
+            items.splice(i, 1); save(); render();
+          });
+          itemsBox.appendChild(el);
+        });
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = guestInput.value.trim().replace(/\s+/g, " ");
+        if (!name) return;
+        const item = { name, v: now() };
+        items = [item, ...items.filter((it) => it.name !== name)]; // link mới lên đầu, không trùng tên
+        save(); render();
+        guestInput.value = ""; guestInput.focus();
+        // Tự sao chép link vừa lấy
+        const firstCopy = itemsBox.querySelector('[data-act="copy"]');
+        if (firstCopy) copy(linkFor(item), firstCopy);
+      });
+
+      copyAllBtn.addEventListener("click", () =>
+        copy(items.map((it) => `${it.name}: ${linkFor(it)}`).join("\n"), copyAllBtn)
+      );
+
+      render();
+    })();
+  </script>
+</body>
+</html>

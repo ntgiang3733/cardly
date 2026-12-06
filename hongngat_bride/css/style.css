@@ -1,0 +1,450 @@
+/* ============================================================
+   Thiệp cưới Hồng Ngát & Văn Long — tông xanh rêu + kem
+   Đổi màu / font ở :root
+   ============================================================ */
+/* Font chữ viết tay UTM Edwardian (bản Việt hóa của Edwardian Script ITC).
+   Chép file font vào assets/fonts/ với đúng tên bên dưới (có file nào để file đó).
+   Chưa có file thì trình duyệt tự dùng Great Vibes. */
+@font-face {
+  font-family: "UTM Edwardian";
+  src: url("../assets/fonts/UTM-Edwardian.woff2") format("woff2"),
+       url("../assets/fonts/UTM-Edwardian.woff") format("woff"),
+       url("../assets/fonts/UTM-Edwardian.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --green: #4f6b2a;
+  --green-dark: #3a521d;
+  --green-soft: #7d9455;
+  --cream: #f4eee2;
+  --paper: #fbf8f1;
+  --ink: #2e2b22;
+  --muted: #565146;
+
+  --font-script: "UTM Edwardian", "Great Vibes", cursive;
+  --font-serif: "Playfair Display", "Times New Roman", serif;
+  --font-num: "Cormorant Garamond", "Playfair Display", serif;
+
+  --w: min(100vw, 480px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-serif);
+  color: var(--ink);
+  font-weight: 500;
+  background: #e8e1d2;
+  line-height: 1.5;
+}
+img { display: block; max-width: 100%; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+
+.page {
+  width: var(--w);
+  margin: 0 auto;
+  background: var(--cream) url("../assets/decor/paper.png");
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(60, 50, 30, .15);
+}
+
+.script { font-family: var(--font-script); font-weight: 400; color: var(--green); -webkit-text-stroke: .35px currentColor; }
+.caps { text-transform: uppercase; letter-spacing: .04em; font-size: 15px; color: var(--ink); }
+.sep { color: var(--green-soft); padding: 0 .15em; }
+
+/* ---------- Hiện dần khi cuộn ---------- */
+[data-anim] { opacity: 0; transition: opacity .9s ease, transform .9s ease; }
+[data-anim="up"] { transform: translateY(28px); }
+[data-anim].is-visible { opacity: 1; transform: none; }
+
+/* ============================================================
+   1. Thiệp xanh
+   ============================================================ */
+.hero {
+  padding: 56px 18px 40px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, .55), transparent 65%),
+    var(--cream) url("../assets/decor/paper.png");
+}
+
+/* Phong bì: giống bản gốc (wedding/hong-phong), ảnh cưới kẹp giữa mặt sau và mặt trước.
+   Ảnh cưới trượt lên khỏi phong bì khi vừa mở trang (js/effects.js thêm .is-open vào #invite). */
+.envelope { position: relative; width: 288px; height: 352px; margin: 50px auto 0; }
+.envelope > img { position: absolute; max-width: none; }
+.envelope__back  { z-index: 0; top: 21px; left: 0; width: 287px; height: 331px; }
+.envelope__photo {
+  z-index: 1; top: 0; left: 86px; width: 201px; height: 274px;
+  object-fit: cover; object-position: 50% 20%; border: 6px solid #fff;
+  transform: translateY(35%) rotate(9.4deg);
+  opacity: 0;
+  transition: transform 1.4s cubic-bezier(.2, .8, .2, 1), opacity 1s ease;
+}
+.envelope.is-open .envelope__photo { transform: rotate(9.4deg); opacity: 1; }
+.flowers { position: absolute; pointer-events: none; }
+.envelope__flowers { z-index: 2; top: -19px; left: -24px; width: 120px; height: 286px; transform: rotate(-18.5deg); }
+.envelope__front { z-index: 3; top: 163px; left: 1px; width: 287px; height: 189px; filter: drop-shadow(0 10px 16px rgba(40, 45, 20, .22)); }
+
+/* Lâu đài mờ phía sau (assets/decor/castle.webp), giống bản gốc wedding/hong-phong.
+   Mỗi section tự tạo lớp xếp chồng riêng để lâu đài nằm trên nền giấy nhưng dưới nội dung. */
+.hero, .info, .calendar-wrap, .rsvp-wrap { position: relative; isolation: isolate; }
+.castle {
+  position: absolute; z-index: -1;
+  left: 50%; width: 528px; margin-left: -264px; max-width: none; height: auto;
+  opacity: .24; pointer-events: none;
+}
+.castle--hero   { top: 180px; }
+.castle--info-1 { top: 120px; width: 429px; margin-left: -214px; opacity: .14; }
+.castle--info-2 { bottom: 20px; width: 546px; margin-left: -273px; opacity: .14; }
+.castle--calendar { top: 30px; opacity: .14; }
+.castle--thanks { bottom: 0; opacity: .18; }
+
+/* nhà trai / nhà gái */
+.families {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 40px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.family__label { font-weight: 700; color: var(--green-dark); font-size: 16px; }
+.family__address { margin-top: 6px; font-size: 13px; font-style: italic; color: var(--muted); line-height: 1.45; }
+
+/* ============================================================
+   2. Thông tin hôn lễ
+   ============================================================ */
+.info {
+  padding: 48px 22px 52px;
+  text-align: center;
+}
+.info__invite .caps { font-size: 15px; line-height: 1.6; }
+.info__names { font-size: clamp(40px, 12vw, 54px); line-height: 1.15; margin: 16px 0 6px; }
+.info__names > span { display: block; }
+.info__amp { font-size: .7em; line-height: 1; }
+.info__guest { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: var(--green-dark); margin: 2px 0; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px auto 22px;
+  width: 64%;
+}
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--green-soft); opacity: .6; }
+.divider span { width: 7px; height: 7px; margin: 0 10px; border: 1px solid var(--green); transform: rotate(45deg); }
+.divider--small { width: 36%; margin: 26px auto; }
+/* Ảnh động cô dâu chú rể phía trên "Tiệc chung vui" (WebP động nền trong suốt, làm từ GIF gốc t13s58vwmxnj.gif) */
+.info__gif { width: 62%; max-width: 260px; aspect-ratio: 1; margin: -34px auto 4px; }
+
+.info__when { font-size: 17px; font-weight: 600; margin-top: 10px; }
+.info__lunar { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.info__place { font-size: clamp(40px, 12vw, 54px); line-height: 1.2; margin: 4px 0 2px; }
+.info__address { font-size: 15px; }
+
+.map-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 28px;
+  color: var(--green);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: 15px;
+}
+.map-link svg { width: 26px; height: 26px; fill: var(--green); animation: bob 1.8s ease-in-out infinite; }
+.map-link:hover span { text-decoration: underline; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+
+/* ============================================================
+   3. Đếm ngược
+   ============================================================ */
+.countdown {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: #2f3d22;
+}
+.countdown__photo { width: 100%; height: 100%; object-fit: cover; }
+.countdown::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(58, 74, 30, .35), rgba(40, 52, 20, .5));
+}
+.countdown__clock {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2.5vw, 14px);
+  padding-bottom: 4%;
+  color: #fffdf6;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.countdown__clock div { display: flex; flex-direction: column; align-items: center; min-width: 3ch; }
+.countdown__clock b { font-size: clamp(28px, 8.4vw, 40px); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.countdown__clock i { font-style: normal; font-size: clamp(30px, 9vw, 42px); line-height: 1; opacity: .85; margin-bottom: 26px; }
+.countdown__clock small {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   4. Xác nhận tham dự
+   ============================================================ */
+.rsvp-wrap { padding: 52px 20px 40px; }
+.rsvp {
+  padding: 30px 22px 28px;
+  background: var(--paper);
+  border: 1.5px solid var(--green);
+  outline: 1px solid var(--green);
+  outline-offset: -7px;
+  box-shadow: 0 6px 22px rgba(60, 50, 30, .12);
+}
+.rsvp__title { margin: 0; text-align: center; font-size: 40px; line-height: 1.2; }
+.rsvp__hint { text-align: center; font-size: 13.5px; font-style: italic; color: var(--muted); margin: 4px 0 22px; }
+.rsvp label, .rsvp__label { display: block; font-size: 15px; color: var(--green-dark); margin: 16px 0 6px; }
+.rsvp input:not([type]), .rsvp select {
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 16px; /* >=16px để iPhone không tự phóng to */
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #cfc7b2;
+  border-radius: 6px;
+  appearance: none;
+}
+.rsvp select {
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234f6b2a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center / 12px;
+}
+.rsvp input:focus, .rsvp select:focus { outline: 2px solid var(--green-soft); outline-offset: 1px; border-color: var(--green); }
+.rsvp .rsvp__radio { display: flex; align-items: center; gap: 10px; margin: 8px 0; color: var(--ink); cursor: pointer; }
+.rsvp__radio input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
+.rsvp__submit {
+  display: block;
+  width: 100%;
+  margin-top: 26px;
+  padding: 13px;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--green);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .2s;
+}
+.rsvp__submit:hover { background: var(--green-dark); }
+.rsvp__submit:disabled { opacity: .7; cursor: wait; }
+.rsvp__done { margin-top: 16px; text-align: center; color: var(--green-dark); font-style: italic; }
+
+/* ============================================================
+   Lịch tháng cưới (giống bản gốc wedding/hong-phong, đổi sang tông xanh)
+   ============================================================ */
+.calendar-wrap { padding: 48px 20px 8px; text-align: center; }
+.calendar-wrap__title { font-size: 44px; line-height: 1.1; margin-bottom: 14px; }
+.calendar {
+  margin: 0 auto; max-width: 400px; padding: 12px 10px 14px; border-radius: 22px;
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid rgba(79, 107, 42, .25);
+  box-shadow: 0 4px 16px rgba(60, 70, 30, .08);
+}
+.calendar__head { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--green-dark); font-weight: 600; margin-bottom: 4px; }
+.calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 6px; font-size: 15px; font-family: var(--font-num); font-weight: 600; color: var(--ink); }
+.calendar__grid span { position: relative; height: 40px; display: grid; place-items: center; }
+.calendar__grid .calendar__wd { height: 26px; font-size: 11px; color: var(--muted); font-family: var(--font-serif); }
+.calendar__grid .is-day { color: #fff; }
+.calendar__grid .is-day img { position: absolute; width: 40px; height: 40px; object-fit: contain; animation: beat 1.4s ease-in-out infinite; }
+.calendar__grid .is-day b { position: relative; font-weight: 700; text-shadow: 0 0 3px var(--green-dark), 0 0 6px var(--green-dark); }
+@keyframes beat { 50% { transform: scale(1.12); } }
+
+.add-cal { position: relative; margin-top: 22px; }
+.pill {
+  display: inline-block; min-width: 172px; padding: 7px 20px; border: 0; border-radius: 26px;
+  background: var(--green); color: #fff; font: inherit; font-size: 15px; cursor: pointer;
+}
+.add-cal__menu {
+  position: absolute; z-index: 5; left: 50%; top: calc(100% + 6px); transform: translateX(-50%);
+  min-width: 200px; padding: 6px; border-radius: 12px; background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .25); text-align: left;
+}
+.add-cal__menu a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--green-dark); text-decoration: none; font-size: 14px; }
+.add-cal__menu a:hover { background: var(--paper); }
+
+/* ============================================================
+   Cảm ơn: ảnh ngang + lời cảm ơn (giống bản gốc)
+   ============================================================ */
+.thanks { position: relative; height: 314px; color: #fff; overflow: hidden; }
+.thanks__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.thanks::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 208px; pointer-events: none;
+  background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .55));
+}
+.thanks__text { position: absolute; z-index: 1; left: 17px; right: 17px; bottom: 18px; text-align: center; }
+.thanks__title { font-family: var(--font-script); font-size: 40px; line-height: 1.2; }
+.thanks__body { font-size: 13.2px; line-height: 1.5; }
+
+/* ============================================================
+   Màn hình mở thiệp (js/opener.js) — chép từ bản cũ, đổi sang tông xanh
+   ============================================================ */
+body.is-locked { overflow: hidden; }
+.opener {
+  --env-img: url("../assets/decor/envelope-closed.png"); /* 1560 × 1008 */
+  --env-text: #f2ece1;        /* chữ kem trên nền xanh */
+  position: fixed; inset: 0; display: flex; justify-content: center; outline: none;
+}
+.opener--back  { z-index: 200; background: #1c2610; transition: opacity 1.2s ease; }
+.opener--front { z-index: 202; cursor: pointer; }
+.opener__frame {
+  position: relative; width: var(--w); height: 100%; overflow: hidden;
+  container-type: inline-size;
+}
+.opener--back .opener__frame { box-shadow: 0 0 60px rgb(0 0 0 / 0.5); }
+/* "Sân khấu" có đúng tỉ lệ ảnh phong bì, phóng to phủ kín khung (như background-size: cover)
+   rồi căn giữa — trên điện thoại sẽ thấy phần giữa phong bì với chóp nắp và con dấu. */
+.opener__stage {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  height: max(100%, 64.62cqw); aspect-ratio: 1560 / 1008;
+}
+.opener__back, .opener__pocket, .opener__flap, .opener__flap-img { position: absolute; inset: 0; }
+.opener__back, .opener__pocket, .opener__flap-img { background: var(--env-img) center / 100% 100%; }
+/* Lúc đóng, lớp dưới là nguyên ảnh phong bì để che đường nối giữa nắp và thân.
+   Khi mở, nó chuyển sang màu lòng phong bì. */
+.opener__back::after {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease;
+  background: radial-gradient(70% 60% at 50% 40%, #33461b, #1f2b10);
+}
+.opener__pocket   { z-index: 2; transition: opacity 0.6s ease; clip-path: polygon(0.00% 14.88%, 6.41% 23.31%, 12.82% 31.25%, 19.23% 39.68%, 25.64% 48.61%, 32.05% 57.34%, 38.46% 65.28%, 44.87% 72.22%, 50.00% 74.21%, 55.13% 72.22%, 61.54% 65.28%, 67.95% 57.34%, 74.36% 48.61%, 80.77% 39.68%, 87.18% 31.25%, 93.59% 23.31%, 100.00% 14.88%, 100% 100%, 0 100%); }
+.opener__flap {
+  z-index: 3; transform-origin: 50% 0; backface-visibility: hidden;
+  transform: perspective(1600px) rotateX(0deg);
+  transition: transform 1.5s cubic-bezier(0.45, 0, 0.25, 1);
+}
+.opener__flap-img { clip-path: polygon(0 0, 100% 0, 100.00% 14.88%, 93.59% 23.31%, 87.18% 31.25%, 80.77% 39.68%, 74.36% 48.61%, 67.95% 57.34%, 61.54% 65.28%, 55.13% 72.22%, 50.00% 74.21%, 44.87% 72.22%, 38.46% 65.28%, 32.05% 57.34%, 25.64% 48.61%, 19.23% 39.68%, 12.82% 31.25%, 6.41% 23.31%, 0.00% 14.88%); }
+
+.opener__line {
+  position: absolute; left: 0; right: 0; z-index: 4; text-align: center; color: var(--env-text);
+  font-family: "Cormorant SC", var(--font-num); font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase; font-size: clamp(14px, 4.6cqw, 21px);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+.opener__heading {
+  position: absolute; z-index: 4; left: 50%; top: 32%; width: min(88cqw, 100%); transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 4.5cqw;
+}
+.opener__heading .opener__line { position: static; }
+.opener__line--names {
+  font-family: var(--font-script); font-weight: 400;
+  text-transform: none; letter-spacing: 0.01em; font-size: clamp(36px, 11.5cqw, 58px); line-height: 1.25;
+}
+.opener__line--cta   { bottom: 11%; font-size: clamp(16px, 5.4cqw, 24px); letter-spacing: 0.08em; }
+.opener__line--cta.is-done { animation: opener-pulse 2.4s ease-in-out infinite; }
+@keyframes opener-pulse { 50% { opacity: 0.55; } }
+
+/* Túi trước khi đã mở: ảnh riêng, đặt sát đáy màn hình, trang chính trượt ra từ khe chữ V của nó.
+   Lúc đóng thì ẩn (phần thân lấy từ ảnh phong bì đóng), khi nắp bắt đầu lật thì hiện thay vào. */
+.opener__pocket-open {
+  --pocket-w: 135cqw;                 /* ảnh 460 × 266 */
+  position: absolute; z-index: 1; left: 50%; bottom: -2px; width: var(--pocket-w); max-width: none; height: auto;
+  transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity 0.6s ease;
+}
+.opener__stage { z-index: 2; }
+
+/* Chạy chữ: mỗi ký tự hiện dần (js/opener.js tách chữ thành các span) */
+.opener__line .word { display: inline-block; white-space: nowrap; }
+.opener__line .ch { opacity: 0; transition: opacity 0.35s ease; }
+.opener__line .ch.on { opacity: 1; }
+
+/* Con dấu sáp (ảnh trống) + chữ cái đầu tên hai bạn dập nổi bên dưới bông hoa.
+   Không dùng filter/drop-shadow ở đây: kết hợp với lớp nắp 3D gây vỡ hình trên một số máy. */
+.opener__seal {
+  --seal-w: clamp(100px, 27cqw, 140px);
+  position: absolute; z-index: 5; left: 50%; top: 66%;
+  width: var(--seal-w); aspect-ratio: 693 / 800; transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+}
+.opener__seal::before { /* bóng đổ mềm dưới con dấu */
+  content: ""; position: absolute; inset: 6% 4% -4%; border-radius: 50%; z-index: -1;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.25) 70%, transparent);
+}
+.opener__seal img { display: block; width: 100%; height: 100%; }
+.opener__seal-text {
+  position: absolute; left: 0; right: 0; top: 68%; transform: translateY(-50%);
+  text-align: center; white-space: nowrap; line-height: 1;
+  font-family: "Cormorant SC", var(--font-num); font-weight: 500;
+  font-size: calc(var(--seal-w) * 0.17); letter-spacing: 0.04em;
+  color: #e6dcc6;
+  text-shadow: -0.6px -0.6px 0 rgb(255 255 255 / 0.85), 0.8px 1px 1px rgb(110 90 60 / 0.55);
+}
+
+/* Trình tự mở (js/opener.js bật các class theo thời gian):
+   1. is-opening: con dấu mờ đi, nắp lật lên, lòng phong bì tối lại
+   2. body.is-unveiling + .page.is-rising: trang chính (nằm giữa 2 lớp phong bì) trượt từ trong lên
+   3. is-leaving: thân phong bì trượt xuống, lớp sau mờ đi */
+.opener.is-opening { cursor: default; }
+.opener.is-opening .opener__seal,
+.opener.is-opening .opener__line--cta { opacity: 0; transition: opacity 0.5s; animation: none; }
+.opener.is-opening .opener__back::after { opacity: 1; transition: opacity 0.8s ease 0.3s; }
+.opener.is-opening .opener__pocket { opacity: 0; }
+.opener.is-opening .opener__pocket-open { opacity: 1; }
+.opener.is-opening .opener__flap { transform: perspective(1600px) rotateX(180deg); transition-delay: 0.3s; }
+
+body.is-unveiling .page {
+  /* bắt đầu ló ra phía trên khe chữ V của túi (khe nằm cách đáy ≈ 43% chiều rộng khung) */
+  position: relative; z-index: 201; transform: translateY(calc(100vh - var(--w) * 0.58));
+  box-shadow: 0 -6px 24px rgb(0 0 0 / 0.35);
+}
+body.is-unveiling .page.is-rising { transform: translateY(0); transition: transform 1.8s cubic-bezier(0.35, 0, 0.2, 1); }
+.opener--front.is-leaving .opener__frame { transform: translateY(100%); transition: transform 1.3s cubic-bezier(0.5, 0, 0.7, 0.2); }
+.opener--back.is-leaving { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .opener__line .ch { transition: none; }
+  .opener__flap, .opener__seal { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+}
+
+/* ============================================================
+   Nút nhạc
+   ============================================================ */
+.fab-music {
+  position: fixed;
+  z-index: 10;
+  top: 14px;
+  right: max(14px, calc(50vw - 240px + 14px));
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+  cursor: pointer;
+}
+.fab-music svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fab-music.is-playing { animation: spin 4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-anim] { opacity: 1; transform: none; }
+  .envelope__photo { opacity: 1; transform: rotate(9.4deg); }
+}

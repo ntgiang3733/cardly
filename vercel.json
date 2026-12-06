@@ -5,7 +5,30 @@
   "headers": [
     {
       "source": "/phoiho-chingchen/",
-      "headers": [{ "key": "Content-Disposition", "value": "inline" }]
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        }
+      ]
+    },
+    {
+      "source": "/hongngat_bride/",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        }
+      ]
+    },
+    {
+      "source": "/vanlong_groom/",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        }
+      ]
     }
   ]
 }

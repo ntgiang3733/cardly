@@ -18,7 +18,7 @@
   );
   document.querySelectorAll("[data-anim]").forEach((el) => observer.observe(el));
 
-  /* ---------- 2. Đếm ngược tới lễ thành hôn ---------- */
+  /* ---------- 2. Đếm ngược tới lễ vu quy ---------- */
   const target = window.WEDDING_VIEW.ceremony.getTime();
   const cells = {};
   document.querySelectorAll("#countdown [data-unit]").forEach((el) => (cells[el.dataset.unit] = el));

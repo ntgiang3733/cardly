@@ -35,7 +35,7 @@
   /* Chữ cái đầu trên con dấu, ví dụ "T & Y" */
   const initial = (name) => (name || "").trim().charAt(0).toUpperCase();
   document.getElementById("opener-seal-text").textContent =
-    `${initial(cfg.groom.shortName)}&${initial(cfg.bride.shortName)}`;
+    `${initial(cfg.bride.shortName)}&${initial(cfg.groom.shortName)}`;
 
   /* ================= Chạy chữ ================= */
   function splitChars(el) {

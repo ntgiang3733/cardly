@@ -15,13 +15,13 @@ window.WEDDING_CONFIG = {
     shortName: "Ching",
   },
   bride: {
-    fullName: "Hồ Nhi Phối",
+    fullName: "Hồ Nhì Phối",
     shortName: "Phối",
   },
 
-  /** Lễ thành hôn — dùng cho khung "Thông tin lễ cưới" và đồng hồ đếm ngược. */
+  /** Lễ vu quy — dùng cho khung "Thông tin lễ cưới" và đồng hồ đếm ngược. */
   ceremony: "2027-01-01T09:00",
-  ceremonyPlace: ["Lễ thành hôn được cử hành", "tại tư gia"],
+  ceremonyPlace: ["Lễ vu quy được cử hành", "tại tư gia"],
 
   /** Tiệc chung vui. */
   reception: {
@@ -35,16 +35,16 @@ window.WEDDING_CONFIG = {
 
   families: [
     {
-      label: "Nhà Trai",
-      honorific: "Ông Bà",
-      parents: ["Chen Ching Jung", "Hsu Li Yu"],
-      address: ["TP. Cao Hùng -", "Đài Loan"],
-    },
-    {
       label: "Nhà Gái",
       honorific: "Ông Bà",
       parents: ["Hồ Hứng Quay", "Trần Quý Mai"],
       address: ["Số 356 - Tổ 10,", "Ấp Bảo Bình 2,", "TP. Đồng Nai"],
+    },
+    {
+      label: "Nhà Trai",
+      honorific: "Ông Bà",
+      parents: ["Chen Ching Jung", "Hsu Li Yu"],
+      address: ["TP. Cao Hùng -", "Đài Loan"],
     },
   ],
 
@@ -55,7 +55,7 @@ window.WEDDING_CONFIG = {
   opener: true,
 
   saveTheDate: "Save the date",
-  announcement: ["Trân trọng báo tin lễ thành hôn"],
+  announcement: ["Trân trọng báo tin lễ vu quy"],
   invitation: ["Trân trọng kính mời", "{guest}", "đến dự bữa tiệc chung vui cùng gia đình chúng tôi"],
 
   /** Nơi tổ chức tiệc + bản đồ. mapQuery để trống thì dùng luôn address. */
@@ -92,7 +92,7 @@ window.WEDDING_CONFIG = {
   },
 
   photos: {
-    cover: "assets/photos/photo-1.jpg",  // ảnh trong phong bì đầu thiệp
+    cover: "assets/photos/photo-10.jpg",  // ảnh trong phong bì đầu thiệp
     thanks: "assets/photos/photo-9.jpg", // ảnh ngang cuối thiệp
     /** Trình chiếu ảnh (tự chuyển, bấm để phóng to). */
     slideshow: [

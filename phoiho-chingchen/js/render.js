@@ -21,7 +21,7 @@
     saveTheDate: cfg.saveTheDate,
     groomFull: cfg.groom.fullName,
     brideFull: cfg.bride.fullName,
-    coupleShort: `${cfg.groom.shortName} & ${cfg.bride.shortName}`,
+    coupleShort: `${cfg.bride.shortName} & ${cfg.groom.shortName}`,
     calendarTitle: `Tháng ${reception.getMonth() + 1} / ${reception.getFullYear()}`,
     venueTitle: cfg.venue.title,
     venueAddress: cfg.venue.address,

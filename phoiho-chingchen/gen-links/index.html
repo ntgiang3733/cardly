@@ -105,13 +105,18 @@
         render();
       });
 
-      let names = [];
-      try { names = JSON.parse(localStorage.getItem(KEY)) || []; } catch { names = []; }
-      const save = () => localStorage.setItem(KEY, JSON.stringify(names));
+      // Mỗi link: { name, v } — v là epoch (giây) lúc lấy link, gắn vào &v= để Zalo/Facebook
+      // coi là link mới và tải lại ảnh/tiêu đề xem trước thay vì dùng bản cũ đã lưu.
+      const now = () => Math.floor(Date.now() / 1000);
+      let items = [];
+      try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch { items = []; }
+      items = items.map((it) => (typeof it === "string" ? { name: it, v: now() } : it)); // dữ liệu cũ chỉ có tên
+      const save = () => localStorage.setItem(KEY, JSON.stringify(items));
 
-      function linkFor(name) {
+      function linkFor({ name, v }) {
         const url = new URL(baseInput.value.trim() || defaultBase);
         url.searchParams.set("to", name);
+        url.searchParams.set("v", v);
         // Dấu cách hiện dạng %20 thay vì "+" cho dễ đọc khi gửi qua Zalo/Messenger
         return url.href.replace(/\+/g, "%20");
       }
@@ -132,11 +137,11 @@
       }
 
       function render() {
-        copyAllBtn.hidden = names.length < 2;
-        if (!names.length) { itemsBox.innerHTML = '<p class="list__empty">Chưa có link nào.</p>'; return; }
+        copyAllBtn.hidden = items.length < 2;
+        if (!items.length) { itemsBox.innerHTML = '<p class="list__empty">Chưa có link nào.</p>'; return; }
         itemsBox.innerHTML = "";
-        names.forEach((name, i) => {
-          const url = linkFor(name);
+        items.forEach((item, i) => {
+          const url = linkFor(item);
           const el = document.createElement("div");
           el.className = "item";
           el.innerHTML = `
@@ -147,13 +152,13 @@
               <a class="btn btn--ghost btn--small" target="_blank" rel="noopener" data-act="open">Mở thử</a>
               <button type="button" class="btn btn--ghost btn--small" data-act="remove">Xoá</button>
             </div>`;
-          el.querySelector(".item__name").textContent = name;
+          el.querySelector(".item__name").textContent = item.name;
           const a = el.querySelector(".item__url");
           a.textContent = url; a.href = url;
           el.querySelector('[data-act="open"]').href = url;
           el.querySelector('[data-act="copy"]').addEventListener("click", (e) => copy(url, e.currentTarget));
           el.querySelector('[data-act="remove"]').addEventListener("click", () => {
-            names.splice(i, 1); save(); render();
+            items.splice(i, 1); save(); render();
           });
           itemsBox.appendChild(el);
         });
@@ -163,16 +168,17 @@
         e.preventDefault();
         const name = guestInput.value.trim().replace(/\s+/g, " ");
         if (!name) return;
-        names = [name, ...names.filter((n) => n !== name)]; // link mới lên đầu, không trùng
+        const item = { name, v: now() };
+        items = [item, ...items.filter((it) => it.name !== name)]; // link mới lên đầu, không trùng tên
         save(); render();
         guestInput.value = ""; guestInput.focus();
         // Tự sao chép link vừa lấy
         const firstCopy = itemsBox.querySelector('[data-act="copy"]');
-        if (firstCopy) copy(linkFor(name), firstCopy);
+        if (firstCopy) copy(linkFor(item), firstCopy);
       });
 
       copyAllBtn.addEventListener("click", () =>
-        copy(names.map((n) => `${n}: ${linkFor(n)}`).join("\n"), copyAllBtn)
+        copy(items.map((it) => `${it.name}: ${linkFor(it)}`).join("\n"), copyAllBtn)
       );
 
       render();

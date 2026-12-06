@@ -68,10 +68,12 @@ window.WEDDING_CONFIG = {
   /** Màu trang phục gợi ý. Để [] nếu không dùng. */
   dressCode: [],
 
-  /** Xác nhận tham dự (chỉ lưu trên trình duyệt của khách — xem README). */
+  /** Xác nhận tham dự. endpoint: link Web app (…/exec) của Google Apps Script để gom phản hồi
+   *  về Google Sheet — xem google-sheet/README.md. Để "" thì chỉ lưu trên máy khách. */
   rsvp: {
     enabled: true,
     maxGuests: 5,
+    endpoint: "https://script.google.com/macros/s/AKfycbwHeEzBAvA6z2--osr-xHIEPQJKdipS5c-jcfG313qOxBsH3uo92LPKHR5l8Z7GAmIfiA/exec",
   },
 
   /** Hộp mừng cưới: bấm vào trái tim để xem. Để accounts: [] nếu không dùng. */

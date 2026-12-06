@@ -1,15 +1,14 @@
 /**
  * Tương tác của khách: thêm vào lịch, xác nhận tham dự, hộp mừng cưới, xem ảnh lớn.
  *
- * Lưu ý: đây là trang tĩnh, không có server — xác nhận tham dự chỉ
- * lưu trong localStorage trên máy của chính khách đó. Muốn gom về một
- * chỗ cần thêm backend (Google Form, Firebase, ...).
+ * Xác nhận tham dự: lưu localStorage trên máy khách (để mở lại thiệp vẫn thấy), và nếu có
+ * cfg.rsvp.endpoint thì gửi lên Google Sheet qua Apps Script (google-sheet/Code.gs).
  */
 (function () {
   const cfg = window.WEDDING_CONFIG;
   const V = window.WEDDING_VIEW;
   const F = window.Format;
-  const KEY = { rsvp: "wedding.rsvp" };
+  const KEY = { rsvp: "wedding.rsvp", device: "wedding.deviceId" };
 
   const store = {
     get: (k, fallback) => {
@@ -79,7 +78,40 @@
   }
   syncAttend();
 
-  form.addEventListener("submit", (e) => {
+  // Mã ngẫu nhiên cho mỗi máy: khách gửi lại thì Sheet sửa dòng cũ thay vì thêm dòng trùng
+  function deviceId() {
+    let id = localStorage.getItem(KEY.device);
+    if (!id) {
+      id = (crypto.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);
+      localStorage.setItem(KEY.device, id);
+    }
+    return id;
+  }
+
+  // Gửi dạng text/plain để không bị trình duyệt chặn CORS (Apps Script không trả lời preflight)
+  async function sendToSheet(r) {
+    const body = JSON.stringify({
+      ...r,
+      invitedAs: new URLSearchParams(location.search).get("to") || "",
+      deviceId: deviceId(),
+    });
+    const opts = { method: "POST", body, headers: { "Content-Type": "text/plain;charset=utf-8" } };
+    try {
+      const res = await fetch(endpoint, opts);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "rejected");
+    } catch (err) {
+      // Một số webview (Zalo/Facebook) không đọc được phản hồi chuyển hướng của Google:
+      // gửi lại kiểu no-cors — vẫn ghi được vào Sheet, chỉ là không biết kết quả.
+      if (err instanceof TypeError) await fetch(endpoint, { ...opts, mode: "no-cors" });
+      else throw err;
+    }
+  }
+
+  const endpoint = cfg.rsvp?.endpoint;
+  const submitBtn = form.querySelector(".rsvp__submit");
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const r = {
       name: form.name.value.trim(),
@@ -88,6 +120,22 @@
       at: new Date().toISOString(),
     };
     if (!r.name) return;
+
+    if (endpoint) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang gửi...";
+      done.hidden = true;
+      try {
+        await sendToSheet(r);
+      } catch {
+        done.hidden = false;
+        done.textContent = "Gửi chưa được, bạn kiểm tra mạng rồi bấm gửi lại giúp nhé!";
+        return;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Gửi xác nhận";
+      }
+    }
     store.set(KEY.rsvp, r);
     showDone(r);
   });

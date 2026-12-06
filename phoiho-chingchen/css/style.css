@@ -246,6 +246,7 @@ button { cursor: pointer; }
   margin-top: 8px; height: 30px; border: 0; border-radius: 4px;
   background: var(--wine); color: #fff; font-size: 14.5px;
 }
+.rsvp__submit:disabled { opacity: 0.6; cursor: wait; }
 .rsvp__done { text-align: center; font-style: italic; color: var(--wine-deep); }
 
 /* ---------- 9. Mừng cưới & cảm ơn ---------- */

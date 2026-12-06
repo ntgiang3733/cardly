@@ -43,7 +43,7 @@ hong-phong/
 
 ## Lưu ý
 
-- Xác nhận tham dự chỉ lưu trong `localStorage` trên máy người xem (không có server). Muốn gom phản hồi cần nối thêm Google Form/Firebase...
+- Xác nhận tham dự được gom về Google Sheet qua Apps Script khi điền `rsvp.endpoint` trong config — cách cài xem [google-sheet/README.md](google-sheet/README.md). Để trống thì chỉ lưu `localStorage` trên máy khách.
 - Font gốc (BaskervilleBook, Times New Normal, Monsieur La Doulaise...) đã thay bằng Google Fonts có hỗ trợ tiếng Việt (Lora, Noto Serif, Viaoda Libre, The Nautigal, Moon Dance).
 - Ảnh trang trí (phong bì, hoa, lâu đài mờ, nền giấy, tim, đường kẻ tim, icon nhạc) là ảnh gốc của template, lưu sẵn trong `assets/decor/` (không tải từ CDN khi chạy). Đường dẫn khai báo trong `index.html`/`css/style.css`; thay file cùng tên để đổi.
 - Template này không dùng mask cắt ảnh nên không cần `css/masks.css`.

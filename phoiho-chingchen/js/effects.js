@@ -110,6 +110,18 @@
       document.removeEventListener("pointerdown", firstPlay);
       document.removeEventListener("keydown", firstPlay);
     });
+
+    // Rời tab / thu nhỏ trình duyệt / chuyển app / khoá màn hình → tạm dừng nhạc.
+    // Quay lại thì phát tiếp, nhưng chỉ khi nhạc đang phát lúc rời đi (khách tự tắt thì giữ nguyên tắt).
+    let resumeOnReturn = false;
+    const pauseForHidden = () => {
+      if (!audio.paused) { resumeOnReturn = true; audio.pause(); }
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pauseForHidden();
+      else if (resumeOnReturn) { resumeOnReturn = false; play(); }
+    });
+    window.addEventListener("pagehide", pauseForHidden); // dự phòng cho Safari iOS / in-app browser
   }
 
   /* ---------- 5. Tự động cuộn ---------- */

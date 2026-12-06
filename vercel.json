@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/phoiho-chingchen/",
+      "headers": [{ "key": "Content-Disposition", "value": "inline" }]
+    }
+  ]
 }

@@ -177,8 +177,10 @@
       <!-- Video: tự phát, lặp, mặc định tắt tiếng (trình duyệt chỉ cho tự phát khi tắt tiếng) -->
       <div class="venue-video" data-anim="up">
         <!-- poster: ảnh bìa hiện khi trình duyệt chưa/không tự phát được (vd. trình duyệt trong Zalo).
-             webkit-playsinline: cho WebView iOS cũ phát ngay trong trang thay vì bật toàn màn hình. -->
-        <video id="venue-video" autoplay muted loop playsinline webkit-playsinline preload="metadata"
+             webkit-playsinline: cho WebView iOS cũ phát ngay trong trang thay vì bật toàn màn hình.
+             Không dùng thuộc tính autoplay: việc tự phát do js/interactions.js quyết định, vì trong Zalo
+             tự phát sẽ bật toàn màn hình. -->
+        <video id="venue-video" muted loop playsinline webkit-playsinline preload="metadata"
                poster="assets/videos/poster.jpg">
           <source src="assets/videos/2aOboRHSE7yYoL8m7BEjsW1ZH24dRulimtrKidcm.mp4" type="video/mp4" />
         </video>

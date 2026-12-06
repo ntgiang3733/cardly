@@ -107,38 +107,58 @@
   });
 
   /* ================= Video: luôn tắt tiếng, tự phát =================
-     Một số trình duyệt trong app (vd. Zalo) chặn tự phát kể cả khi đã tắt tiếng.
-     Cách xử lý: thử phát lại khi video cuộn tới và ở mỗi lần khách chạm (lần chạm mở phong bì
-     được tính là thao tác của người dùng nên thường gỡ được chặn). Vẫn không được thì hiện
-     nút play mặc định để khách tự bấm. */
+     - Trình duyệt thường: tự phát ngay trong trang; nếu bị chặn thì thử lại khi khách chạm/cuộn tới.
+     - Một số trình duyệt trong app (vd. Zalo trên iPhone) KHÔNG cho phát trong trang: hễ gọi play()
+       là bật toàn màn hình. Ở đó không tự phát nữa, chỉ hiện ảnh bìa + nút play để khách tự bấm. */
   const video = document.getElementById("venue-video");
   if (video) {
     video.muted = true; // một số trình duyệt bỏ qua thuộc tính muted trong HTML
     video.defaultMuted = true;
-    let gaveUp = false;
-    const tryPlay = () => {
-      if (!video.paused) return;
-      const p = video.play();
-      if (p && p.catch) p.catch(() => {
-        if (gaveUp) return;
-        gaveUp = true;
-        video.controls = true; // hiện nút play để khách tự bấm
-      });
-    };
-    const onPlaying = () => {
-      video.controls = false;
+
+    const isZalo = /zalo/i.test(navigator.userAgent);
+    let auto = !isZalo;          // còn được tự phát hay không
+    let userTapped = false;      // khách vừa bấm vào chính video (play bằng tay)
+
+    const manualMode = () => {
+      auto = false;
+      video.autoplay = false;
+      video.removeAttribute("autoplay");
+      video.controls = true;
+      if (!video.paused) video.pause();
       document.removeEventListener("touchend", tryPlay);
       document.removeEventListener("click", tryPlay);
+      io?.disconnect();
     };
-    video.addEventListener("playing", onPlaying);
-    document.addEventListener("touchend", tryPlay, { passive: true });
-    document.addEventListener("click", tryPlay);
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) tryPlay();
-      }, { rootMargin: "200px" }).observe(video);
+
+    const tryPlay = () => {
+      if (!auto || !video.paused) return;
+      const p = video.play();
+      if (p && p.catch) p.catch(() => { video.controls = true; }); // bị chặn: hiện nút play
+    };
+
+    // Lớp bảo vệ: video tự bật toàn màn hình mà khách không bấm vào nó → thoát ra, chuyển sang bấm tay
+    video.addEventListener("pointerdown", () => { userTapped = true; });
+    video.addEventListener("touchstart", () => { userTapped = true; }, { passive: true });
+    video.addEventListener("webkitbeginfullscreen", () => {
+      if (userTapped) return;
+      try { video.webkitExitFullscreen(); } catch {}
+      manualMode();
+    });
+    video.addEventListener("webkitendfullscreen", () => { userTapped = false; });
+    video.addEventListener("playing", () => { if (auto) video.controls = false; });
+
+    let io = null;
+    if (isZalo) {
+      manualMode();
+    } else {
+      document.addEventListener("touchend", tryPlay, { passive: true });
+      document.addEventListener("click", tryPlay);
+      if ("IntersectionObserver" in window) {
+        io = new IntersectionObserver((entries) => { if (entries[0].isIntersecting) tryPlay(); }, { rootMargin: "200px" });
+        io.observe(video);
+      }
+      tryPlay();
     }
-    tryPlay();
   }
 
   /* ================= Xem ảnh lớn ================= */

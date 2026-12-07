@@ -32,14 +32,7 @@
     select { cursor: pointer; }
     input:focus, select:focus { outline: 2px solid rgb(58 82 29 / 0.35); outline-offset: 1px; }
     .row { display: flex; gap: 8px; }
-    .row input { flex: 1; min-width: 0; }
-    .row select.time { flex: none; width: 112px; padding-left: 10px; padding-right: 6px; }
-    .field-labels { display: flex; gap: 8px; }
-    .field-labels label:first-child { flex: 1; }
-    .field-labels label.time-label { flex: none; width: 112px; text-align: center; }
-    .field-labels + .row { margin-top: 0; }
-    .field-labels label { margin-bottom: 6px; }
-    .btn-spacer { flex: none; visibility: hidden; padding: 0 16px; font-weight: 600; }
+    .row input, .row select { flex: 1; min-width: 0; }
     button, .btn {
       flex: none; padding: 10px 16px; border: 0; border-radius: 10px; cursor: pointer;
       font: inherit; font-weight: 600; color: #fff; background: var(--wine); text-decoration: none;
@@ -70,18 +63,16 @@
     <p class="sub">Nhập tên khách mời để lấy link thiệp riêng cho từng người</p>
 
     <form id="form" autocomplete="off">
-      <div class="field-labels">
-        <label for="guest">Tên khách mời</label>
-        <label for="time" class="time-label">Giờ tiệc</label>
-        <span class="btn-spacer" aria-hidden="true">Lấy link</span>
-      </div>
+      <label for="guest">Tên khách mời</label>
+      <input id="guest" maxlength="80" placeholder="Ví dụ: Anh Minh & Người thương" required autofocus />
+      <p class="hint">Tên này sẽ hiện ở thiệp: "Trân trọng kính mời <em>[tên]</em>".</p>
+
+      <label for="time">Giờ tiệc</label>
       <div class="row">
-        <input id="guest" maxlength="80" placeholder="Ví dụ: Anh Minh & Người thương" required autofocus />
         <select id="time" class="time" title="Chọn giờ tiệc"></select>
         <button type="submit">Lấy link</button>
       </div>
-      <p class="hint">Tên này sẽ hiện ở thiệp: "Trân trọng kính mời <em>[tên]</em>".
-        Giờ tiệc hiện ở dòng "<em>[giờ]</em> | Thứ Sáu | 22.01.2027" (mặc định 16:00; chọn "Không có giờ" thì chỉ hiện "Thứ Sáu | 22.01.2027").</p>
+      <p class="hint">Giờ tiệc hiện ở dòng "<em>[giờ]</em> | Thứ Sáu | 22.01.2027" (mặc định 16:00; chọn "Không có giờ" thì chỉ hiện "Thứ Sáu | 22.01.2027").</p>
 
       <details>
         <summary>Địa chỉ thiệp (đổi khi đưa thiệp lên tên miền khác)</summary>

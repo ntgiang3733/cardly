@@ -34,7 +34,7 @@
     receptionPlace: cfg.reception.place,
     receptionAddress: cfg.reception.address,
     cardAddress: cfg.reception.cardAddress || cfg.reception.address,
-    calendarTitle: `Tháng ${ceremony.getMonth() + 1} / ${ceremony.getFullYear()}`,
+    calendarTitle: `Tháng ${receptionDay.getMonth() + 1} / ${receptionDay.getFullYear()}`,
     thanksTitle: cfg.thanks.title,
     thanksText: withGuest(cfg.thanks.text),
   };
@@ -78,16 +78,16 @@
     document.getElementById("lunar-reception").textContent = F.lunarText(receptionDay);
   }
 
-  /* ---------- Lịch tháng (bắt đầu từ thứ Hai), tim đánh dấu ngày hôn lễ ---------- */
+  /* ---------- Lịch tháng (bắt đầu từ thứ Hai), tim đánh dấu ngày tiệc chung vui ---------- */
   (function calendar() {
-    const y = ceremony.getFullYear(), m = ceremony.getMonth();
+    const y = receptionDay.getFullYear(), m = receptionDay.getMonth();
     const lead = (new Date(y, m, 1).getDay() + 6) % 7; // số ô trống đầu tháng
     const days = new Date(y, m + 1, 0).getDate();
     const head = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((d) => `<span class="calendar__wd">${d}</span>`);
     const cells = [];
     for (let i = 0; i < lead; i++) cells.push("<span></span>");
     for (let d = 1; d <= days; d++) {
-      cells.push(d === ceremony.getDate()
+      cells.push(d === receptionDay.getDate()
         ? `<span class="is-day"><img src="assets/decor/calendar-heart.png" alt=""><b>${d}</b></span>`
         : `<span>${d}</span>`);
     }

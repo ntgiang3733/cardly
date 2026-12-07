@@ -14,26 +14,31 @@
     set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
   };
 
-  /* ================= Thêm vào lịch (hôn lễ, 3 tiếng) ================= */
+  /* ================= Thêm vào lịch (tiệc chung vui: có giờ thì 3 tiếng, không giờ thì cả ngày) ================= */
   (function addToCalendar() {
     const F = window.Format;
-    const start = F.parse(cfg.ceremony.at);
-    const end = new Date(start.getTime() + 3 * 3600 * 1000);
-    const stamp = (d) =>
-      `${d.getFullYear()}${F.pad(d.getMonth() + 1)}${F.pad(d.getDate())}T${F.pad(d.getHours())}${F.pad(d.getMinutes())}00`;
-    const title = `Lễ cưới ${cfg.bride.shortName} & ${cfg.groom.shortName}`;
+    const start = window.WEDDING_VIEW.reception;
+    const timed = Boolean(cfg.reception.time);
+    const ymd = (d) => `${d.getFullYear()}${F.pad(d.getMonth() + 1)}${F.pad(d.getDate())}`;
+    const stamp = (d) => `${ymd(d)}T${F.pad(d.getHours())}${F.pad(d.getMinutes())}00`;
+    const end = timed
+      ? new Date(start.getTime() + 3 * 3600 * 1000)
+      : new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+    const title = `Tiệc cưới ${cfg.bride.shortName} & ${cfg.groom.shortName}`;
     const where = `${cfg.reception.place}, ${cfg.reception.address}`;
 
     document.getElementById("addcal-google").href =
       "https://calendar.google.com/calendar/render?action=TEMPLATE" +
       `&text=${encodeURIComponent(title)}` +
-      `&dates=${stamp(start)}/${stamp(end)}&ctz=Asia/Ho_Chi_Minh` +
+      (timed ? `&dates=${stamp(start)}/${stamp(end)}&ctz=Asia/Ho_Chi_Minh` : `&dates=${ymd(start)}/${ymd(end)}`) +
       `&location=${encodeURIComponent(where)}`;
 
     const ics = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding-card//VI", "BEGIN:VEVENT",
       `UID:${stamp(start)}-wedding@card`, `DTSTAMP:${stamp(new Date())}`,
-      `DTSTART;TZID=Asia/Ho_Chi_Minh:${stamp(start)}`, `DTEND;TZID=Asia/Ho_Chi_Minh:${stamp(end)}`,
+      ...(timed
+        ? [`DTSTART;TZID=Asia/Ho_Chi_Minh:${stamp(start)}`, `DTEND;TZID=Asia/Ho_Chi_Minh:${stamp(end)}`]
+        : [`DTSTART;VALUE=DATE:${ymd(start)}`, `DTEND;VALUE=DATE:${ymd(end)}`]),
       `SUMMARY:${title}`, `LOCATION:${where.replace(/,/g, "\\,")}`,
       "END:VEVENT", "END:VCALENDAR",
     ].join("\r\n");

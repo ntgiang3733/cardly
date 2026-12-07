@@ -25,8 +25,8 @@
   );
   document.querySelectorAll("[data-anim]").forEach((el) => observer.observe(el));
 
-  /* ---------- 3. Đếm ngược tới hôn lễ ---------- */
-  const target = window.WEDDING_VIEW.ceremony.getTime();
+  /* ---------- 3. Đếm ngược tới tiệc chung vui (22.01; có giờ trên link/config thì đếm tới giờ đó) ---------- */
+  const target = window.WEDDING_VIEW.reception.getTime();
   const cells = {};
   document.querySelectorAll("#countdown [data-unit]").forEach((el) => (cells[el.dataset.unit] = el));
 

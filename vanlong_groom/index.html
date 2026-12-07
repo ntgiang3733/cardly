@@ -15,10 +15,10 @@
   <meta property="og:title" content="Thiệp cưới Văn Long &amp; Hồng Ngát" />
   <meta property="og:description" content="Hôn lễ cử hành lúc 16:00 thứ Bảy, 23.01.2027 tại tư gia nhà trai, Hoàng Xá 3, Phường Ái Quốc, TP. Hải Phòng." />
   <meta property="og:url" content="https://cardly-gray.vercel.app/vanlong_groom/" />
-  <meta property="og:image" content="https://cardly-gray.vercel.app/vanlong_groom/assets/photos/meta.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="792" />
-  <meta property="og:image:height" content="530" />
+  <meta property="og:image" content="https://cardly-gray.vercel.app/vanlong_groom/assets/photos/photo-1.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="554" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -109,39 +109,7 @@
       </a>
     </section>
 
-    <!-- 3. Ảnh + đồng hồ đếm ngược tới hôn lễ -->
-    <section class="countdown" data-anim="fade">
-      <img class="countdown__photo" data-src="countdown" alt="Ảnh cưới" loading="lazy" />
-      <div class="countdown__clock" id="countdown">
-        <div><b data-unit="days">00</b><small>Ngày</small></div>
-        <i>:</i>
-        <div><b data-unit="hours">00</b><small>Giờ</small></div>
-        <i>:</i>
-        <div><b data-unit="minutes">00</b><small>Phút</small></div>
-        <i>:</i>
-        <div><b data-unit="seconds">00</b><small>Giây</small></div>
-      </div>
-    </section>
-
-    <!-- 4. Lịch tháng cưới (tim đánh dấu ngày hôn lễ) + thêm vào lịch -->
-    <section class="calendar-wrap" data-anim="up">
-      <img class="castle castle--calendar" src="assets/decor/castle.webp" alt="" />
-      <h2 class="script calendar-wrap__title">Save the date</h2>
-      <div class="calendar">
-        <p class="calendar__head" data-bind="calendarTitle"></p>
-        <div class="calendar__grid" id="calendar"><!-- render: lịch tháng hôn lễ --></div>
-      </div>
-
-      <div class="add-cal">
-        <button class="pill" id="btn-addcal" type="button" aria-haspopup="true" aria-expanded="false">Thêm vào lịch</button>
-        <div class="add-cal__menu" id="addcal-menu" hidden>
-          <a id="addcal-google" target="_blank" rel="noopener">Google Calendar</a>
-          <a id="addcal-ics" download="thiep-cuoi.ics">Apple / Outlook (.ics)</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Xác nhận tham dự -->
+    <!-- 3. Xác nhận tham dự -->
     <section class="rsvp-wrap" id="rsvp-section">
       <img class="castle castle--thanks" src="assets/decor/castle.webp" alt="" />
       <form class="rsvp" id="rsvp-form" data-anim="up">
@@ -165,6 +133,38 @@
         <button class="rsvp__submit" type="submit">Gửi xác nhận</button>
         <p class="rsvp__done" id="rsvp-done" hidden></p>
       </form>
+    </section>
+
+    <!-- 4. Ảnh + đồng hồ đếm ngược tới hôn lễ -->
+    <section class="countdown" data-anim="fade">
+      <img class="countdown__photo" data-src="countdown" alt="Ảnh cưới" loading="lazy" />
+      <div class="countdown__clock" id="countdown">
+        <div><b data-unit="days">00</b><small>Ngày</small></div>
+        <i>:</i>
+        <div><b data-unit="hours">00</b><small>Giờ</small></div>
+        <i>:</i>
+        <div><b data-unit="minutes">00</b><small>Phút</small></div>
+        <i>:</i>
+        <div><b data-unit="seconds">00</b><small>Giây</small></div>
+      </div>
+    </section>
+
+    <!-- 5. Lịch tháng cưới (tim đánh dấu ngày hôn lễ) + thêm vào lịch -->
+    <section class="calendar-wrap" data-anim="up">
+      <img class="castle castle--calendar" src="assets/decor/castle.webp" alt="" />
+      <h2 class="script calendar-wrap__title">Save the date</h2>
+      <div class="calendar">
+        <p class="calendar__head" data-bind="calendarTitle"></p>
+        <div class="calendar__grid" id="calendar"><!-- render: lịch tháng hôn lễ --></div>
+      </div>
+
+      <div class="add-cal">
+        <button class="pill" id="btn-addcal" type="button" aria-haspopup="true" aria-expanded="false">Thêm vào lịch</button>
+        <div class="add-cal__menu" id="addcal-menu" hidden>
+          <a id="addcal-google" target="_blank" rel="noopener">Google Calendar</a>
+          <a id="addcal-ics" download="thiep-cuoi.ics">Apple / Outlook (.ics)</a>
+        </div>
+      </div>
     </section>
 
     <!-- 6. Cảm ơn -->

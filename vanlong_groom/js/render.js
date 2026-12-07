@@ -92,7 +92,8 @@
 
   /* ---------- Bản đồ ---------- */
   const q = cfg.reception.mapQuery || `${cfg.reception.place}, ${cfg.reception.address}`;
-  document.getElementById("map-link").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  document.getElementById("map-link").href =
+    cfg.reception.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
   /* ---------- RSVP: số người ---------- */
   if (cfg.rsvp && cfg.rsvp.enabled) {

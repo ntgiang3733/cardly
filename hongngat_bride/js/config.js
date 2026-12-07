@@ -30,9 +30,11 @@ window.WEDDING_CONFIG = {
     time: "",
     title: "Tiệc chung vui được tổ chức tại",
     place: "Nhà Văn Hóa",
-    address: "Thôn Kim Ngọc, Xã Ô Diên, TP. Hà Nội",
+    address: "Cụm 3, Thôn Kim Ngọc, Xã Ô Diên, TP. Hà Nội",
     /** Địa chỉ rút gọn in trên tấm thiệp nhỏ ở đầu trang (chỗ hẹp). */
     cardAddress: "Kim Ngọc, Ô Diên, Hà Nội",
+    /** Link Google Maps ghim sẵn địa điểm (nút "Xem bản đồ" mở thẳng link này). Để "" thì tìm theo mapQuery. */
+    mapUrl: "https://maps.app.goo.gl/GMPeUpP2d13Rtt74A",
     /** Từ khoá tìm trên Google Maps. Để "" thì dùng place + address. */
     mapQuery: "Nhà Văn Hóa Thôn Kim Ngọc, Ô Diên, Hà Nội",
   },

@@ -32,6 +32,6 @@ hongngat_bride/
 
 - **Nội dung**: `js/config.js`. Thứ và ngày âm lịch tính tự động từ ngày dương.
 - **Ảnh**: `photos.cover` (ảnh dọc trong khung oval), `photos.countdown` (ảnh ngang cho đồng hồ). Ảnh trong `assets/photos/` hiện là ảnh mẫu của template — thay bằng ảnh của hai bạn.
-- **Ảnh xem trước khi gửi link** (Zalo/Messenger): `assets/photos/meta.png` (ảnh ngang 792×530; đổi ảnh thì sửa cả og:image:width/height trong `index.html`); chữ xem trước nằm trong thẻ `<meta>` đầu `index.html`.
+- **Ảnh xem trước khi gửi link** (Zalo/Messenger): `assets/photos/photo-1.jpg` (ảnh ngang 1024×554; đổi ảnh thì sửa cả og:image:width/height trong `index.html`); chữ xem trước nằm trong thẻ `<meta>` đầu `index.html`.
 - **Tên khách**: thêm `?to=Tên` vào link, hoặc dùng `gen-links/`.
 - **RSVP về Google Sheet**: làm theo [google-sheet/README.md](google-sheet/README.md) rồi dán link `…/exec` vào `rsvp.endpoint`. Để trống thì chỉ lưu trên máy khách.

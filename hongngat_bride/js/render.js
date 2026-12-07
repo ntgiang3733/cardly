@@ -8,11 +8,17 @@
   const cfg = window.WEDDING_CONFIG;
   const F = window.Format;
 
+  const params = new URLSearchParams(location.search);
+
+  // Giờ tiệc riêng theo link (?gio=16:30, lấy từ trang gen-links), ghi đè reception.time trong config.
+  const gioMatch = (params.get("gio") || "").trim().match(/^([01]?\d|2[0-3])[:hH.]([0-5]\d)$/);
+  if (gioMatch) cfg.reception.time = `${F.pad(+gioMatch[1])}:${gioMatch[2]}`;
+
   const ceremony = F.parse(cfg.ceremony.at);
   const receptionDay = F.parse(cfg.reception.date);
   const reception = cfg.reception.time ? F.at(cfg.reception.date, cfg.reception.time) : receptionDay;
 
-  const guest = new URLSearchParams(location.search).get("to") || cfg.defaultGuest;
+  const guest = params.get("to") || cfg.defaultGuest;
   const withGuest = (s) => String(s).split("{guest}").join(guest);
 
   const view = {
@@ -92,7 +98,8 @@
 
   /* ---------- Bản đồ ---------- */
   const q = cfg.reception.mapQuery || `${cfg.reception.place}, ${cfg.reception.address}`;
-  document.getElementById("map-link").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  document.getElementById("map-link").href =
+    cfg.reception.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
   /* ---------- RSVP: số người ---------- */
   if (cfg.rsvp && cfg.rsvp.enabled) {

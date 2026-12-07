@@ -33,6 +33,8 @@ window.WEDDING_CONFIG = {
     address: "Hoàng Xá 3, Phường Ái Quốc, TP. Hải Phòng",
     /** Địa chỉ rút gọn in trên tấm thiệp nhỏ ở đầu trang (chỗ hẹp). */
     cardAddress: "Ái Quốc, Hải Phòng",
+    /** Link Google Maps ghim sẵn địa điểm (nút "Xem bản đồ" mở thẳng link này). Để "" thì tìm theo mapQuery. */
+    mapUrl: "https://maps.app.goo.gl/Jcs6mWKHmA1ZpLPY6",
     /** Từ khoá tìm trên Google Maps. Để "" thì dùng place + address. */
     mapQuery: "Hoàng Xá 3, Ái Quốc, Hải Phòng",
   },

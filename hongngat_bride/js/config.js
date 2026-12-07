@@ -18,7 +18,7 @@ window.WEDDING_CONFIG = {
     shortName: "Văn Long",
   },
 
-  /** Hôn lễ — hiện trong trái tim ở đầu thiệp, phần thông tin, và là mốc của đồng hồ đếm ngược. */
+  /** Hôn lễ — hiện trong trái tim ở đầu thiệp, lịch tháng, và là mốc của đồng hồ đếm ngược. (Phần thông tin đã bỏ dòng lễ vu quy, nên title không còn hiện.) */
   ceremony: {
     at: "2027-01-23T10:00",
     title: "Lễ vu quy được cử hành vào",
@@ -62,7 +62,7 @@ window.WEDDING_CONFIG = {
     {
       label: "Nhà Gái",
       parents: ["Ông Lê Quang Cảnh", "Bà Đỗ Thị Thanh Hương"],
-      address: "Số 3, ngõ 2, đường nhánh 422, Ô Diên, Hà Nội",
+      address: "Số 3, ngõ 2, đường nhánh 422, Ô Diên, TP. Hà Nội",
     },
   ],
 

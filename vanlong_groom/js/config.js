@@ -20,8 +20,8 @@ window.WEDDING_CONFIG = {
 
   /** Hôn lễ — hiện trong trái tim ở đầu thiệp, phần thông tin, và là mốc của đồng hồ đếm ngược. */
   ceremony: {
-    at: "2027-01-23T16:00",
-    title: "Hôn lễ được cử hành vào",
+    at: "2027-01-23T15:15",
+    title: "Lễ thành hôn được cử hành vào",
   },
 
   /** Tiệc chung vui. time: giờ khai tiệc, để "" nếu không muốn ghi giờ. */
@@ -62,7 +62,7 @@ window.WEDDING_CONFIG = {
     {
       label: "Nhà Gái",
       parents: ["Ông Lê Quang Cảnh", "Bà Đỗ Thị Thanh Hương"],
-      address: "Số 3, ngõ 2, đường nhánh 422, Ô Diên, Hà Nội",
+      address: "Số 3, ngõ 2, đường nhánh 422, Ô Diên, TP. Hà Nội",
     },
   ],
 

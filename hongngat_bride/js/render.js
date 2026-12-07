@@ -71,12 +71,10 @@
   const weekday = (d) => F.weekdayVi(d).replace(/^(\S+ )(\S)/, (_, a, b) => a + b.toUpperCase());
   const line = (parts) => parts.filter(Boolean).map(escapeHtml).join(' <span class="sep">|</span> ');
 
-  document.getElementById("when-ceremony").innerHTML = line([F.hhmm(ceremony), weekday(ceremony), F.dots(ceremony)]);
   document.getElementById("when-reception").innerHTML = line([
     cfg.reception.time && F.hhmm(reception), weekday(receptionDay), F.dots(receptionDay),
   ]);
   if (cfg.showLunar) {
-    document.getElementById("lunar-ceremony").textContent = F.lunarText(ceremony);
     document.getElementById("lunar-reception").textContent = F.lunarText(receptionDay);
   }
 

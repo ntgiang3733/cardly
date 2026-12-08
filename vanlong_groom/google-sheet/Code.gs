@@ -84,12 +84,21 @@ function setup_() {
     const st = ss.insertSheet(SHEET_STATS, 1);
     const R = `'${SHEET_DATA}'!`;
     st.getRange("A1:B1").setValues([["Thống kê khách mời", ""]]).setFontWeight("bold").setFontSize(13);
-    st.getRange("A3:B7").setValues([
-      ["Tổng số phản hồi", `=COUNTA(${R}B2:B)`],
-      ["Số phản hồi sẽ tham dự", `=COUNTIF(${R}C2:C,"Có")`],
-      ["Số phản hồi không tham dự", `=COUNTIF(${R}C2:C,"Không")`],
-      ["TỔNG SỐ NGƯỜI THAM DỰ", `=SUMIF(${R}C2:C,"Có",${R}D2:D)`],
-      ["Cập nhật lần cuối", `=IFERROR(MAX(${R}A2:A),"")`],
+    st.getRange("A3:A7").setValues([
+      ["Tổng số phản hồi"],
+      ["Số phản hồi sẽ tham dự"],
+      ["Số phản hồi không tham dự"],
+      ["TỔNG SỐ NGƯỜI THAM DỰ"],
+      ["Cập nhật lần cuối"],
+    ]);
+    // Dùng setFormulas (luôn hiểu cú pháp dấu phẩy) thay vì setValues: Sheet để ngôn ngữ Việt Nam
+    // sẽ đọc chuỗi công thức theo dấu ";" và báo "Lỗi phân tích cú pháp".
+    st.getRange("B3:B7").setFormulas([
+      [`=COUNTA(${R}B2:B)`],
+      [`=COUNTIF(${R}C2:C,"Có")`],
+      [`=COUNTIF(${R}C2:C,"Không")`],
+      [`=SUMIF(${R}C2:C,"Có",${R}D2:D)`],
+      [`=IFERROR(MAX(${R}A2:A),"")`],
     ]);
     st.getRange("A6:B6").setFontWeight("bold").setBackground("#f3e5e6");
     st.getRange("B7").setNumberFormat("dd/MM/yyyy HH:mm");

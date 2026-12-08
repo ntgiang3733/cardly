@@ -84,7 +84,9 @@ window.WEDDING_CONFIG = {
     // Điền tài khoản thật để hiện mục mừng cưới. qr: đường dẫn ảnh QR (tuỳ chọn). Ví dụ:
     // { label: "Chú rể", bank: "Tên ngân hàng", number: "Số tài khoản", name: "TEN CHU TAI KHOAN", qr: "" },
     // Trường nào để trống ("") thì không hiện.
-    accounts: [],
+    accounts: [
+      { label: "Chú rể", bank: "", number: "0856786896", name: "DINH VAN THO", qr: "assets/photos/qr.png" },
+    ],
   },
 
   thanks: {

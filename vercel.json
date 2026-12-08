@@ -29,6 +29,24 @@
           "value": "inline"
         }
       ]
+    },
+    {
+      "source": "/thuphuong_bride/",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        }
+      ]
+    },
+    {
+      "source": "/vantho_groom/",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        }
+      ]
     }
   ]
 }

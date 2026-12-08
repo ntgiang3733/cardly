@@ -5,7 +5,7 @@ Sheet **Thống kê** tự tính tổng số phản hồi và tổng số ngư�
 
 ## Cài đặt (khoảng 5 phút, làm 1 lần)
 
-1. Vào https://sheets.new tạo một Google Sheet mới, đặt tên ví dụ `Khách mời Phối & Ching`.
+1. Vào https://sheets.new tạo một Google Sheet mới, đặt tên ví dụ `Khách mời Thu Phương & Văn Thọ`.
 2. Trên menu chọn **Tiện ích mở rộng → Apps Script** (Extensions → Apps Script).
 3. Xoá hết code mẫu, dán toàn bộ nội dung file [`Code.gs`](Code.gs), bấm biểu tượng **Lưu**.
 4. Bấm **Triển khai → Tùy chọn triển khai mới** (Deploy → New deployment):

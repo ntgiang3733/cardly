@@ -77,7 +77,7 @@ window.WEDDING_CONFIG = {
   rsvp: {
     enabled: true,
     maxGuests: 5,
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbxRTNnAPAWsIOtdpUFGmNh_urUqE5gOzprpK35PsJYv6r2wqatwK3xr_okuGxPodCqz1w/exec",
   },
 
   /** Hộp mừng cưới: bấm vào trái tim để xem. Để accounts: [] nếu không dùng. */

@@ -22,8 +22,8 @@ window.GRAD_CONFIG = {
   defaultGuest: "Bạn",
 
   /** Câu mời trên thiệp. */
-  invitation: "Trân trọng kính mời {guest}",
-  invitationTail: "đến chung vui cùng mình trong ngày đặc biệt",
+  invitation: "Thân mời {guest}",
+  invitationTail: "đến chung vui cùng mình nha! 💕",
 
   /** Tạm ẩn/hiện các mục bên dưới thiệp. */
   showSchedule: false,
@@ -61,5 +61,5 @@ window.GRAD_CONFIG = {
   /** Nhạc nền (mp3). Không có file thì nút nhạc tự ẩn. */
   music: "assets/bgm.mp3",
 
-  thanks: "Cảm ơn vì đã là một phần thanh xuân của mình",
+  thanks: "Cảm ơn vì đã là một phần thanh xuân của mình ♡",
 };

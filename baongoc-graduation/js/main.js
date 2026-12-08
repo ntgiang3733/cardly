@@ -54,8 +54,8 @@
          <img src="${esc(src)}" alt="Ảnh kỷ yếu ${i + 1}" loading="lazy" /></button>`).join("");
   } else {
     const cam = `<svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/></svg>`;
-    album.innerHTML = ["Thanh xuân", "Bạn bè", "Mái trường"].map((cap, i) =>
-      `<figure class="polaroid polaroid--empty reveal" style="--r:${rot[i]}deg"><div class="ph"><div>${cam}Ảnh kỷ yếu<br/>đang cập nhật</div></div><figcaption>${cap}</figcaption></figure>`).join("");
+    album.innerHTML = ["Thanh xuân ♡", "Hội bạn thân", "Mái trường mến yêu"].map((cap, i) =>
+      `<figure class="polaroid polaroid--empty reveal" style="--r:${rot[i]}deg"><div class="ph"><div>${cam}Ảnh xinh<br/>sắp lên sóng nha ✨</div></div><figcaption>${cap}</figcaption></figure>`).join("");
   }
   if (album.children.length < 2) $("#albumSwipe").remove();
   const lb = $("#lightbox");
@@ -81,7 +81,7 @@
     const now = Date.now(), ms = when - now;
     if (ms <= 0) {
       cd.classList.add("is-done");
-      cd.textContent = now < dayEnd ? "Chính là hôm nay — hẹn gặp bạn ở trường nhé! 🎓" : "Buổi lễ đã diễn ra — cảm ơn mọi người! 🎓";
+      cd.textContent = now < dayEnd ? "Chính là hôm nay nè — hẹn gặp ở trường nha! 🎓💕" : "Lễ tốt nghiệp đã xong rồi — cảm ơn mọi người nhiều lắm! 💕";
       return false;
     }
     const s = Math.floor(ms / 1000);
@@ -93,13 +93,15 @@
   };
   if (tick()) { const t = setInterval(() => tick() || clearInterval(t), 1000); }
 
-  // Cánh hoa phượng
+  // Cánh hoa hồng + vài trái tim, ngôi sao rơi
   const petals = $("#petals");
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 18; i++) {
     const p = document.createElement("i");
-    p.className = "petal";
+    const kind = i % 6 === 0 ? "heart" : i % 6 === 3 ? "star" : "";
+    p.className = kind ? `petal petal--${kind}` : "petal";
+    if (kind) p.textContent = kind === "heart" ? "♥" : "✦";
     const size = 8 + Math.random() * 8;
-    p.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size * .8}px;` +
+    p.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size * .8}px;font-size:${size + 4}px;` +
       `animation-duration:${9 + Math.random() * 9}s,${2.5 + Math.random() * 2}s;animation-delay:${-Math.random() * 15}s,${-Math.random() * 3}s;`;
     petals.appendChild(p);
   }
@@ -138,6 +140,8 @@
   const lines = $$(".c-line", card);
   const writes = $$(".write", card);
   const mono = $("#cardMono");
+  const doodles = $$(".doodle", card);
+  const sticker = $(".c-when", card);
 
   cardIn.appendChild(card); // thiệp nằm sẵn trong phong bì
 
@@ -150,6 +154,7 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) gsap.globalTimeline.timeScale(2.5);
 
   gsap.set(lines, { autoAlpha: 0, y: 14 });
+  gsap.set(doodles, { autoAlpha: 0, scale: 0 });
   gsap.set(writes, { clipPath: "inset(-30% 100% -30% -10%)" });
   gsap.set(".c-name", { autoAlpha: 1 });
   /* Sân trường hiện xuyên qua lòng cổng, nhỏ hơn (ở xa) rồi phóng dần tới khi bước qua cổng.
@@ -225,9 +230,15 @@
         { x: from.left - to.left, y: from.top - to.top, scale: from.width / to.width, transformOrigin: "0 0" },
         { x: 0, y: 0, scale: 1, duration: 1.1, ease: "power3.inOut" }, 0)
       .to(envelope, { y: "45vh", autoAlpha: 0, duration: .9, ease: "power2.in" }, 0.05)
-      .to(mono, { autoAlpha: 0, scale: 1.15, filter: "blur(6px)", duration: .9, ease: "power1.in" }, "+=.35")
-      .addLabel("text", "-=.3")
-      .to(lines, { autoAlpha: 1, y: 0, duration: .7, stagger: .18, ease: "power2.out" }, "text")
+      // logo trái tim "nảy" một cái rồi bay mất
+      .to(mono, { scale: 1.08, duration: .25, ease: "power1.out" }, "+=.3")
+      .to(mono, { autoAlpha: 0, scale: .4, rotate: -12, duration: .45, ease: "back.in(2)" })
+      .addLabel("text", "-=.15")
+      .to(lines, { autoAlpha: 1, y: 0, duration: .55, stagger: .14, ease: "back.out(2)" }, "text")
+      // sticker ngày "dập" xuống
+      .fromTo(sticker, { scale: 1.6, rotate: -8 }, { scale: 1, rotate: 0, duration: .5, ease: "back.out(3)", immediateRender: false }, "text+=0.85")
+      // hình vẽ tay bật ra lần lượt
+      .to(doodles, { autoAlpha: 1, scale: 1, duration: .5, stagger: { each: .09, from: "random" }, ease: "back.out(3)" }, "text+=1.1")
       // chữ viết tay: lộ dần từ trái sang phải
       .to(".c-sub", { clipPath: "inset(-30% -10% -30% -10%)", duration: 1.1, ease: "power1.inOut" }, "text+=0.75")
       .to(".c-name", { clipPath: "inset(-30% -10% -30% -10%)", duration: 1.8, ease: "power1.inOut" }, "text+=1.3");
@@ -311,7 +322,7 @@
     e.preventDefault();
     const name = form.name.value.trim();
     form.name.closest(".field").classList.toggle("is-invalid", !name);
-    if (!name) { msg.className = "form__msg is-error"; msg.textContent = "Bạn nhập tên giúp mình nhé!"; form.name.focus(); return; }
+    if (!name) { msg.className = "form__msg is-error"; msg.textContent = "Ơ, bạn quên ghi tên rồi nè 🥺"; form.name.focus(); return; }
 
     const r = {
       name,
@@ -323,17 +334,17 @@
     };
     submit.disabled = true;
     msg.className = "form__msg";
-    msg.textContent = "Đang gửi…";
+    msg.textContent = "Đang gửi nè… ✈️";
     try {
       if (endpoint) await send(r);
       const list = localWishes().filter((w) => w.deviceId !== r.deviceId);
       list.unshift(r);
       localStorage.setItem(LS, JSON.stringify(list.slice(0, 20)));
-      msg.textContent = r.attend === "yes" ? "Cảm ơn bạn! Hẹn gặp bạn ở sân trường nhé 💙" : "Cảm ơn lời chúc của bạn! 💙";
+      msg.textContent = r.attend === "yes" ? "Yay! Cảm ơn bạn, hẹn gặp ở trường nha 💕" : "Cảm ơn lời chúc xinh xắn của bạn nha 💕";
       loadWishes();
     } catch {
       msg.className = "form__msg is-error";
-      msg.textContent = "Gửi chưa được, bạn thử lại sau ít phút nhé.";
+      msg.textContent = "Huhu gửi chưa được, bạn thử lại sau xíu nha 🥲";
     } finally {
       submit.disabled = false;
     }

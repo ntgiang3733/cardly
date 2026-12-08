@@ -4,7 +4,7 @@
  *  - Ảnh phong bì: assets/decor/envelope-closed.png, cắt thành 2 lớp nắp/thân bằng clip-path
  *    (xem .opener__flap-img và .opener__pocket trong style.css) để nắp lật lên được.
  *  - Con dấu: assets/decor/wax-seal-blank.webp, chữ cái đầu tên hai bạn được chèn lên bằng chữ.
- *  - Chữ hiện lần lượt từng ký tự: "You're invited to" → tên → "Wedding day" → "Click to open".
+ *  - Chữ hiện lần lượt từng ký tự: tên → "Wedding day" → "Bấm để mở".
  *  - Bấm bất kỳ đâu (hoặc Enter/Space): con dấu mờ đi, nắp lật lên, trang chính trượt từ trong
  *    phong bì lên phủ màn hình, thân phong bì trượt xuống biến mất.
  *

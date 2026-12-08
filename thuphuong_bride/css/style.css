@@ -127,8 +127,8 @@ button { cursor: pointer; }
   font-family: var(--font-amp); font-size: 64px; line-height: 1; height: auto;
   color: rgb(81 20 25 / 0.28); position: relative; margin-block: -6px -10px;
 }
-.names--light { color: var(--cream); margin: 22px 0 18px; }
-.names__amp--small { font-size: 47px; color: var(--cream); line-height: 1; height: auto; margin-block: 14px 8px; }
+.names--light { color: var(--cream); margin: 22px 0 18px; font-size: 38px; }
+.names__amp--small { font-size: 40px; color: var(--cream); line-height: 1; height: auto; margin-block: 14px 8px; }
 
 /* ---------- 5. Khung thông tin (đỏ) ---------- */
 .panel {

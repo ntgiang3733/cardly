@@ -47,6 +47,15 @@
           "value": "inline"
         }
       ]
+    },
+    {
+      "source": "/ngoc_totnghiep/",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        }
+      ]
     }
   ]
 }

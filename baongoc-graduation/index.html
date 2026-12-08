@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Thiệp mời Lễ Tốt Nghiệp · THPT Phan Châu Trinh</title>
+  <meta name="description" content="Chạm để mở cổng thanh xuân — thiệp mời lễ tốt nghiệp tại trường THPT Phan Châu Trinh." />
+  <meta name="theme-color" content="#1d3470" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Thiệp mời Lễ Tốt Nghiệp 🎓" />
+  <meta property="og:description" content="Chạm để mở cổng thanh xuân — hẹn gặp bạn dưới mái trường Phan Châu Trinh." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <link rel="preload" as="image" href="assets/gate-closed.webp" />
+  <link rel="preload" as="image" href="assets/gate-open.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-locked">
+
+  <!-- Nhạc nền -->
+  <button class="music" id="musicBtn" type="button" aria-label="Bật/tắt nhạc" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+  </button>
+  <audio id="bgm" loop preload="none"></audio>
+
+  <!-- Nền sân trường (cố định phía sau toàn trang) -->
+  <div class="yard-bg" id="yardBg" aria-hidden="true">
+    <div class="yard-bg__img"></div>
+    <div class="yard-bg__veil"></div>
+  </div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <!-- ============ CẢNH 1: CỔNG TRƯỜNG ============ -->
+  <section class="gate-stage" id="gateStage">
+    <div class="scene" id="scene">
+      <!-- ảnh phản chiếu mờ nối dài trời/cây phía trên và mặt sân phía dưới (màn hình dọc) -->
+      <div class="scene__ext scene__ext--top" aria-hidden="true"></div>
+      <div class="scene__ext scene__ext--bottom" aria-hidden="true"></div>
+      <img class="scene__img" src="assets/gate-open.webp" alt="" />
+      <div class="leaves" id="leaves" aria-hidden="true">
+        <img class="leaf leaf--left" id="leafL" src="assets/gate-left.webp" alt="" />
+        <img class="leaf leaf--right" id="leafR" src="assets/gate-right.webp" alt="" />
+      </div>
+      <img class="scene__img scene__closed" id="closedImg" src="assets/gate-closed.webp" alt="Cổng trường THPT Phan Châu Trinh" />
+      <div class="sunbeams" aria-hidden="true"></div>
+
+      <button class="open-btn" id="openBtn" type="button">
+        <span class="open-btn__seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 1 8l11 5 9-4.1V15h2V8L12 3Z" /><path d="M5 11.2V15c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2-7-3.2Z" /></svg>
+        </span>
+        <span class="open-btn__text">Chạm để mở cổng thanh xuân</span>
+      </button>
+    </div>
+    <!-- 2 dải trên/dưới khung cổng — chỉ hiện khi màn hình dọc (điện thoại) -->
+    <p class="gate-stage__hint" id="gateHint">
+      <span class="script">Graduation</span>
+      <span class="gate-stage__hint-title">Thiệp mời Lễ Tốt Nghiệp</span>
+    </p>
+    <div class="gate-stage__cta" id="gateCta">
+      <p class="gate-stage__guest" id="gateGuest" hidden>Thân gửi <strong></strong></p>
+      <span class="gate-stage__pill">Chạm để mở cổng thanh xuân</span>
+    </div>
+  </section>
+
+  <!-- ============ CẢNH 2 + 3: PHONG BÌ & THIỆP ============ -->
+  <main class="page" id="page">
+    <section class="hero" id="hero">
+      <div class="envelope" id="envelope" aria-hidden="true">
+        <div class="envelope__back"></div>
+        <div class="envelope__pocket-clip">
+          <div class="card-slot-in" id="cardIn"></div>
+        </div>
+        <div class="envelope__front"></div>
+        <div class="envelope__flap" id="flap">
+          <div class="envelope__flap-shape"></div>
+          <div class="seal" id="seal">
+            <span class="seal__mono" data-bind="monogram">N</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-slot" id="cardSlot"></div>
+
+      <!-- Tấm thiệp: ban đầu nằm trong phong bì, sau đó được chuyển ra cardSlot -->
+      <article class="card" id="card">
+        <div class="card__lace" aria-hidden="true"></div>
+        <div class="card__inner">
+          <div class="card__mono" id="cardMono" aria-hidden="true">
+            <svg class="laurel" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" />
+              <circle cx="60" cy="60" r="46" />
+            </svg>
+            <span data-bind="monogram">N</span>
+          </div>
+
+          <div class="card__content" id="cardContent">
+            <p class="c-line c-school" data-bind="school"></p>
+            <div class="c-line c-divider" aria-hidden="true"><i></i><b>✦</b><i></i></div>
+            <p class="c-line c-invite" id="cInvite"></p>
+            <h1 class="c-line c-title">Lễ Tốt Nghiệp</h1>
+            <p class="c-line c-sub write">Graduation Ceremony</p>
+            <p class="c-name write" data-bind="fullName"></p>
+            <div class="c-line c-divider" aria-hidden="true"><i></i><b>❀</b><i></i></div>
+            <div class="c-line c-when">
+              <span class="c-weekday" id="cWeekday"></span>
+              <span class="c-date" id="cDate"></span>
+            </div>
+            <p class="c-line c-place" data-bind="place"></p>
+            <p class="c-line c-tail" data-bind="invitationTail"></p>
+          </div>
+        </div>
+      </article>
+
+      <a class="scroll-hint" id="scrollHint" href="#countdownSec">
+        <span>Cuộn xuống</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </a>
+    </section>
+
+    <!-- ============ NỘI DUNG CUỘN ============ -->
+    <section class="sec" id="countdownSec">
+      <div class="paper reveal">
+        <h2 class="sec__title"><span class="script">Đếm ngược</span><small>Countdown</small></h2>
+        <div class="countdown" id="countdown" aria-label="Đếm ngược đến buổi lễ">
+          <div><b data-cd="d">0</b><span>Ngày</span></div>
+          <div><b data-cd="h">0</b><span>Giờ</span></div>
+          <div><b data-cd="m">0</b><span>Phút</span></div>
+          <div><b data-cd="s">0</b><span>Giây</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="schedule">
+      <div class="paper reveal">
+        <h2 class="sec__title"><span class="script">Lịch trình</span><small>Programme</small></h2>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section class="sec" id="album">
+      <h2 class="sec__title sec__title--light reveal"><span class="script">Album kỷ yếu</span><small>Memories</small></h2>
+      <div class="album" id="albumGrid"></div>
+      <p class="album-swipe" id="albumSwipe">Vuốt để xem thêm ›</p>
+    </section>
+
+    <section class="sec" id="map">
+      <div class="paper reveal">
+        <h2 class="sec__title"><span class="script">Đường đến trường</span><small>Location</small></h2>
+        <p class="map__addr" data-bind="address"></p>
+        <div class="map__frame"><iframe id="mapFrame" title="Bản đồ đường đến trường" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <a class="btn" id="mapLink" target="_blank" rel="noopener">Chỉ đường bằng Google Maps</a>
+      </div>
+    </section>
+
+    <section class="sec" id="rsvp">
+      <div class="paper reveal">
+        <h2 class="sec__title"><span class="script">Lưu bút</span><small>Xác nhận tham dự · RSVP</small></h2>
+        <form class="form" id="rsvpForm" novalidate>
+          <label class="field">
+            <span>Họ và tên</span>
+            <input name="name" maxlength="60" autocomplete="name" required />
+          </label>
+          <label class="field">
+            <span>Bạn là</span>
+            <select name="relation" id="relationSel"></select>
+          </label>
+          <fieldset class="field field--choice">
+            <legend>Bạn sẽ đến chứ?</legend>
+            <label><input type="radio" name="attend" value="yes" checked /> <span>Mình sẽ đến 🎉</span></label>
+            <label><input type="radio" name="attend" value="no" /> <span>Tiếc quá, mình bận</span></label>
+          </fieldset>
+          <label class="field">
+            <span>Lời chúc / lưu bút</span>
+            <textarea name="wish" rows="4" maxlength="500" placeholder="Viết đôi dòng gửi tân cử nhân…"></textarea>
+          </label>
+          <button class="btn btn--solid" type="submit" id="rsvpSubmit">Gửi lưu bút</button>
+          <p class="form__msg" id="rsvpMsg" role="status"></p>
+        </form>
+      </div>
+      <div class="wishes" id="wishes" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <p class="script" data-bind="thanks"></p>
+      <p class="footer__small"><span data-bind="fullName"></span> · <span data-bind="school"></span></p>
+    </footer>
+  </main>
+
+  <!-- Xem ảnh lớn -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" type="button" aria-label="Đóng">×</button>
+    <img alt="" />
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

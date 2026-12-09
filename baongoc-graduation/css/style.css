@@ -354,6 +354,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .fl-lavender { width: calc(11 * var(--cu)); top: calc(-1 * var(--cu)); right: calc(1 * var(--cu)); --rot: 8deg; transform-origin: 50% 50%; animation-delay: -1.5s; }
 .fl-chamomile { width: calc(29 * var(--cu)); bottom: calc(-17 * var(--cu)); left: calc(-6 * var(--cu)); --rot: 16deg; transform-origin: 40% 100%; animation-delay: -3s; }
 .fl-lace { width: calc(28 * var(--cu)); bottom: calc(-17 * var(--cu)); right: calc(-6 * var(--cu)); --rot: -14deg; transform-origin: 60% 100%; animation-delay: -.8s; }
+.fl-bellflower { width: calc(11 * var(--cu)); top: calc(-2 * var(--cu)); left: calc(15 * var(--cu)); --rot: 14deg; transform-origin: 50% 100%; animation-delay: -2.2s; }
+.fl-blossom { width: calc(12 * var(--cu)); top: calc(-2 * var(--cu)); right: calc(10 * var(--cu)); --rot: -12deg; transform-origin: 50% 100%; animation-delay: -3.6s; }
+.fl-buttercup { width: calc(25 * var(--cu)); bottom: calc(-15 * var(--cu)); left: calc(19 * var(--cu)); --rot: -8deg; transform-origin: 50% 100%; animation-delay: -4.1s; }
+.fl-anemone { width: calc(25 * var(--cu)); bottom: calc(-16 * var(--cu)); right: calc(18 * var(--cu)); --rot: 9deg; transform-origin: 50% 100%; animation-delay: -2.7s; }
 /* dùng rotate riêng (không dùng transform) để cộng dồn với hiệu ứng hiện ra của GSAP */
 @keyframes sway-flower { 0%, 100% { rotate: var(--rot); } 50% { rotate: calc(var(--rot) + 3deg); } }
 

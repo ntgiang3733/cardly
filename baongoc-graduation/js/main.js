@@ -234,14 +234,16 @@
       .to(mono, { scale: 1.08, duration: .25, ease: "power1.out" }, "+=.3")
       .to(mono, { autoAlpha: 0, scale: .4, rotate: -12, duration: .45, ease: "back.in(2)" })
       .addLabel("text", "-=.15")
-      .to(lines, { autoAlpha: 1, y: 0, duration: .55, stagger: .14, ease: "back.out(2)" }, "text")
+      // 1) Lễ Tốt Nghiệp → Graduation Day → tên viết tay
+      .to(lines.slice(0, 2), { autoAlpha: 1, y: 0, duration: .55, stagger: .14, ease: "back.out(2)" }, "text")
+      .to(".c-sub", { clipPath: "inset(-30% -10% -30% -10%)", duration: 1, ease: "power1.inOut" }, "text+=0.3")
+      .to(".c-name", { clipPath: "inset(-30% -10% -30% -10%)", duration: 1.6, ease: "power1.inOut" }, "text+=0.9")
+      // 2) Thân mời… → ngày → địa điểm → lời nhắn
+      .to(lines.slice(2), { autoAlpha: 1, y: 0, duration: .55, stagger: .16, ease: "back.out(2)" }, "text+=2.2")
       // sticker ngày "dập" xuống
-      .fromTo(sticker, { scale: 1.6, rotate: -8 }, { scale: 1, rotate: 0, duration: .5, ease: "back.out(3)", immediateRender: false }, "text+=0.85")
+      .fromTo(sticker, { scale: 1.6, rotate: -8 }, { scale: 1, rotate: 0, duration: .5, ease: "back.out(3)", immediateRender: false }, "text+=2.36")
       // hình vẽ tay bật ra lần lượt
-      .to(doodles, { autoAlpha: 1, scale: 1, duration: .5, stagger: { each: .09, from: "random" }, ease: "back.out(3)" }, "text+=1.1")
-      // chữ viết tay: lộ dần từ trái sang phải
-      .to(".c-sub", { clipPath: "inset(-30% -10% -30% -10%)", duration: 1.1, ease: "power1.inOut" }, "text+=0.75")
-      .to(".c-name", { clipPath: "inset(-30% -10% -30% -10%)", duration: 1.8, ease: "power1.inOut" }, "text+=1.3");
+      .to(doodles, { autoAlpha: 1, scale: 1, duration: .5, stagger: { each: .09, from: "random" }, ease: "back.out(3)" }, "text+=2.6");
     await flip.then();
     envelope.remove();
     mono.remove();

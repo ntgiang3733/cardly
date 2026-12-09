@@ -23,7 +23,7 @@ window.GRAD_CONFIG = {
 
   /** Câu mời trên thiệp. */
   invitation: "Thân mời {guest}",
-  invitationTail: "đến chung vui cùng mình nha! 💕",
+  invitationTail: "đến chung vui cùng mình nha ♡",
 
   /** Tạm ẩn/hiện các mục bên dưới thiệp. */
   showSchedule: false,

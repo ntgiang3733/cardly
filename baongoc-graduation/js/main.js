@@ -140,8 +140,7 @@
   const lines = $$(".c-line", card);
   const writes = $$(".write", card);
   const mono = $("#cardMono");
-  const doodles = $$(".doodle", card);
-  const sticker = $(".c-when", card);
+  const flora = $$(".flora", card);
 
   cardIn.appendChild(card); // thiệp nằm sẵn trong phong bì
 
@@ -154,7 +153,7 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) gsap.globalTimeline.timeScale(2.5);
 
   gsap.set(lines, { autoAlpha: 0, y: 14 });
-  gsap.set(doodles, { autoAlpha: 0, scale: 0 });
+  gsap.set(flora, { autoAlpha: 0, scale: .7 });
   gsap.set(writes, { clipPath: "inset(-30% 100% -30% -10%)" });
   gsap.set(".c-name", { autoAlpha: 1 });
   /* Sân trường hiện xuyên qua lòng cổng, nhỏ hơn (ở xa) rồi phóng dần tới khi bước qua cổng.
@@ -231,19 +230,16 @@
         { x: 0, y: 0, scale: 1, duration: 1.1, ease: "power3.inOut" }, 0)
       .to(envelope, { y: "45vh", autoAlpha: 0, duration: .9, ease: "power2.in" }, 0.05)
       // logo trái tim "nảy" một cái rồi bay mất
-      .to(mono, { scale: 1.08, duration: .25, ease: "power1.out" }, "+=.3")
-      .to(mono, { autoAlpha: 0, scale: .4, rotate: -12, duration: .45, ease: "back.in(2)" })
+      .to(mono, { autoAlpha: 0, scale: 1.12, filter: "blur(4px)", duration: .8, ease: "power1.in" }, "+=.35")
       .addLabel("text", "-=.15")
       // 1) Lễ Tốt Nghiệp → Graduation Day → tên viết tay
-      .to(lines.slice(0, 2), { autoAlpha: 1, y: 0, duration: .55, stagger: .14, ease: "back.out(2)" }, "text")
+      .to(lines.slice(0, 2), { autoAlpha: 1, y: 0, duration: .55, stagger: .14, ease: "power2.out" }, "text")
       .to(".c-sub", { clipPath: "inset(-30% -10% -30% -10%)", duration: 1, ease: "power1.inOut" }, "text+=0.3")
       .to(".c-name", { clipPath: "inset(-30% -10% -30% -10%)", duration: 1.6, ease: "power1.inOut" }, "text+=0.9")
       // 2) Thân mời… → ngày → địa điểm → lời nhắn
-      .to(lines.slice(2), { autoAlpha: 1, y: 0, duration: .55, stagger: .16, ease: "back.out(2)" }, "text+=2.2")
-      // sticker ngày "dập" xuống
-      .fromTo(sticker, { scale: 1.6, rotate: -8 }, { scale: 1, rotate: 0, duration: .5, ease: "back.out(3)", immediateRender: false }, "text+=2.36")
-      // hình vẽ tay bật ra lần lượt
-      .to(doodles, { autoAlpha: 1, scale: 1, duration: .5, stagger: { each: .09, from: "random" }, ease: "back.out(3)" }, "text+=2.6");
+      .to(lines.slice(2), { autoAlpha: 1, y: 0, duration: .55, stagger: .16, ease: "power2.out" }, "text+=2.2")
+      // hoa cỏ ở các góc nở ra lần lượt
+      .to(flora, { autoAlpha: 1, scale: 1, duration: 1.1, stagger: .2, ease: "power2.out" }, "text+=0.4");
     await flip.then();
     envelope.remove();
     mono.remove();

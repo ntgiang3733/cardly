@@ -308,99 +308,81 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .seal__mono { font-family: var(--cute); font-size: calc(var(--ew) * .065); line-height: 1; translate: 0 -6%; text-shadow: 0 2px 0 rgba(90, 10, 25, .45); }
 
 /* =========================================================
-   CẢNH 3 — THIỆP (trang giấy vở)
+   CẢNH 3 — THIỆP (thư viết tay xưa: giấy ngả nâu, hoa cỏ màu nước)
    ========================================================= */
 .card-slot { width: var(--cw); aspect-ratio: 1 / 1.45; pointer-events: none; }
 .card {
   position: relative; width: 100%; aspect-ratio: 1 / 1.45;
   --cu: calc(var(--ew) * .88 / 100); /* 1% bề rộng thiệp khi nằm trong phong bì */
-  --line: calc(7.4 * var(--cu));
-  border-radius: calc(3 * var(--cu));
+  --ink-brown: #8a6450;
+  --title-brown: #9a7360;
+  --rose: #b4697a;
+  border-radius: calc(1.4 * var(--cu));
   background:
-    /* lề đỏ hồng của vở */
-    linear-gradient(90deg, transparent calc(8 * var(--cu)), rgba(240, 111, 154, .45) calc(8 * var(--cu)) calc(8.4 * var(--cu)), transparent calc(8.4 * var(--cu))),
-    /* dòng kẻ xanh */
-    repeating-linear-gradient(180deg, transparent 0 calc(var(--line) - 1px), rgba(130, 180, 235, .32) calc(var(--line) - 1px) var(--line)),
-    var(--paper);
-  background-position: 0 0, 0 calc(4 * var(--cu)), 0 0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 16px 36px rgba(168, 51, 95, .28);
-  color: var(--ink);
+    /* vết ố nhẹ kiểu giấy cũ */
+    radial-gradient(ellipse 30% 22% at 82% 18%, rgba(190, 140, 80, .10), transparent 70%),
+    radial-gradient(ellipse 26% 18% at 14% 78%, rgba(190, 140, 80, .09), transparent 70%),
+    /* giữa sáng, mép sạm màu */
+    radial-gradient(ellipse 75% 70% at 50% 48%, #f7ecd8 0%, #f1e2c6 55%, #e6d0aa 100%);
+  box-shadow:
+    inset 0 0 calc(5 * var(--cu)) rgba(150, 100, 50, .28),
+    inset 0 0 0 1px rgba(150, 110, 70, .25),
+    0 1px 2px rgba(0, 0, 0, .1), 0 16px 36px rgba(90, 55, 30, .3);
+  color: var(--ink-brown);
   pointer-events: auto;
 }
-.card-slot .card { --cu: calc(var(--cw) / 100); box-shadow: 0 2px 4px rgba(0, 0, 0, .08), 0 28px 56px rgba(168, 51, 95, .32); }
+.card-slot .card { --cu: calc(var(--cw) / 100); box-shadow: inset 0 0 calc(5 * var(--cu)) rgba(150, 100, 50, .28), inset 0 0 0 1px rgba(150, 110, 70, .25), 0 2px 4px rgba(0, 0, 0, .1), 0 28px 56px rgba(90, 55, 30, .35); }
 .card__inner { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
-
-/* băng keo washi giữ thiệp */
-.tape {
-  position: absolute; z-index: 5; top: calc(-2.4 * var(--cu));
-  width: calc(26 * var(--cu)); height: calc(7.5 * var(--cu));
-  opacity: .95; box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
-  -webkit-mask: linear-gradient(90deg, transparent, #000 4% 96%, transparent);
-          mask: linear-gradient(90deg, transparent, #000 4% 96%, transparent);
+.card__inner::before { /* khung chỉ mảnh bên trong */
+  content: ""; position: absolute; inset: calc(3.4 * var(--cu)); z-index: 1; pointer-events: none;
+  border: 1px solid rgba(154, 115, 96, .35); border-radius: calc(1 * var(--cu));
 }
-.tape--l { left: calc(-4 * var(--cu)); rotate: -28deg; background: var(--tape-pink); top: calc(2 * var(--cu)); }
-.tape--r { right: calc(-4 * var(--cu)); rotate: 30deg; background: var(--tape-mint); top: calc(2 * var(--cu)); }
 
-/* Logo đầu thiệp: chữ cái trong trái tim vẽ tay */
+/* Logo đầu thiệp: chữ cái thư pháp trong vòng tròn */
 .card__mono {
-  position: absolute; inset: 0; z-index: 3;
+  position: absolute; inset: 0; z-index: 4;
   display: grid; place-items: center; align-content: center;
 }
-.card__mono .mono-heart { position: absolute; left: 50%; top: 47%; width: calc(62 * var(--cu)); translate: -50% -50%; fill: var(--pink-l); stroke: var(--pink); stroke-width: 2.4; stroke-dasharray: 5 4; stroke-linecap: round; }
-.card__mono span { position: relative; font-family: var(--cute); font-size: calc(26 * var(--cu)); line-height: 1.2; color: var(--pink-d); text-shadow: calc(.8 * var(--cu)) calc(.8 * var(--cu)) 0 #fff; translate: 0 calc(-3 * var(--cu)); }
-.card__mono small { position: absolute; left: 0; right: 0; bottom: calc(18 * var(--cu)); text-align: center; font-family: var(--hand); font-size: calc(6 * var(--cu)); color: var(--pink-d); rotate: -3deg; }
+.card__mono .mono-ring { position: absolute; left: 50%; top: 46%; width: calc(50 * var(--cu)); translate: -50% -50%; fill: none; stroke: var(--title-brown); stroke-width: .9; opacity: .7; }
+.card__mono .mono-ring circle:last-child { stroke-dasharray: 1.2 2.6; }
+.card__mono span { position: relative; font-family: "Corinthia", cursive; font-weight: 700; font-size: calc(36 * var(--cu)); line-height: 1; color: var(--rose); translate: 0 calc(-4 * var(--cu)); }
+.card__mono small { position: absolute; left: 0; right: 0; bottom: calc(20 * var(--cu)); text-align: center; font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: calc(5.4 * var(--cu)); color: var(--title-brown); }
 
-/* hình vẽ tay quanh thiệp */
-.doodle { position: absolute; z-index: 2; pointer-events: none; overflow: visible; }
-.card__inner > .doodle { animation: bobble 3.4s ease-in-out infinite; }
-.dd-star1 { width: calc(9 * var(--cu)); height: calc(9 * var(--cu)); top: calc(11 * var(--cu)); right: calc(9 * var(--cu)); --rot: 12deg; }
-.dd-star2 { width: calc(5.5 * var(--cu)); height: calc(5.5 * var(--cu)); top: calc(20 * var(--cu)); right: calc(5 * var(--cu)); --rot: -10deg; animation-delay: -1.2s !important; }
-.dd-heart { width: calc(8 * var(--cu)); height: calc(8 * var(--cu)); top: calc(46 * var(--cu)); left: calc(3.5 * var(--cu)); --rot: -14deg; animation-delay: -.6s !important; }
-.dd-flower { width: calc(10 * var(--cu)); height: calc(10 * var(--cu)); bottom: calc(6 * var(--cu)); right: calc(5 * var(--cu)); --rot: 8deg; animation-delay: -2s !important; }
-.dd-spark { width: calc(6 * var(--cu)); height: calc(6 * var(--cu)); top: calc(70 * var(--cu)); right: calc(4.5 * var(--cu)); --rot: 0deg; animation-delay: -1.6s !important; }
-.dd-pencil { width: calc(20 * var(--cu)); height: calc(7 * var(--cu)); bottom: calc(7 * var(--cu)); left: calc(6 * var(--cu)); --rot: -18deg; animation-delay: -.3s !important; }
-/* dùng rotate/translate riêng (không dùng transform) để cộng dồn với hiệu ứng "nảy" của GSAP */
-@keyframes bobble { 0%, 100% { rotate: var(--rot, 0deg); translate: 0 0; } 50% { rotate: calc(var(--rot, 0deg) * -1); translate: 0 calc(-.8 * var(--cu)); } }
+/* hoa cỏ màu nước ở các góc */
+.flora { position: absolute; z-index: 2; pointer-events: none; height: auto; max-width: none; animation: sway-flower 5s ease-in-out infinite; }
+.fl-cosmos { width: calc(21 * var(--cu)); top: calc(-1 * var(--cu)); left: calc(-1 * var(--cu)); --rot: -6deg; transform-origin: 50% 50%; }
+.fl-lavender { width: calc(11 * var(--cu)); top: calc(-1 * var(--cu)); right: calc(1 * var(--cu)); --rot: 8deg; transform-origin: 50% 50%; animation-delay: -1.5s; }
+.fl-chamomile { width: calc(29 * var(--cu)); bottom: calc(-17 * var(--cu)); left: calc(-6 * var(--cu)); --rot: 16deg; transform-origin: 40% 100%; animation-delay: -3s; }
+.fl-lace { width: calc(28 * var(--cu)); bottom: calc(-17 * var(--cu)); right: calc(-6 * var(--cu)); --rot: -14deg; transform-origin: 60% 100%; animation-delay: -.8s; }
+/* dùng rotate riêng (không dùng transform) để cộng dồn với hiệu ứng hiện ra của GSAP */
+@keyframes sway-flower { 0%, 100% { rotate: var(--rot); } 50% { rotate: calc(var(--rot) + 3deg); } }
 
 .card__content {
-  position: absolute; inset: calc(10 * var(--cu)) calc(9 * var(--cu)) calc(9 * var(--cu)) calc(11 * var(--cu)); z-index: 2;
+  position: absolute; inset: calc(19 * var(--cu)) calc(10 * var(--cu)) calc(19 * var(--cu)); z-index: 3;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; gap: calc(2 * var(--cu));
+  text-align: center; gap: calc(1.4 * var(--cu));
 }
-.c-school { font-family: var(--hand); font-size: calc(4.8 * var(--cu)); color: var(--pink-d); letter-spacing: .02em; }
-.c-invite { font-family: var(--hand); font-size: calc(5.6 * var(--cu)); color: var(--ink); }
-.c-invite strong { font-family: var(--round); font-weight: 700; color: var(--berry); }
 .c-title {
-  font-family: var(--round); font-weight: 800; font-size: calc(12 * var(--cu)); line-height: 1.05;
-  color: var(--berry); margin-top: calc(1 * var(--cu)); rotate: -2deg;
+  font-family: "Playfair Display", serif; font-weight: 800; font-size: calc(9.6 * var(--cu)); line-height: 1.1;
+  letter-spacing: -.01em; color: var(--title-brown);
 }
-/* vệt bút highlight phía sau tiêu đề */
-.c-title span {
-  padding: 0 calc(2 * var(--cu));
-  background: linear-gradient(transparent 52%, rgba(255, 224, 138, .9) 52% 86%, transparent 86%);
-  border-radius: calc(1 * var(--cu));
-}
-.c-sub { font-family: var(--script); font-weight: 700; font-size: calc(7.6 * var(--cu)); color: var(--pink-d); line-height: 1.1; margin-top: calc(-1 * var(--cu)); }
-.c-namewrap { position: relative; }
+.c-sub { white-space: nowrap; font-family: "Corinthia", cursive; font-weight: 700; font-size: calc(13.5 * var(--cu)); line-height: .95; color: #a77d66; margin-top: calc(-1 * var(--cu)); }
 .c-name {
-  font-family: var(--cute); font-size: calc(15 * var(--cu)); line-height: 1.5; color: var(--pink);
-  padding: 0 calc(4 * var(--cu));
-  text-shadow: calc(.6 * var(--cu)) calc(.6 * var(--cu)) 0 #fff, calc(1.2 * var(--cu)) calc(1.2 * var(--cu)) 0 var(--pink-l);
+  font-family: "Corinthia", cursive; font-weight: 700; font-size: calc(22 * var(--cu)); line-height: 1.05; color: var(--rose);
+  padding: 0 calc(5 * var(--cu)); margin: calc(-2 * var(--cu)) 0 calc(-1 * var(--cu));
 }
-.dd-cap { width: calc(12 * var(--cu)); height: calc(10 * var(--cu)); top: calc(-1 * var(--cu)); left: calc(-2 * var(--cu)); rotate: -20deg; z-index: 3; }
-/* ngày: sticker dán lệch */
-.c-when {
-  display: flex; flex-direction: column; align-items: center; gap: calc(.2 * var(--cu));
-  padding: calc(2 * var(--cu)) calc(6 * var(--cu)) calc(1.6 * var(--cu));
-  background: var(--pink-l); border: calc(.5 * var(--cu)) dashed var(--pink);
-  border-radius: calc(4 * var(--cu));
-  rotate: 2.5deg;
-  box-shadow: 0 calc(.8 * var(--cu)) 0 rgba(217, 74, 123, .18);
+.c-invite { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: calc(5.6 * var(--cu)); color: var(--ink-brown); }
+.c-invite strong { font-family: "Playfair Display", serif; font-weight: 700; font-size: .92em; color: var(--title-brown); }
+/* ngày: dòng chữ thanh mảnh, hai bên có nét kẻ trang trí */
+.c-when { display: flex; flex-direction: column; align-items: center; gap: calc(.4 * var(--cu)); margin-top: calc(1.4 * var(--cu)); }
+.c-weekday { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: calc(5.2 * var(--cu)); color: #a98a77; line-height: 1; }
+.c-date {
+  display: flex; align-items: center; gap: calc(3 * var(--cu));
+  font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: calc(9 * var(--cu)); line-height: 1.1; letter-spacing: .06em; color: var(--title-brown);
 }
-.c-weekday { font-family: var(--hand); font-size: calc(5 * var(--cu)); color: var(--pink-d); line-height: 1; }
-.c-date { font-family: var(--round); font-weight: 800; font-size: calc(9 * var(--cu)); line-height: 1.05; color: var(--berry); letter-spacing: .02em; }
-.c-place { font-family: var(--sans); font-weight: 700; font-size: calc(4 * var(--cu)); color: var(--ink-2); margin-top: calc(1 * var(--cu)); }
-.c-tail { font-family: var(--hand); font-size: calc(5.6 * var(--cu)); color: var(--ink); }
+.c-date::before, .c-date::after { content: ""; width: calc(8 * var(--cu)); height: 1px; background: rgba(154, 115, 96, .5); }
+.c-place { font-family: "Playfair Display", serif; font-weight: 700; font-size: calc(3.9 * var(--cu)); color: var(--ink-brown); margin-top: calc(1 * var(--cu)); }
+.c-tail { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: calc(5.4 * var(--cu)); color: #a98a77; }
 
 .scroll-hint {
   position: absolute; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); translate: -50% 0;
@@ -608,5 +590,5 @@ button, input, select, textarea { font: inherit; color: inherit; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .petal, .sunbeams, .open-btn__seal, .open-btn__seal::before, .gate-stage__pill, .doodle, .card__inner > .doodle { animation: none !important; }
+  .petal, .sunbeams, .open-btn__seal, .open-btn__seal::before, .gate-stage__pill, .flora { animation: none !important; }
 }

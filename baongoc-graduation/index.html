@@ -18,19 +18,14 @@
   <link rel="preload" as="image" href="assets/gate-open.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Pacifico&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Corinthia:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Pacifico&family=Patrick+Hand&family=Playfair+Display:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="is-locked">
   <!-- Hình vẽ tay dùng lại nhiều chỗ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="d-star" viewBox="0 0 40 40"><path d="M20 3l4.6 10.6 11.4 1-8.7 7.6 2.7 11.3L20 27.6 10 33.5l2.7-11.3L4 14.6l11.4-1z" fill="#ffe08a" stroke="#e7a93b" stroke-width="2" stroke-linejoin="round"/></symbol>
-      <symbol id="d-heart" viewBox="0 0 40 40"><path d="M20 34S5 25 5 14.5C5 9 9 5.5 13.5 5.5c3 0 5.3 1.7 6.5 4 1.2-2.3 3.5-4 6.5-4C31 5.5 35 9 35 14.5 35 25 20 34 20 34z" fill="#ff9bbb" stroke="#e0507f" stroke-width="2" stroke-linejoin="round"/></symbol>
       <symbol id="d-cap" viewBox="0 0 48 40"><path d="M24 6 3 15l21 9 21-9z" fill="#5a3d4c" stroke="#3b2632" stroke-width="2" stroke-linejoin="round"/><path d="M11 19v8c0 3 6 6 13 6s13-3 13-6v-8l-13 5.5z" fill="#7a5468" stroke="#3b2632" stroke-width="2" stroke-linejoin="round"/><path d="M43 16v11" stroke="#f06f9a" stroke-width="2.5" stroke-linecap="round"/><circle cx="43" cy="29" r="3" fill="#f06f9a"/></symbol>
-      <symbol id="d-flower" viewBox="0 0 40 40"><g fill="#cdb6f2" stroke="#9a7fd1" stroke-width="1.6"><circle cx="20" cy="9" r="6.5"/><circle cx="30.5" cy="17" r="6.5"/><circle cx="26.5" cy="29.5" r="6.5"/><circle cx="13.5" cy="29.5" r="6.5"/><circle cx="9.5" cy="17" r="6.5"/></g><circle cx="20" cy="20" r="5.5" fill="#ffe08a" stroke="#e7a93b" stroke-width="1.6"/></symbol>
-      <symbol id="d-spark" viewBox="0 0 40 40"><path d="M20 2c1.5 10 4 12.5 16 18-12 5.5-14.5 8-16 18-1.5-10-4-12.5-16-18 12-5.5 14.5-8 16-18z" fill="#fff" stroke="#f06f9a" stroke-width="2" stroke-linejoin="round"/></symbol>
-      <symbol id="d-pencil" viewBox="0 0 60 20"><rect x="8" y="4" width="40" height="12" rx="2" fill="#ffd35c" stroke="#5a3d4c" stroke-width="1.8"/><rect x="44" y="4" width="8" height="12" rx="2" fill="#ff9bbb" stroke="#5a3d4c" stroke-width="1.8"/><path d="M8 4 1 10l7 6z" fill="#f6d7b0" stroke="#5a3d4c" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 8.3 1 10l2.5 1.7z" fill="#5a3d4c"/></symbol>
     </defs>
   </svg>
 
@@ -106,36 +101,29 @@
 
       <!-- Tấm thiệp: ban đầu nằm trong phong bì, sau đó được chuyển ra cardSlot -->
       <article class="card" id="card">
-        <i class="tape tape--l" aria-hidden="true"></i>
-        <i class="tape tape--r" aria-hidden="true"></i>
         <div class="card__inner">
           <div class="card__mono" id="cardMono" aria-hidden="true">
-            <svg class="mono-heart" viewBox="0 0 100 92"><path d="M50 86S6 60 6 30C6 15 17 6 30 6c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 9 24 24 0 30-44 56-44 56z"/></svg>
+            <svg class="mono-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="49"/></svg>
             <span data-bind="monogram">N</span>
             <small>mở thiệp nè ♡</small>
           </div>
 
-          <!-- hình vẽ tay quanh thiệp -->
-          <svg class="doodle dd-star1"><use href="#d-star"/></svg>
-          <svg class="doodle dd-star2"><use href="#d-star"/></svg>
-          <svg class="doodle dd-heart"><use href="#d-heart"/></svg>
-          <svg class="doodle dd-flower"><use href="#d-flower"/></svg>
-          <svg class="doodle dd-spark"><use href="#d-spark"/></svg>
-          <svg class="doodle dd-pencil"><use href="#d-pencil"/></svg>
+          <!-- hoa cỏ màu nước quanh thiệp -->
+          <img class="flora fl-cosmos" src="assets/flower-cosmos.webp" alt="" aria-hidden="true" />
+          <img class="flora fl-lavender" src="assets/flower-lavender.webp" alt="" aria-hidden="true" />
+          <img class="flora fl-chamomile" src="assets/flower-chamomile.webp" alt="" aria-hidden="true" />
+          <img class="flora fl-lace" src="assets/flower-lace.webp" alt="" aria-hidden="true" />
 
           <div class="card__content" id="cardContent">
             <h1 class="c-line c-title"><span>Lễ Tốt Nghiệp</span></h1>
             <p class="c-line c-sub write">Graduation Day</p>
-            <div class="c-namewrap">
-              <svg class="doodle dd-cap"><use href="#d-cap"/></svg>
-              <p class="c-name write" data-bind="fullName"></p>
-            </div>
+            <p class="c-name write" data-bind="fullName"></p>
             <p class="c-line c-invite" id="cInvite"></p>
             <div class="c-line c-when">
               <span class="c-weekday" id="cWeekday"></span>
               <span class="c-date" id="cDate"></span>
             </div>
-            <p class="c-line c-place"><span aria-hidden="true">📍</span> <span data-bind="place"></span></p>
+            <p class="c-line c-place" data-bind="place"></p>
             <p class="c-line c-tail" data-bind="invitationTail"></p>
           </div>
         </div>

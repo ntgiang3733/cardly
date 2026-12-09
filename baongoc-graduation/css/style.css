@@ -21,6 +21,7 @@
   --script: "Dancing Script", cursive;
   --hand: "Patrick Hand", "Quicksand", cursive;
   --sans: "Quicksand", system-ui, sans-serif;
+  --font-num: "Cormorant Garamond";
 
   /* Kích thước phong bì & thiệp */
   --ew: min(86vw, 440px);
@@ -367,8 +368,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   text-align: center; gap: calc(1.4 * var(--cu));
 }
 .c-title {
-  font-family: "Playfair Display", serif; font-weight: 800; font-size: calc(9.6 * var(--cu)); line-height: 1.1;
-  letter-spacing: -.01em; color: var(--title-brown);
+  font-family: "Cormorant SC", var(--font-num), "Playfair Display", serif; font-weight: 500; font-size: calc(7.6 * var(--cu)); line-height: 1.25;
+  text-transform: uppercase; letter-spacing: .15em; padding-left: .15em; /* bù khoảng giãn chữ cuối dòng để căn giữa */
+  translate: 0 calc(-3 * var(--cu)); /* nhích lên cao hơn một chút */
+  white-space: nowrap; color: var(--title-brown);
 }
 .c-sub { white-space: nowrap; font-family: "Corinthia", cursive; font-weight: 700; font-size: calc(13.5 * var(--cu)); line-height: .95; color: #a77d66; margin-top: calc(-1 * var(--cu)); }
 .c-name {

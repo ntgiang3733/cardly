@@ -2,10 +2,9 @@
  * Nhận "Xác nhận tham dự" và "Lưu bút" từ thiệp tốt nghiệp, ghi vào Google Sheet này.
  * Cài đặt: xem google-sheet/README.md.
  *
- * Sheet "Phản hồi": mỗi khách (mỗi điện thoại/trình duyệt) 1 dòng.
- *   - Form "Xác nhận tham dự" cập nhật: Tham dự, Số người.
- *   - Form "Lưu bút" cập nhật: Lời chúc.
- *   Gửi lại thì cập nhật đúng dòng cũ, chỉ ghi đè phần form đó gửi lên.
+ * Sheet "Phản hồi": mỗi khách (mỗi điện thoại/trình duyệt) 1 dòng: Tham dự, Số người, Lời chúc…
+ *   Gửi lại (sửa xác nhận) thì cập nhật đúng dòng cũ.
+ *   (vẫn nhận type "attend"/"wish" để chỉ cập nhật một phần, nếu sau này tách form)
  * Sheet "Thống kê": tổng số người sẽ đến, ai chưa xác nhận… tự tính bằng công thức.
  * Cột "Hiện lời chúc": đổi thành "Không" để ẩn một lời chúc khỏi trang thiệp.
  */

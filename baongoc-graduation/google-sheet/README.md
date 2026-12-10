@@ -1,4 +1,4 @@
-# Gom "Xác nhận tham dự" và "Lưu bút" về Google Sheet
+# Gom "Xác nhận tham dự & lưu bút" về Google Sheet
 
 ## Cài đặt (khoảng 5 phút, làm 1 lần)
 
@@ -25,14 +25,12 @@ Tab **Phản hồi**, mỗi khách (mỗi điện thoại) 1 dòng:
 
 `Thời gian | Họ và tên | Mối quan hệ | Tham dự | Số người | Lời chúc | Hiện lời chúc | Tên trên link mời | Số lần gửi | Mã thiết bị`
 
-- Form **Xác nhận tham dự** ghi cột *Tham dự* (Có/Không) và *Số người* (tính cả khách).
-- Form **Lưu bút** ghi cột *Lời chúc*. Gửi lưu bút không làm mất xác nhận đã gửi trước đó, và ngược lại.
-- Khách gửi lại (đổi ý, sửa số người) thì cập nhật đúng dòng cũ; *Số lần gửi* tăng lên.
-- *Tham dự* để trống = khách mới gửi lưu bút, chưa xác nhận.
+- Form **Xác nhận tham dự** (gộp cả lưu bút) ghi: *Tham dự* (Có/Không), *Số người* (tính cả khách), *Lời chúc* (không bắt buộc).
+- Khách bấm **Sửa lại xác nhận** rồi gửi lại (đổi ý, sửa số người, sửa lời chúc) thì cập nhật đúng dòng cũ; *Số lần gửi* tăng lên.
 - *Tên trên link mời* = tên trong link `?to=…` bạn gửi cho khách — để đối chiếu ai đã/chưa trả lời.
 - Muốn ẩn một lời chúc khỏi trang thiệp: đổi ô **Hiện lời chúc** của dòng đó thành `Không`.
 
-Tab **Thống kê** tự tính: tổng số người sẽ đến, số khách đến / không đến / chưa xác nhận, số lời chúc,
+Tab **Thống kê** tự tính: tổng số người sẽ đến, số khách đến / không đến, số lời chúc,
 và số người đến theo nhóm (Thầy cô, Gia đình, Bạn bè, Khác).
 
 ## Khi sửa `Code.gs`

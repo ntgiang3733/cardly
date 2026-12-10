@@ -260,15 +260,16 @@
     gsap.to(yardImg, { scale: 1.08, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: true } });
   }
 
-  /* ---------------- Xác nhận tham dự & lưu bút ---------------- */
-  const form = $("#rsvpForm");
-  const msg = $("#rsvpMsg");
-  const submit = $("#rsvpSubmit");
+  /* ---------------- Xác nhận tham dự & lưu bút → Google Sheet ---------------- */
   const endpoint = cfg.rsvp?.endpoint;
-  const LS = "grad-ngoc-wishes";
+  const LS_WISHES = "grad-ngoc-wishes";
+  const LS_ATTEND = "grad-ngoc-attend";
+  const invitedAs = new URLSearchParams(location.search).get("to") || "";
+  const readLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 
-  $("#relationSel").innerHTML = cfg.rsvp.relations.map((r) => `<option>${esc(r)}</option>`).join("");
-  if (guest !== cfg.defaultGuest) form.name.value = guest;
+  $$(".relation-sel").forEach((sel) => {
+    sel.innerHTML = cfg.rsvp.relations.map((r) => `<option>${esc(r)}</option>`).join("");
+  });
 
   const deviceId = () => {
     let id = localStorage.getItem("grad-device");
@@ -279,31 +280,9 @@
     return id;
   };
 
-  function renderWishes(list) {
-    const box = $("#wishes");
-    box.innerHTML = list.filter((w) => w.wish).slice(0, 50).map((w) =>
-      `<article class="wish"><p>“${esc(w.wish)}”</p><footer><b>${esc(w.name)}</b>${w.relation ? ` · ${esc(w.relation)}` : ""}</footer></article>`).join("");
-  }
-  const localWishes = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
-
-  async function loadWishes() {
-    let list = localWishes();
-    if (endpoint) {
-      try {
-        const res = await fetch(`${endpoint}?action=wishes`);
-        const data = await res.json();
-        if (data.ok && Array.isArray(data.wishes)) {
-          const mine = new Set(data.wishes.map((w) => w.name + "|" + w.wish));
-          list = [...list.filter((w) => !mine.has(w.name + "|" + w.wish)), ...data.wishes];
-        }
-      } catch { /* giữ danh sách trên máy */ }
-    }
-    renderWishes(list);
-  }
-  loadWishes();
-
   // Gửi dạng text/plain để tránh preflight CORS (Apps Script không trả lời OPTIONS)
   async function send(payload) {
+    if (!endpoint) return; // chưa cấu hình Google Sheet → chỉ lưu trên máy khách
     const opts = { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "text/plain;charset=utf-8" } };
     try {
       const res = await fetch(endpoint, opts);
@@ -316,35 +295,155 @@
     }
   }
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  /** Điền sẵn tên & mối quan hệ (từ link mời hoặc lần gửi trước) cho cả 2 form. */
+  function prefill(form) {
+    const prev = readLS(LS_ATTEND, null);
+    if (!form.name.value) form.name.value = prev?.name || (guest !== cfg.defaultGuest ? guest : "");
+    if (prev?.relation) form.relation.value = prev.relation;
+  }
+
+  function requireName(form, msg) {
     const name = form.name.value.trim();
     form.name.closest(".field").classList.toggle("is-invalid", !name);
-    if (!name) { msg.className = "form__msg is-error"; msg.textContent = "Ơ, bạn quên ghi tên rồi nè 🥺"; form.name.focus(); return; }
+    if (!name) {
+      msg.className = "form__msg is-error";
+      msg.textContent = "Bạn quên ghi tên rồi nè";
+      form.name.focus();
+    }
+    return name;
+  }
 
+  /* ----- Xác nhận tham dự ----- */
+  const aForm = $("#attendForm");
+  const aMsg = $("#attendMsg");
+  const aSubmit = $("#attendSubmit");
+  const aDone = $("#attendDone");
+  const guestsField = $("#guestsField");
+  const guestsOut = $("#guestsOut");
+  const MAX_GUESTS = 10;
+
+  function setGuests(n) {
+    n = Math.min(MAX_GUESTS, Math.max(1, n | 0));
+    aForm.guests.value = n;
+    guestsOut.textContent = n;
+    $$("[data-step]", guestsField).forEach((b) => { b.disabled = (+b.dataset.step < 0 && n <= 1) || (+b.dataset.step > 0 && n >= MAX_GUESTS); });
+  }
+  $$("[data-step]", guestsField).forEach((b) =>
+    b.addEventListener("click", () => setGuests(+aForm.guests.value + +b.dataset.step)));
+  const syncGuests = () => { guestsField.hidden = aForm.attend.value !== "yes"; };
+  aForm.addEventListener("change", syncGuests);
+
+  function showAttendDone(r) {
+    $("#attendDoneTitle").textContent = `Cảm ơn ${r.name} nha!`;
+    $("#attendDoneText").textContent = r.attend === "yes"
+      ? `Mình đã ghi nhận: ${r.guests > 1 ? `${r.guests} người` : "bạn"} sẽ đến chung vui. Hẹn gặp ở trường nhé ♡`
+      : "Mình đã ghi nhận bạn không đến được. Tiếc ghê, nhưng cảm ơn bạn đã báo nha ♡";
+    aForm.hidden = true;
+    aDone.hidden = false;
+  }
+
+  $("#attendEdit").addEventListener("click", () => {
+    aDone.hidden = true;
+    aForm.hidden = false;
+    aMsg.textContent = "";
+    aForm.name.focus();
+  });
+
+  (function initAttend() {
+    const prev = readLS(LS_ATTEND, null);
+    prefill(aForm);
+    if (prev) {
+      aForm.attend.value = prev.attend;
+      setGuests(prev.guests || 1);
+      if (prev.confirmed) showAttendDone(prev);
+    } else {
+      setGuests(1);
+    }
+    syncGuests();
+  })();
+
+  aForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = requireName(aForm, aMsg);
+    if (!name) return;
+    const attend = aForm.attend.value;
     const r = {
+      type: "attend",
       name,
-      relation: form.relation.value,
-      attend: form.attend.value,
-      wish: form.wish.value.trim(),
-      invitedAs: new URLSearchParams(location.search).get("to") || "",
+      relation: aForm.relation.value,
+      attend,
+      guests: attend === "yes" ? +aForm.guests.value : 0,
+      invitedAs,
       deviceId: deviceId(),
     };
-    submit.disabled = true;
-    msg.className = "form__msg";
-    msg.textContent = "Đang gửi nè… ✈️";
+    aSubmit.disabled = true;
+    aMsg.className = "form__msg";
+    aMsg.textContent = "Đang gửi…";
     try {
-      if (endpoint) await send(r);
-      const list = localWishes().filter((w) => w.deviceId !== r.deviceId);
+      await send(r);
+      localStorage.setItem(LS_ATTEND, JSON.stringify({ ...r, confirmed: true }));
+      aMsg.textContent = "";
+      showAttendDone(r);
+      if (!gForm.name.value) gForm.name.value = name;
+    } catch {
+      aMsg.className = "form__msg is-error";
+      aMsg.textContent = "Gửi chưa được, bạn thử lại sau chút nha";
+    } finally {
+      aSubmit.disabled = false;
+    }
+  });
+
+  /* ----- Lưu bút ----- */
+  const gForm = $("#rsvpForm");
+  const gMsg = $("#rsvpMsg");
+  const gSubmit = $("#rsvpSubmit");
+  prefill(gForm);
+
+  function renderWishes(list) {
+    $("#wishes").innerHTML = list.filter((w) => w.wish).slice(0, 50).map((w) =>
+      `<article class="wish"><p>“${esc(w.wish)}”</p><footer><b>${esc(w.name)}</b>${w.relation ? ` · ${esc(w.relation)}` : ""}</footer></article>`).join("");
+  }
+
+  async function loadWishes() {
+    let list = readLS(LS_WISHES, []);
+    if (endpoint) {
+      try {
+        const res = await fetch(`${endpoint}?action=wishes`);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.wishes)) {
+          const seen = new Set(data.wishes.map((w) => w.name + "|" + w.wish));
+          list = [...list.filter((w) => !seen.has(w.name + "|" + w.wish)), ...data.wishes];
+        }
+      } catch { /* giữ danh sách trên máy */ }
+    }
+    renderWishes(list);
+  }
+  loadWishes();
+
+  gForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = requireName(gForm, gMsg);
+    if (!name) return;
+    const wish = gForm.wish.value.trim();
+    gForm.wish.closest(".field").classList.toggle("is-invalid", !wish);
+    if (!wish) { gMsg.className = "form__msg is-error"; gMsg.textContent = "Viết vài dòng cho mình đã nha"; gForm.wish.focus(); return; }
+
+    const r = { type: "wish", name, relation: gForm.relation.value, wish, invitedAs, deviceId: deviceId() };
+    gSubmit.disabled = true;
+    gMsg.className = "form__msg";
+    gMsg.textContent = "Đang gửi…";
+    try {
+      await send(r);
+      const list = readLS(LS_WISHES, []).filter((w) => w.deviceId !== r.deviceId);
       list.unshift(r);
-      localStorage.setItem(LS, JSON.stringify(list.slice(0, 20)));
-      msg.textContent = r.attend === "yes" ? "Yay! Cảm ơn bạn, hẹn gặp ở trường nha 💕" : "Cảm ơn lời chúc xinh xắn của bạn nha 💕";
+      localStorage.setItem(LS_WISHES, JSON.stringify(list.slice(0, 20)));
+      gMsg.textContent = "Cảm ơn lời chúc xinh xắn của bạn nha ♡";
       loadWishes();
     } catch {
-      msg.className = "form__msg is-error";
-      msg.textContent = "Huhu gửi chưa được, bạn thử lại sau xíu nha 🥲";
+      gMsg.className = "form__msg is-error";
+      gMsg.textContent = "Gửi chưa được, bạn thử lại sau chút nha";
     } finally {
-      submit.disabled = false;
+      gSubmit.disabled = false;
     }
   });
 })();

@@ -51,10 +51,11 @@ window.GRAD_CONFIG = {
     mapEmbed: "",
   },
 
-  /** Xác nhận tham dự & lưu bút. endpoint: link Web app (…/exec) của Google Apps Script
-   *  — xem google-sheet/README.md. Để "" thì chỉ lưu trên máy khách. */
+  /** Xác nhận tham dự & lưu bút → Google Sheet.
+   *  endpoint: link Web app (…/exec) của Google Apps Script — cách tạo xem google-sheet/README.md.
+   *  Để "" thì khách vẫn gửi được nhưng chỉ lưu trên máy khách (bạn không nhận được). */
   rsvp: {
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbxa6vMniuf6EDgsBtCAlWKkRegM-4JROdinNMcjHkOnvATUIjUFAN8OofKaEfZUTNyh_Q/exec",
     relations: ["Thầy cô", "Gia đình", "Bạn bè", "Khác"],
   },
 

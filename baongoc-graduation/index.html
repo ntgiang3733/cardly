@@ -152,6 +152,44 @@
       </div>
     </section>
 
+    <section class="sec" id="attend">
+      <div class="paper reveal">
+        <h2 class="sec__title"><span class="script">Xác nhận tham dự</span><small>báo mình biết bạn có đến được không nha</small></h2>
+        <form class="form" id="attendForm" novalidate>
+          <label class="field">
+            <span>Họ và tên</span>
+            <input name="name" maxlength="60" autocomplete="name" required />
+          </label>
+          <label class="field">
+            <span>Bạn là</span>
+            <select name="relation" class="relation-sel"></select>
+          </label>
+          <fieldset class="field field--choice">
+            <legend>Bạn sẽ đến chứ?</legend>
+            <label><input type="radio" name="attend" value="yes" checked /> <span>Có chứ, mình sẽ đến!</span></label>
+            <label><input type="radio" name="attend" value="no" /> <span>Tiếc quá, mình bận mất rồi</span></label>
+          </fieldset>
+          <div class="field field--guests" id="guestsField">
+            <span id="guestsLabel">Số người tham dự (tính cả bạn)</span>
+            <div class="stepper" role="group" aria-labelledby="guestsLabel">
+              <button type="button" data-step="-1" aria-label="Bớt một người">−</button>
+              <output id="guestsOut" aria-live="polite">1</output>
+              <button type="button" data-step="1" aria-label="Thêm một người">+</button>
+            </div>
+            <input type="hidden" name="guests" value="1" />
+          </div>
+          <button class="btn btn--solid" type="submit" id="attendSubmit">Gửi xác nhận</button>
+          <p class="form__msg" id="attendMsg" role="status"></p>
+        </form>
+        <div class="attend-done" id="attendDone" hidden>
+          <p class="attend-done__mark" aria-hidden="true">✿</p>
+          <p class="attend-done__title" id="attendDoneTitle"></p>
+          <p class="attend-done__text" id="attendDoneText"></p>
+          <button class="btn" type="button" id="attendEdit">Sửa lại xác nhận</button>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="schedule">
       <div class="paper reveal">
         <h2 class="sec__title"><span class="script">Lịch trình</span><small>Programme</small></h2>
@@ -184,16 +222,11 @@
           </label>
           <label class="field">
             <span>Bạn là</span>
-            <select name="relation" id="relationSel"></select>
+            <select name="relation" class="relation-sel"></select>
           </label>
-          <fieldset class="field field--choice">
-            <legend>Bạn sẽ đến chứ?</legend>
-            <label><input type="radio" name="attend" value="yes" checked /> <span>Có chứ, mình đến! 🎉</span></label>
-            <label><input type="radio" name="attend" value="no" /> <span>Tiếc ghê, mình bận 🥲</span></label>
-          </fieldset>
           <label class="field">
             <span>Lời chúc / lưu bút</span>
-            <textarea name="wish" rows="4" maxlength="500" placeholder="Viết gì đó thật dễ thương nè…"></textarea>
+            <textarea name="wish" rows="4" maxlength="500" required placeholder="Viết gì đó thật dễ thương nè…"></textarea>
           </label>
           <button class="btn btn--solid" type="submit" id="rsvpSubmit">Gửi lưu bút 💌</button>
           <p class="form__msg" id="rsvpMsg" role="status"></p>

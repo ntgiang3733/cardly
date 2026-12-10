@@ -1,48 +1,69 @@
 /**
- * Nhận "Xác nhận tham dự & Lưu bút" từ thiệp tốt nghiệp và ghi vào Google Sheet này.
+ * Nhận "Xác nhận tham dự" và "Lưu bút" từ thiệp tốt nghiệp, ghi vào Google Sheet này.
  * Cài đặt: xem google-sheet/README.md.
  *
- * Sheet "Phản hồi": mỗi khách (mỗi điện thoại/trình duyệt) 1 dòng; gửi lại thì cập nhật dòng cũ.
- * Sheet "Thống kê": tổng phản hồi, số người tham dự… tự tính bằng công thức.
+ * Sheet "Phản hồi": mỗi khách (mỗi điện thoại/trình duyệt) 1 dòng.
+ *   - Form "Xác nhận tham dự" cập nhật: Tham dự, Số người.
+ *   - Form "Lưu bút" cập nhật: Lời chúc.
+ *   Gửi lại thì cập nhật đúng dòng cũ, chỉ ghi đè phần form đó gửi lên.
+ * Sheet "Thống kê": tổng số người sẽ đến, ai chưa xác nhận… tự tính bằng công thức.
  * Cột "Hiện lời chúc": đổi thành "Không" để ẩn một lời chúc khỏi trang thiệp.
  */
 
 const SHEET_DATA = "Phản hồi";
 const SHEET_STATS = "Thống kê";
-const HEADERS = ["Thời gian", "Họ và tên", "Mối quan hệ", "Tham dự", "Lời chúc", "Hiện lời chúc", "Tên trên link mời", "Số lần gửi", "Mã thiết bị"];
-const COL = Object.fromEntries(HEADERS.map((h, i) => [h, i + 1]));
+const STATS_VERSION = "2"; // tăng số này khi đổi bảng thống kê → tự vẽ lại
+const HEADERS = ["Thời gian", "Họ và tên", "Mối quan hệ", "Tham dự", "Số người", "Lời chúc", "Hiện lời chúc", "Tên trên link mời", "Số lần gửi", "Mã thiết bị"];
+const RELATIONS = ["Thầy cô", "Gia đình", "Bạn bè", "Khác"];
+const MAX_GUESTS = 20;
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const d = JSON.parse(e.postData.contents);
-    const sheet = setup_();
-    const row = [
-      new Date(),
-      clean_(d.name, 60),
-      clean_(d.relation, 30),
-      d.attend === "yes" ? "Có" : "Không",
-      clean_(d.wish, 500),
-      "Có",
-      clean_(d.invitedAs, 80),
-      1,
-      clean_(d.deviceId, 64),
-    ];
-    if (!row[1]) return json_({ ok: false, error: "missing name" });
+    const { sheet, col } = setup_();
 
+    const name = clean_(d.name, 60);
+    if (!name) return json_({ ok: false, error: "missing name" });
+    // bản thiệp cũ không gửi "type" và gửi cả tham dự lẫn lời chúc
+    const type = d.type === "attend" || d.type === "wish" ? d.type : "both";
+
+    const vals = {
+      "Thời gian": new Date(),
+      "Họ và tên": name,
+      "Mối quan hệ": clean_(d.relation, 30),
+      "Mã thiết bị": clean_(d.deviceId, 64),
+    };
+    const invitedAs = clean_(d.invitedAs, 80);
+    if (invitedAs) vals["Tên trên link mời"] = invitedAs;
+    if (type !== "wish") {
+      const yes = d.attend === "yes";
+      vals["Tham dự"] = yes ? "Có" : "Không";
+      vals["Số người"] = yes ? Math.min(MAX_GUESTS, Math.max(1, parseInt(d.guests, 10) || 1)) : 0;
+    }
+    if (type !== "attend") vals["Lời chúc"] = clean_(d.wish, 500);
+
+    const width = sheet.getLastColumn();
     const last = sheet.getLastRow();
     let at = -1;
-    if (row[8] && last > 1) {
-      const ids = sheet.getRange(2, COL["Mã thiết bị"], last - 1, 1).getValues();
-      const i = ids.findIndex((r) => r[0] === row[8]);
+    if (vals["Mã thiết bị"] && last > 1) {
+      const ids = sheet.getRange(2, col["Mã thiết bị"], last - 1, 1).getValues();
+      const i = ids.findIndex((r) => r[0] === vals["Mã thiết bị"]);
       if (i >= 0) at = i + 2;
     }
+
     if (at > 0) {
-      row[5] = sheet.getRange(at, COL["Hiện lời chúc"]).getValue() || "Có"; // giữ lựa chọn ẩn/hiện của chủ thiệp
-      row[7] = (Number(sheet.getRange(at, COL["Số lần gửi"]).getValue()) || 1) + 1;
-      sheet.getRange(at, 1, 1, row.length).setValues([row]);
+      const row = sheet.getRange(at, 1, 1, width).getValues()[0];
+      Object.keys(vals).forEach((k) => { row[col[k] - 1] = vals[k]; });
+      row[col["Số lần gửi"] - 1] = (Number(row[col["Số lần gửi"] - 1]) || 1) + 1;
+      if (!row[col["Hiện lời chúc"] - 1]) row[col["Hiện lời chúc"] - 1] = "Có";
+      sheet.getRange(at, 1, 1, width).setValues([row]);
     } else {
+      const row = new Array(width).fill("");
+      Object.keys(vals).forEach((k) => { row[col[k] - 1] = vals[k]; });
+      row[col["Hiện lời chúc"] - 1] = "Có";
+      row[col["Số lần gửi"] - 1] = 1;
       sheet.appendRow(row);
     }
     return json_({ ok: true });
@@ -56,64 +77,104 @@ function doPost(e) {
 /** GET …/exec?action=wishes → danh sách lời chúc (mới nhất trước) để hiện trên thiệp.
  *  GET …/exec → kiểm tra đã triển khai đúng. */
 function doGet(e) {
-  const sheet = setup_();
+  const { sheet, col } = setup_();
   if (e && e.parameter && e.parameter.action === "wishes") {
     const last = sheet.getLastRow();
     if (last < 2) return json_({ ok: true, wishes: [] });
-    const rows = sheet.getRange(2, 1, last - 1, HEADERS.length).getValues();
+    const rows = sheet.getRange(2, 1, last - 1, sheet.getLastColumn()).getValues();
+    const v = (r, k) => r[col[k] - 1];
     const wishes = rows
-      .filter((r) => r[COL["Lời chúc"] - 1] && r[COL["Hiện lời chúc"] - 1] !== "Không")
-      .sort((a, b) => b[0] - a[0])
+      .filter((r) => v(r, "Lời chúc") && v(r, "Hiện lời chúc") !== "Không")
+      .sort((a, b) => v(b, "Thời gian") - v(a, "Thời gian"))
       .slice(0, 50)
-      .map((r) => ({ name: r[1], relation: r[2], wish: r[4] }));
+      .map((r) => ({ name: v(r, "Họ và tên"), relation: v(r, "Mối quan hệ"), wish: v(r, "Lời chúc") }));
     return json_({ ok: true, wishes });
   }
   return json_({ ok: true, message: "RSVP endpoint đang hoạt động" });
 }
 
+/** Tạo/cập nhật sheet; trả về sheet dữ liệu và vị trí cột theo tên tiêu đề. */
 function setup_() {
   const ss = SpreadsheetApp.getActive();
   let data = ss.getSheetByName(SHEET_DATA);
   if (!data) {
     data = ss.insertSheet(SHEET_DATA, 0);
-    data.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
-      .setFontWeight("bold").setBackground("#1d3470").setFontColor("#ffffff");
-    data.setFrozenRows(1);
-    data.getRange("A:A").setNumberFormat("dd/MM/yyyy HH:mm");
-    data.setColumnWidth(COL["Họ và tên"], 180);
-    data.setColumnWidth(COL["Lời chúc"], 360);
-    data.getRange("E:E").setWrap(true);
-    data.getRange("F2:F").setDataValidation(
-      SpreadsheetApp.newDataValidation().requireValueInList(["Có", "Không"], true).build());
     ss.getSheets().forEach((s) => { if (s.getName() !== SHEET_DATA && s.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(s); });
   }
-  if (!ss.getSheetByName(SHEET_STATS)) {
-    const st = ss.insertSheet(SHEET_STATS, 1);
-    const R = `'${SHEET_DATA}'!`;
-    st.getRange("A1").setValue("Thống kê khách mời").setFontWeight("bold").setFontSize(13);
-    st.getRange("A3:A8").setValues([
-      ["Tổng số phản hồi"],
-      ["Sẽ tham dự"],
-      ["Không tham dự"],
-      ["Số lời chúc"],
-      ["Thầy cô / Gia đình / Bạn bè tham dự"],
-      ["Cập nhật lần cuối"],
-    ]);
-    // setFormulas luôn hiểu dấu phẩy, kể cả Sheet để ngôn ngữ Việt Nam
-    st.getRange("B3:B8").setFormulas([
-      [`=COUNTA(${R}B2:B)`],
-      [`=COUNTIF(${R}D2:D,"Có")`],
-      [`=COUNTIF(${R}D2:D,"Không")`],
-      [`=COUNTIF(${R}E2:E,"?*")`],
-      [`=COUNTIFS(${R}C2:C,"Thầy cô",${R}D2:D,"Có")&" / "&COUNTIFS(${R}C2:C,"Gia đình",${R}D2:D,"Có")&" / "&COUNTIFS(${R}C2:C,"Bạn bè",${R}D2:D,"Có")`],
-      [`=IFERROR(MAX(${R}A2:A),"")`],
-    ]);
-    st.getRange("A4:B4").setFontWeight("bold").setBackground("#e6ecf7");
-    st.getRange("B8").setNumberFormat("dd/MM/yyyy HH:mm");
-    st.setColumnWidth(1, 280);
-    st.setColumnWidth(2, 140);
+
+  // Thêm cột còn thiếu vào cuối (sheet tạo từ bản cũ vẫn giữ nguyên dữ liệu)
+  const width = Math.max(data.getLastColumn(), 1);
+  const have = data.getRange(1, 1, 1, width).getValues()[0].map(String);
+  const missing = HEADERS.filter((h) => have.indexOf(h) < 0);
+  if (missing.length) {
+    const start = have.filter(Boolean).length ? data.getLastColumn() + 1 : 1;
+    data.getRange(1, start, 1, missing.length).setValues([missing]);
+    data.getRange(1, 1, 1, data.getLastColumn()).setFontWeight("bold").setBackground("#8f6146").setFontColor("#ffffff");
+    data.setFrozenRows(1);
   }
-  return data;
+  const headers = data.getRange(1, 1, 1, data.getLastColumn()).getValues()[0].map(String);
+  const col = {};
+  headers.forEach((h, i) => { if (h && !col[h]) col[h] = i + 1; });
+
+  if (missing.length) {
+    const letter = (k) => colLetter_(col[k]);
+    data.getRange(`${letter("Thời gian")}:${letter("Thời gian")}`).setNumberFormat("dd/MM/yyyy HH:mm");
+    data.setColumnWidth(col["Họ và tên"], 180);
+    data.setColumnWidth(col["Lời chúc"], 360);
+    data.getRange(`${letter("Lời chúc")}:${letter("Lời chúc")}`).setWrap(true);
+    data.getRange(`${letter("Hiện lời chúc")}2:${letter("Hiện lời chúc")}`).setDataValidation(
+      SpreadsheetApp.newDataValidation().requireValueInList(["Có", "Không"], true).build());
+  }
+
+  const props = PropertiesService.getScriptProperties();
+  if (!ss.getSheetByName(SHEET_STATS) || props.getProperty("statsVersion") !== STATS_VERSION) {
+    buildStats_(ss, col);
+    props.setProperty("statsVersion", STATS_VERSION);
+  }
+  return { sheet: data, col };
+}
+
+function buildStats_(ss, col) {
+  let st = ss.getSheetByName(SHEET_STATS);
+  if (st) st.clear(); else st = ss.insertSheet(SHEET_STATS, 1);
+
+  const R = (k) => `'${SHEET_DATA}'!${colLetter_(col[k])}2:${colLetter_(col[k])}`;
+  const NAME = R("Họ và tên"), ATT = R("Tham dự"), NUM = R("Số người"), WISH = R("Lời chúc"), REL = R("Mối quan hệ"), TIME = R("Thời gian");
+  // khách xác nhận "Có" mà ô Số người trống (dữ liệu từ bản cũ) được tính là 1 người
+  const people = (extra) => `SUMIFS(${NUM},${ATT},"Có"${extra})+COUNTIFS(${ATT},"Có",${NUM},""${extra})`;
+
+  const rows = [
+    ["Tổng số người sẽ đến", `=${people("")}`],
+    ["Số khách xác nhận sẽ đến", `=COUNTIF(${ATT},"Có")`],
+    ["Số khách không đến được", `=COUNTIF(${ATT},"Không")`],
+    ["Chưa xác nhận (mới gửi lưu bút)", `=COUNTIFS(${NAME},"?*",${ATT},"")`],
+    ["Tổng số phản hồi", `=COUNTIF(${NAME},"?*")`],
+    ["Số lời chúc", `=COUNTIF(${WISH},"?*")`],
+    ["Cập nhật lần cuối", `=IFERROR(MAX(${TIME}),"")`],
+  ];
+  st.getRange("A1").setValue("Thống kê khách mời").setFontWeight("bold").setFontSize(13);
+  st.getRange(3, 1, rows.length, 1).setValues(rows.map((r) => [r[0]]));
+  // setFormulas luôn hiểu dấu phẩy, kể cả Sheet để ngôn ngữ Việt Nam
+  st.getRange(3, 2, rows.length, 1).setFormulas(rows.map((r) => [r[1]]));
+  st.getRange("A3:B3").setFontWeight("bold").setBackground("#f3e3c4");
+  st.getRange(3 + rows.length - 1, 2).setNumberFormat("dd/MM/yyyy HH:mm");
+
+  const top = 3 + rows.length + 1;
+  st.getRange(top, 1, 1, 3).setValues([["Theo nhóm khách", "Số người sẽ đến", "Số khách không đến"]]).setFontWeight("bold");
+  st.getRange(top + 1, 1, RELATIONS.length, 1).setValues(RELATIONS.map((r) => [r]));
+  st.getRange(top + 1, 2, RELATIONS.length, 2).setFormulas(RELATIONS.map((r) => [
+    `=${people(`,${REL},"${r}"`)}`,
+    `=COUNTIFS(${ATT},"Không",${REL},"${r}")`,
+  ]));
+  st.setColumnWidth(1, 280);
+  st.setColumnWidth(2, 150);
+  st.setColumnWidth(3, 160);
+}
+
+function colLetter_(n) {
+  let s = "";
+  for (; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s;
+  return s;
 }
 
 /** Cắt độ dài, bỏ ký tự đầu =,+,-,@ để Sheet không hiểu nhầm thành công thức. */

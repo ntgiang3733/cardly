@@ -1,0 +1,115 @@
+/* ============================================================
+   NỀN TẢNG: biến màu/font, reset, khung thiệp, kiểu chữ dùng chung.
+   Đổi tông màu / font: sửa các biến trong :root.
+   ============================================================ */
+:root {
+  --ink: #232323;          /* tiêu đề */
+  --copy: #333;            /* chữ thường */
+  --muted: #555;           /* chữ phụ */
+  --faint: #777;
+  --rule: #ddd;            /* đường kẻ mảnh */
+  --paper: #fdfcfa;        /* nền thiệp */
+  --page: #efede8;         /* nền ngoài thiệp (màn hình rộng) */
+  --solid: #2b2925;        /* nút đặc */
+
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+
+  --card-width: 390px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: light only; -webkit-text-size-adjust: 100%; }
+html.is-locked { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--copy);
+  font: 300 14px/1.75 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Khung thiệp: rộng tối đa như màn hình điện thoại, căn giữa trên máy tính */
+.card {
+  position: relative;
+  isolation: isolate;
+  max-width: var(--card-width);
+  margin: 0 auto;
+  overflow: clip;
+  background: var(--paper);
+  box-shadow: 0 0 40px rgb(0 0 0 / 0.06);
+  container-type: inline-size;
+}
+
+.card p, .card h1, .card h2, .card h3 {
+  margin: 0;
+  white-space: pre-line;   /* "\n" trong config = xuống dòng */
+  overflow-wrap: anywhere;
+}
+.card :is(h1, h2, h3) { color: var(--ink); font-weight: 500; }
+
+/* ---------- Kiểu chữ dùng chung ---------- */
+.heading {
+  margin-bottom: 32px !important;
+  font: 400 38px/1.3 var(--font-script);
+}
+.script-signature { margin-top: 8px; font: 30px/1.5 var(--font-script); color: var(--ink); }
+.star { display: inline-block; vertical-align: middle; }
+.hint { color: var(--muted); font-size: 13px; }
+
+/* Nút gạch chân nhẹ (Liên hệ, Sao chép, Google Maps...) */
+.link-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: #2e2e2e;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.link-action svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+/* Nút đặc màu đậm (RSVP, gửi form) */
+.btn-solid {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--solid);
+  background: var(--solid);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-solid:hover { background: #403d37; }
+.btn-solid:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Hiện dần khi cuộn tới (widgets.js thêm .is-visible) ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translate(var(--dx, 0), var(--dy, 18px));
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.3, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+[data-reveal="down"] { --dy: -20px; }
+[data-reveal="left"] { --dx: -24px; --dy: 0; }
+[data-reveal="right"] { --dx: 24px; --dy: 0; }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}

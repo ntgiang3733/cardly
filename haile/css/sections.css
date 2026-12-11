@@ -1,0 +1,346 @@
+/* ============================================================
+   CÁC PHẦN CỦA THIỆP — theo đúng thứ tự trong index.html.
+   ============================================================ */
+
+/* Khoảng đệm chung */
+.section { padding: 55px 32px; text-align: center; }
+
+/* Phần có đường kẻ mảnh phía trên */
+.ruled { position: relative; padding: 48px 24px 60px; text-align: center; }
+.ruled::before {
+  content: "";
+  position: absolute;
+  inset: 0 32px auto;
+  border-top: 0.5px solid var(--rule);
+}
+.ruled .heading { margin-bottom: 16px !important; font-size: 34px; line-height: 61px; }
+
+/* ---------------- 1. Bìa ---------------- */
+.cover { position: relative; isolation: isolate; padding: 106px 0 44px; text-align: center; }
+.cover__pond, .cover__ornament { position: absolute; left: 0; width: 100%; pointer-events: none; }
+.cover__pond { top: -9.23cqw; z-index: -2; aspect-ratio: 3; object-fit: fill; height: auto; }
+/* Phủ nền giấy lên ảnh hồ nước, chỉ để lộ dải trên cùng */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  pointer-events: none;
+  mask-image: linear-gradient(#0000 21cqw, #000 25cqw);
+}
+.cover__ornament {
+  top: 0;
+  filter: grayscale(1) brightness(1.035);
+  mask-image: linear-gradient(#000 76%, #0000 99%);
+}
+.cover__title {
+  position: relative;
+  z-index: 1;
+  top: -12px;
+  margin-bottom: -14px !important;
+  font: 400 clamp(28px, 9.2cqw, 36px)/65px var(--font-script);
+}
+.cover__hero {
+  display: block;
+  width: 100%;
+  aspect-ratio: 390 / 502;
+  object-fit: cover;
+  mask-image: linear-gradient(180deg, transparent, #000 24%, #000 71%, transparent);
+}
+.cover__names {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 10px !important;
+  color: #000;
+  font: 400 clamp(26px, 8.6cqw, 34px)/1.24 var(--font-script);
+  white-space: nowrap !important;
+}
+.cover__lines { margin-top: 22px; color: var(--copy); font: 500 12px/21px var(--font-serif); letter-spacing: 0.2em; }
+.cover__date { margin-top: 18px; color: var(--muted); font: italic 400 15px/22px var(--font-serif); letter-spacing: 0.06em; }
+
+/* ---------------- 2. Lời mời + gia đình ---------------- */
+.greeting__doves { display: block; width: 75px; margin: 0 auto 34px; mix-blend-mode: multiply; }
+.family { display: grid; gap: 22px; margin: 45px 0 27px; }
+.family__label { color: var(--faint); font: 500 11px var(--font-serif); letter-spacing: 0.24em; text-transform: uppercase; }
+.family__parents { margin-top: 4px !important; color: var(--muted); font-size: 13px; }
+.family__child { display: flex; justify-content: center; align-items: baseline; gap: 10px; }
+.family__child span { color: var(--muted); font-size: 13px; }
+.family__child strong { color: var(--ink); font-size: 16px; font-weight: 500; }
+
+/* ---------------- 3. Cô dâu chú rể ---------------- */
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.person .person__role { font: 400 28px/1.3 var(--font-script); color: var(--ink); }
+/* Khung ren trắng (ảnh PNG trong suốt phủ lên ảnh, đổ bóng nhẹ để nổi trên nền giấy) */
+.person__frame {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 150px);
+  aspect-ratio: 1;
+  margin: 8px auto 16px;
+}
+.person__frame img {
+  position: absolute;
+  inset: 15%;
+  z-index: 0;
+  width: 70%;
+  height: 70%;
+  object-fit: cover;
+  object-position: center 24%;
+}
+.person__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("../assets/images/decor/lace-frame.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0.35px 0.45px #8c877b80) drop-shadow(0 0 1px #8c877b40);
+  pointer-events: none;
+}
+.person h3 { margin: 4px 0 12px; font-size: 16px; }
+.person p { color: var(--muted); font-size: 13px; line-height: 1.75; }
+
+/* ---------------- 4. Phỏng vấn ---------------- */
+.interview__slides { min-height: 260px; }
+.interview__question { max-width: 326px; margin: 0 auto 30px !important; font: 600 17px/1.65 var(--font-body); letter-spacing: -0.01em; }
+.answer { margin-top: 28px; }
+.answer small { display: block; margin-bottom: 8px; color: #454545; font-weight: 600; font-size: 13px; }
+.answer p { color: #606060; font-size: 14px; line-height: 1.85; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 24px; margin-top: 24px; color: #858585; font-size: 13px; }
+.pager b { font-weight: 400; }
+.pager button { min-width: 44px; min-height: 44px; border: 0; background: none; font-size: 20px; cursor: pointer; }
+
+/* ---------------- 5. Lịch + đếm ngược ---------------- */
+.schedule { padding: 84px 24px 46px; color: #212121; text-align: center; }
+.schedule__month { margin-bottom: 10px !important; font: 400 31px/37px var(--font-serif) !important; letter-spacing: 0.12em; }
+.calendar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  max-width: 230px;
+  margin: 0 auto 41px;
+  font: 400 16px/1 var(--font-serif);
+}
+.calendar::after { content: ""; position: absolute; inset: 29px 0 auto; border-top: 0.6px solid #21212159; pointer-events: none; }
+.calendar small, .calendar span { display: grid; place-items: center; min-height: 29px; }
+.calendar small { margin-bottom: 5px; font: 500 11px var(--font-body); color: var(--muted); }
+.calendar span { position: relative; }
+.calendar [aria-current="date"] { font-weight: 600; }
+.calendar [aria-current="date"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% + 1px) auto auto 50%;
+  width: 27px;
+  height: 27px;
+  border: 0.7px solid;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.date-copy p:first-child { margin-bottom: 9px !important; font: 500 20px/26px var(--font-serif); }
+.date-copy p + p { color: var(--muted); font-size: 13px; }
+
+.countdown { margin-top: 50px; }
+.countdown__units { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 270px; margin: 0 auto; }
+.countdown__units div { display: flex; flex-direction: column; gap: 3px; }
+.countdown__units strong { font: 300 29px/1 var(--font-body); }
+.countdown__units small { color: var(--muted); font-size: 10px; letter-spacing: 0.08em; }
+.countdown__summary { margin-top: 40px !important; color: #737373; font-size: 13px; }
+.countdown__summary strong { color: #333; font-weight: 600; }
+
+/* ---------------- 6. Album ảnh ---------------- */
+.gallery { padding: 48px 0 40px; text-align: center; }
+.gallery__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 0 3px; }
+.gallery__tile { display: block; aspect-ratio: 1; padding: 0; overflow: hidden; border: 0; background: #eee; cursor: zoom-in; }
+.gallery__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.gallery__tile:hover img { transform: scale(1.04); }
+.gallery .script-signature { margin-top: 24px; }
+
+/* ---------------- 7. Video ---------------- */
+.video { padding-inline: 0; }
+.video__poster {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+}
+.video__poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video__title {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 11px 14px 22px;
+  background: linear-gradient(#000b, transparent);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+.video__play { position: relative; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: rgb(255 255 255 / 0.85); }
+.video__play svg { width: 24px; height: 24px; margin-left: 3px; fill: #222; }
+
+/* ---------------- 8. Thông tin cho khách ---------------- */
+.notices__tabs { display: flex; min-height: 48px; margin: 0 0 8px; border-bottom: 0.5px solid var(--rule); overflow-x: auto; }
+.notices__tabs button {
+  flex: 1;
+  min-width: 80px;
+  min-height: 44px;
+  padding: 5px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--faint);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.notices__tabs button[aria-selected="true"] { border-bottom-color: currentColor; color: var(--ink); }
+.notices__photo:empty { display: none; }
+.notices__photo img { display: block; width: 100%; aspect-ratio: 342 / 252; object-fit: cover; }
+.notices__panel { min-height: 100px; margin-top: 16px; }
+.notices__panel h3 { margin-bottom: 12px !important; font-size: 15px; }
+.notices__panel p { font-size: 14px; line-height: 1.75; }
+
+/* ---------------- 9. Địa điểm ---------------- */
+.venue { margin: 20px 0 31px; }
+.venue h3 { font-size: 16px; line-height: 27px; }
+.venue p { margin-top: 8px !important; color: var(--muted); font-size: 13px; }
+.map { height: 220px; margin: 0 -24px; overflow: hidden; background: #eeece7; }
+.map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(0.6) contrast(0.95); }
+.map-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Mục gập/mở có mũi tên (hướng dẫn đường đi) */
+.accordion { margin-top: 15px; border-top: 0.5px solid var(--rule); text-align: left; }
+.accordion details { margin: 0 8px; border-bottom: 0.5px solid var(--rule); }
+.accordion summary,
+.accordion-plus summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 50px;
+  font-size: 14px;
+  list-style: none;
+  cursor: pointer;
+}
+.accordion summary strong { font-weight: 500; }
+.accordion summary::-webkit-details-marker,
+.accordion-plus summary::-webkit-details-marker { display: none; }
+.accordion summary svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform 0.2s; }
+.accordion details[open] summary svg { transform: rotate(180deg); }
+.accordion p { padding-bottom: 14px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+/* ---------------- 10. Hộp mừng cưới ---------------- */
+.gift__groups { display: grid; margin: 40px 8px 0; color: #444; text-align: left; }
+.accordion-plus { border-top: 0.5px solid var(--rule); }
+.accordion-plus:last-child { border-bottom: 0.5px solid var(--rule); }
+.accordion-plus summary::after { content: "+"; padding-right: 8px; font-size: 16px; }
+.accordion-plus[open] summary::after { content: "−"; }
+.accounts { padding: 4px 0 4px 17px; }
+.account { display: flex; align-items: center; gap: 4px; padding: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.account__info { flex: 1; min-width: 0; }
+.account__info span { color: var(--ink); }
+.account .link-action { flex: none; padding-inline: 6px; }
+
+/* ---------------- 11. Sổ lưu bút ---------------- */
+.guestbook { padding: 38px 0 36px; }
+.guestbook .heading { margin-bottom: 19px !important; }
+.guestbook__envelope {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  margin: 0 auto 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.guestbook__envelope:hover { transform: translateY(-3px) rotate(-1deg); }
+.guestbook__envelope img { display: block; width: 100%; height: auto; }
+
+/* ---------------- 12. Xác nhận tham dự ---------------- */
+.rsvp .btn-solid { margin-top: 28px; }
+.rsvp__status { margin-top: 20px !important; color: var(--muted); font-size: 13px; font-style: italic; }
+
+/* ---------------- 13. Khách gửi ảnh ---------------- */
+.guest-photos { padding: 48px 24px 40px; }
+.guest-photos .heading { margin-bottom: 17px !important; font-size: 34px; }
+.guest-photos__photo {
+  display: block;
+  width: min(210px, 100%);
+  aspect-ratio: 210 / 81;
+  margin: 0 auto 28px;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, #0000, #000 18% 82%, #0000), linear-gradient(#0000, #000 7% 93%, #0000);
+  mask-composite: intersect;
+}
+.guest-photos .link-action { margin-top: 30px; }
+
+/* ---------------- 14. Lời cảm ơn ---------------- */
+.closing { padding-bottom: 42px; }
+.closing .heading { margin-bottom: 10px !important; }
+.closing__art { display: grid; max-width: 320px; margin: 0 auto 30px; padding-top: 32px; isolation: isolate; }
+.closing__art > * { grid-area: 1 / 1; }
+.closing__art span {
+  position: relative;
+  top: -18px;
+  z-index: 0;
+  color: #787571;
+  opacity: 0.6;
+  font: 400 clamp(15px, 5.4cqw, 21px)/28px var(--font-script);
+  transform: rotate(-2.5deg);
+  pointer-events: none;
+}
+.closing__art img { position: relative; z-index: 1; align-self: center; width: min(192px, 64%); aspect-ratio: 2 / 3; margin: auto; object-fit: cover; }
+.closing p { font-size: 14px; line-height: 1.85; }
+.closing__names {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 29px !important;
+  color: var(--ink);
+  font: 400 28px/51px var(--font-script) !important;
+}
+
+/* ---------------- 15. Chân trang ---------------- */
+.footer { padding-top: 36px; text-align: center; }
+.share { display: flex; justify-content: center; gap: 28px; }
+.share button { display: grid; justify-items: center; gap: 6px; border: 0; background: none; cursor: pointer; }
+.share span { display: grid; place-items: center; width: 44px; height: 44px; border: 0.6px solid #bbb; border-radius: 50%; }
+.share svg { width: 18px; height: 18px; fill: none; stroke: #333; stroke-width: 1.5; }
+.share small { color: var(--muted); font-size: 11px; }
+.footer__ornament {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  filter: grayscale(1) brightness(1.035);
+  transform: rotate(180deg);
+  mask-image: linear-gradient(#000 85%, #0000 99%);
+}
+.footer__swans {
+  display: block;
+  width: 100%;
+  aspect-ratio: 390 / 218;
+  margin-top: -33.35cqw;
+  object-fit: cover;
+  object-position: center bottom;
+  clip-path: inset(6.8cqw 0 0);
+}

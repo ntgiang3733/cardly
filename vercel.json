@@ -56,6 +56,15 @@
           "value": "inline"
         }
       ]
+    },
+    {
+      "source": "/hl/",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="only light" />
+  <title>Thiệp cưới</title>
+
+  <!-- Xem trước khi gửi link (Zalo / Messenger / Facebook) -->
+  <meta name="description" content="Trân trọng mời bạn đến dự lễ cưới của Minh Quân & Thu Hà — Chủ nhật, 26.12.2027" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Thiệp cưới Minh Quân & Thu Hà" />
+  <meta property="og:description" content="Trân trọng mời bạn đến dự lễ cưới của chúng mình — Chủ nhật, 26.12.2027" />
+  <meta property="og:image" content="assets/images/photos/cover.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/intro.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- Phong bì mở thiệp (intro.js dựng nội dung) -->
+  <div class="intro" id="intro" hidden></div>
+
+  <!-- Thứ tự các phần = thứ tự thẻ <section> bên dưới. Nội dung lấy từ js/config.js (render qua js/sections.js). -->
+  <main class="card" id="thiep">
+    <section class="cover" data-section="cover"></section>
+    <section class="section greeting" data-section="greeting"></section>
+    <section class="section people-section" data-section="people"></section>
+    <section class="section interview" data-section="interview"></section>
+    <section class="schedule" data-section="schedule"></section>
+    <section class="gallery" data-section="gallery"></section>
+    <section class="section video" data-section="video"></section>
+    <section class="ruled notices" data-section="notices"></section>
+    <section class="ruled location" data-section="location"></section>
+    <section class="ruled gift" data-section="gift"></section>
+    <section class="ruled guestbook" data-section="guestbook"></section>
+    <section class="section rsvp" data-section="rsvp"></section>
+    <section class="section guest-photos" data-section="guestPhotos"></section>
+    <section class="ruled closing" data-section="closing"></section>
+    <footer class="footer" data-section="footer"></footer>
+  </main>
+
+  <!-- Hộp thoại dùng chung: liên hệ, RSVP, lời chúc, xem ảnh, video, QR -->
+  <dialog class="modal" id="modal">
+    <button class="modal__close" id="modal-close" type="button" aria-label="Đóng">×</button>
+    <div class="modal__body" id="modal-body"></div>
+  </dialog>
+
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Bật/tắt nhạc" hidden>♪</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/sections.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -58,6 +58,19 @@ export function mountMusicPlayer({ src, start = 0 }) {
   };
   EVENTS.forEach((ev) => window.addEventListener(ev, startOnFirstInteraction));
 
+  // Rời tab / ẩn trình duyệt / khoá màn hình điện thoại -> tắt nhạc; quay lại thì phát tiếp
+  // (chỉ phát tiếp nếu lúc rời đi nhạc đang phát — khách đã tự tắt thì giữ nguyên tắt).
+  let resumeOnReturn = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      resumeOnReturn = !audio.paused;
+      pause();
+    } else if (resumeOnReturn) {
+      resumeOnReturn = false;
+      play();
+    }
+  });
+
   sync();
   return { play, pause };
 }

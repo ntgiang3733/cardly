@@ -1,0 +1,105 @@
+/* ===== Design tokens ===== */
+:root {
+  --color-primary: #3a5a2c;
+  --color-bg: #ffffff;
+  --color-page: #f4f5f1;
+  --color-muted: color-mix(in srgb, var(--color-primary) 65%, white);
+  --color-line: color-mix(in srgb, var(--color-primary) 27%, transparent);
+
+  --font-display: 'Viaoda Libre', 'EB Garamond', serif;
+  --font-script: 'Alex Brush', cursive;
+  --font-heading: 'Noto Serif', 'Times New Roman', serif;
+  --font-body: 'Noto Serif', 'Times New Roman', serif;
+  --font-serif: 'EB Garamond', serif;
+  --font-label: 'Cormorant Garamond', 'Times New Roman', serif;
+
+  --card-width: 480px;
+  --space: 16px;
+  --radius: 12px;
+}
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+h1, h2, h3, p {
+  margin: 0;
+}
+
+/* ===== Layout: card căn giữa, giống khổ điện thoại ===== */
+.card {
+  position: relative;
+  max-width: var(--card-width);
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--color-bg);
+  overflow: hidden;
+  container-type: inline-size;
+  box-shadow: 0 0 40px rgb(0 0 0 / 0.06);
+}
+
+/* ===== Helpers ===== */
+.flip-x {
+  transform: scaleX(-1);
+}
+/* :where() giữ specificity = 0 để class của từng section dễ override */
+:where(.decor) {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+:where(section > *:not(.decor)) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Text song ngữ: EN dòng chính, VI dòng phụ nhỏ hơn */
+.bi {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: pre-line;
+}
+.bi__vi {
+  font-size: 0.82em;
+  opacity: 0.8;
+}
+
+/* Hiệu ứng hiện dần khi cuộn tới */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

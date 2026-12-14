@@ -65,6 +65,15 @@
           "value": "inline"
         }
       ]
+    },
+    {
+      "source": "/longhai-thuha/",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        }
+      ]
     }
   ]
 }

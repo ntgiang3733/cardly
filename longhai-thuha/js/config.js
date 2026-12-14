@@ -96,11 +96,11 @@ export const config = {
   reception: {
     title: { vi: 'THÔNG TIN TIỆC CƯỚI' },
     intro: { vi: 'Tiệc cưới sẽ diễn ra vào lúc:' },
-    time: '5h - 5h30',
+    time: '17h - 17h30',
     date: RECEPTION_DAY,
     highlights: [
-      { label: { vi: 'Đón khách' }, time: '5h' },
-      { label: { vi: 'Khai tiệc' }, time: '5h30' },
+      { label: { vi: 'Đón khách' }, time: '17h' },
+      { label: { vi: 'Khai tiệc' }, time: '17h30' },
     ],
     /** Mốc đếm ngược (ISO, có timezone). */
     countdownTo: '2027-01-19T17:00:00+07:00',

@@ -67,6 +67,15 @@
       ]
     },
     {
+      "source": "/minh-nguyet/",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        }
+      ]
+    },
+    {
       "source": "/longhai-thuha/",
       "headers": [
         {

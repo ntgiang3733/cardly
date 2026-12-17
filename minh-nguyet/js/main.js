@@ -18,10 +18,6 @@
   /* ================= Thiệp mời ================= */
   const bind = (k, html) => $$(`[data-bind="${k}"]`).forEach((el) => (el.innerHTML = html));
   const I = C.invite;
-  bind("corner0", esc(I.corner[0]));
-  bind("corner1", esc(I.corner[1]));
-  bind("introTitle", esc(I.title));
-  bind("guest", esc(guest));
   bind("heading", esc(I.heading));
   bind("name", esc(C.name));
   bind("greeting", withGuest(I.greeting));
@@ -29,7 +25,6 @@
   bind("details", I.details.map((d) => `<div><dt>${esc(d.label)}</dt><dd>${esc(d.value)}</dd></div>`).join(""));
   bind("quote", esc(I.quote));
   bind("closing", withGuest(I.closing));
-  bind("enter", esc(I.enterButton));
 
   const stickerFill = { key: S.key(), bow: S.bow(), sparkleBlue: S.sparkle("#a9c1d8") };
   $$("[data-sticker]").forEach((el) => (el.innerHTML = stickerFill[el.dataset.sticker] || ""));
@@ -94,12 +89,19 @@
     <div class="curtain-wrap curtain-wrap--r"><div class="curtain"></div><span class="tieback"></span></div>
     <div class="stage__deco stage__deco--star float">${S.star("#ffe14d", { face: true })}</div>
     <div class="stage__deco stage__deco--wand wobble">${S.star("#f6d36b")}</div>
-    <button class="mail" id="mail" type="button" aria-label="Mở phong thư" aria-expanded="false">
-      <span class="mail__back"></span>
-      <span class="mail__letter"><i>for you</i><b>♡</b></span>
-      <span class="mail__front"></span>
-      <span class="mail__flap"><span class="mail__flap-out"></span><span class="mail__flap-in"></span></span>
-      <span class="mail__seal">♥</span>
+    <button class="env env--stage" id="mail" type="button" aria-label="Mở phong thư" aria-expanded="false">
+      <span class="env__back"></span>
+      <span class="env__letter">
+        <span class="env__letter-label">for you</span>
+        <span class="env__letter-to">from: <b>${esc(C.name)}</b></span>
+        <img class="env__letter-key" src="assets/env/key.webp" alt="" draggable="false">
+        <span class="env__letter-lines"></span>
+      </span>
+      <svg class="env__front" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 40 Q120 120 170 240 Q200 290 230 240 Q280 120 400 40 L400 300 L0 300Z" fill="#c5d7e8" />
+        <path d="M0 40 Q120 120 170 240 Q200 290 230 240 Q280 120 400 40" fill="none" stroke="#a9c1d8" stroke-width="2" />
+      </svg>
+      <img class="env__bow" src="assets/env/bow.webp" alt="" draggable="false">
     </button>
     <p class="stage__hint">${esc(st.hint)}</p>
     <div class="popcard" id="popcard" aria-hidden="true">
@@ -243,42 +245,69 @@
     </div>
     <div class="strip strip--top">${reel(C.filmTop)}</div>
     <div class="strip strip--bottom">${reel(C.filmBottom)}</div>
-    <div class="theend"><p>${esc(C.theEnd)}</p></div>`;
+`;
+
+  /* ================= 6. Xác nhận tham dự + lưu bút ================= */
+  const R = C.rsvp || {};
+  $("#rsvp").innerHTML = `
+    <div class="rsvp">
+      <header class="rsvp__head" data-reveal>
+        <h2 class="rsvp__title">${esc(R.title)}</h2>
+        <p class="rsvp__intro">${esc(R.intro)}</p>
+      </header>
+      <div class="rsvp__card" data-reveal>
+        <span class="washi washi--l" aria-hidden="true"></span><span class="washi washi--r" aria-hidden="true"></span>
+        <form class="rsvp__form" id="rsvpForm" novalidate>
+          <label class="field"><span class="field__label">Tên của bạn</span>
+            <input name="name" maxlength="60" autocomplete="name" placeholder="Ví dụ: Lan Anh" required /></label>
+          <label class="field"><span class="field__label">Bạn là</span>
+            <select name="relation">${(R.relations || []).map((r) => `<option>${esc(r)}</option>`).join("")}</select></label>
+          <fieldset class="field field--attend"><legend class="field__label">Bạn có đến được không?</legend>
+            <label class="pill"><input type="radio" name="attend" value="yes" checked /><span>Có, mình đến 🎉</span></label>
+            <label class="pill"><input type="radio" name="attend" value="no" /><span>Mình bận rồi 🥲</span></label>
+          </fieldset>
+          <div class="field field--guests" id="guestsField"><span class="field__label">Đi cùng mấy người? <small>(tính cả bạn)</small></span>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Bớt 1 người">−</button>
+              <output id="guestsOut" aria-live="polite">1</output>
+              <button type="button" data-step="1" aria-label="Thêm 1 người">+</button>
+            </div>
+            <input type="hidden" name="guests" value="1" />
+          </div>
+          <label class="field"><span class="field__label">Lưu bút <small>(không bắt buộc)</small></span>
+            <textarea name="wish" rows="4" maxlength="500" placeholder="${esc(R.wishPlaceholder)}"></textarea>
+            <small class="field__count" id="wishCount">0 / 500</small></label>
+          <button class="rsvp__submit" type="submit" id="rsvpSubmit">Gửi cho ${esc(C.name)} 💌</button>
+          <p class="rsvp__msg" id="rsvpMsg" role="status"></p>
+        </form>
+        <div class="rsvp__done" id="rsvpDone" hidden>
+          ${R.doneSticker ? `<img class="rsvp__done-img" src="${esc(C.emoji.dir + R.doneSticker)}" alt="" />` : ""}
+          <p class="rsvp__done-title" id="rsvpDoneTitle"></p>
+          <p class="rsvp__done-text" id="rsvpDoneText"></p>
+          <button class="rsvp__edit" type="button" id="rsvpEdit">Sửa lại xác nhận</button>
+        </div>
+      </div>
+      <div class="guestbook">
+        <h2 class="guestbook__title" data-reveal>${esc(R.guestbookTitle)}</h2>
+        <p class="guestbook__intro">${esc(R.guestbookIntro)}</p>
+        <div class="guestbook__wall" id="wishes" aria-live="polite"></div>
+      </div>
+    </div>`;
+
+  /* ================= 7. The end ================= */
+  $("#end").innerHTML = `<div class="theend"><p>${esc(C.theEnd)}</p></div>`;
 
   /* ================= Tương tác ================= */
 
-  // --- Mở thiệp ---
-  const intro = $("#intro"), env = $("#env"), invite = $("#invite"), fab = $("#fab");
-  let entered = false;
-  const openInvite = () => {
-    if (env.classList.contains("open")) return;
-    env.classList.add("open");
-    setTimeout(() => (invite.hidden = false), 950);
-  };
-  $("#bow").addEventListener("click", openInvite);
-  env.addEventListener("click", openInvite);
-
-  const closeInvite = () => {
-    invite.hidden = true;
-    invite.classList.remove("review");
-  };
-  $(".invite__enter").addEventListener("click", () => {
-    entered = true;
-    closeInvite();
-    intro.classList.add("gone");
-    document.body.classList.remove("locked");
-    fab.hidden = false;
-    $("#trayBtn").hidden = false;
-    window.scrollTo(0, 0);
-    if (M.autoplayOnOpen) playMusic();
-    setTimeout(() => intro.remove(), 1100);
-  });
+  // --- Thẻ mời: vào trang là vào thiệp luôn, thẻ mời mở bằng nút 💌 ---
+  const invite = $("#invite"), fab = $("#fab");
+  const closeInvite = () => (invite.hidden = true);
   $(".invite__close").addEventListener("click", closeInvite);
-  invite.addEventListener("click", (e) => { if (entered && e.target === invite) closeInvite(); });
-  fab.addEventListener("click", () => { invite.classList.add("review"); invite.hidden = false; });
+  invite.addEventListener("click", (e) => e.target === invite && closeInvite());
+  fab.addEventListener("click", () => (invite.hidden = false));
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (entered) closeInvite();
+    closeInvite();
     $("#lightbox").hidden = true;
   });
 
@@ -295,7 +324,7 @@
     playBtn.innerHTML = svg(on ? "pause" : "play");
     playBtn.setAttribute("aria-label", on ? "Tạm dừng" : "Phát");
   };
-  function playMusic() { audio.play().catch(() => setPlaying(false)); }
+  function playMusic() { return audio.play().catch(() => { setPlaying(false); throw 0; }); }
   audio.addEventListener("play", () => setPlaying(true));
   audio.addEventListener("pause", () => setPlaying(false));
   const showDur = () => {
@@ -308,7 +337,7 @@
     $(".sp__cur", sp).textContent = fmt(audio.currentTime);
     if (!seeking && audio.duration) { seek.value = (audio.currentTime / audio.duration) * 1000; fill(seek); }
   });
-  playBtn.addEventListener("click", () => (audio.paused ? playMusic() : audio.pause()));
+  playBtn.addEventListener("click", () => (audio.paused ? playMusic().catch(() => {}) : audio.pause()));
   $$("[data-skip]", sp).forEach((b) => b.addEventListener("click", () => {
     if (!audio.duration) return;
     audio.currentTime = Math.min(Math.max(audio.currentTime + +b.dataset.skip, 0), audio.duration - 0.5);
@@ -344,10 +373,21 @@
       if (!audio.paused) { pausedByHide = true; audio.pause(); }
     } else if (pausedByHide) {
       pausedByHide = false;
-      playMusic();
+      playMusic().catch(() => {});
     }
   });
   playBtn.addEventListener("click", () => (pausedByHide = false));
+  // tự phát khi vào trang; nếu trình duyệt chặn (chưa có thao tác) thì phát ở lần chạm/cuộn/bấm phím đầu tiên
+  if (M.autoplayOnOpen) {
+    const evs = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+    const stop = () => evs.forEach((t) => removeEventListener(t, kick, true));
+    const kick = (e) => {
+      if (e.target.closest && e.target.closest(".sp")) return stop(); // khách bấm chính player thì để player tự xử lý
+      if (!audio.paused) return stop();
+      playMusic().then(stop, () => {}); // bị chặn thì chờ thao tác tiếp theo
+    };
+    playMusic().catch(() => evs.forEach((t) => addEventListener(t, kick, { capture: true, passive: true })));
+  }
   // màu nền tự lấy từ ảnh bìa khi config.color để trống
   if (!M.color) {
     const im = new Image();
@@ -367,13 +407,43 @@
   // --- Phong thư + thẻ bật lên ---
   const stage = $("#stage"), mail = $("#mail"), pop = $("#popcard");
   const depthEls = $$("[data-depth]", pop);
+  // mở: tờ thư phóng to từ đúng vị trí lá thư trong phong bì ra giữa sân khấu; đóng: thu nhỏ ngược vào
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const POP_END = "translate(-50%, -50%) rotate(-5deg)";
+  let popAnim = null;
+  const fromEnvelope = () => {
+    // tâm tờ thư (khi chưa biến đổi) nằm ở điểm left/top 50% của sân khấu
+    const L = $(".env__letter", mail).getBoundingClientRect(), S = stage.getBoundingClientRect();
+    const dx = L.left + L.width / 2 - (S.left + pop.offsetLeft);
+    const dy = L.top + L.height / 2 - (S.top + pop.offsetTop);
+    const sc = Math.max(0.12, Math.min(L.width / pop.offsetWidth, L.height / pop.offsetHeight));
+    return `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${sc}) rotate(0deg)`;
+  };
+  const resetTilt = () => { pop.style.transform = ""; depthEls.forEach((el) => (el.style.transform = "")); };
   const togglePop = (show) => {
-    mail.classList.toggle("open", show);
+    if (popAnim) popAnim.cancel();
     mail.setAttribute("aria-expanded", String(show));
-    pop.classList.toggle("show", show);
     pop.setAttribute("aria-hidden", String(!show));
-    if (!show) { pop.style.transform = ""; depthEls.forEach((el) => (el.style.transform = "")); }
-    if (show) burst(stage, stage.clientWidth / 2, stage.clientHeight * 0.6, 14);
+    if (show) {
+      resetTilt();
+      pop.classList.add("show");
+      mail.classList.add("sent"); // ẩn lá thư nhỏ trong phong bì: như thể nó được rút ra
+      if (reduceMotion) return;
+      popAnim = pop.animate(
+        [{ transform: fromEnvelope(), opacity: 0.35, offset: 0 }, { opacity: 1, offset: 0.25 }, { transform: POP_END, opacity: 1 }],
+        { duration: 700, easing: "cubic-bezier(.2, .85, .25, 1.08)" }
+      );
+      popAnim.onfinish = () => { popAnim = null; burst(stage, stage.clientWidth / 2, stage.clientHeight * 0.5, 14); };
+    } else {
+      const done = () => { popAnim = null; pop.classList.remove("show"); mail.classList.remove("sent"); resetTilt(); };
+      if (reduceMotion) return done();
+      const from = pop.style.transform || POP_END;
+      popAnim = pop.animate(
+        [{ transform: from, opacity: 1 }, { opacity: 1, offset: 0.7 }, { transform: fromEnvelope(), opacity: 0.2 }],
+        { duration: 450, easing: "cubic-bezier(.5, 0, .75, .4)" }
+      );
+      popAnim.onfinish = done;
+    }
   };
   mail.addEventListener("click", () => togglePop(!pop.classList.contains("show")));
   $(".popcard__close", pop).addEventListener("click", () => togglePop(false));
@@ -403,7 +473,7 @@
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(() => {
       const nx = (x / r.width) * 2 - 1, ny = (y / r.height) * 2 - 1;
-      pop.style.animation = "none";
+      if (popAnim) return; // đang phóng to/thu nhỏ thì chưa nghiêng
       pop.style.transform = `translate(-50%, -50%) rotate(-5deg) rotateY(${nx * 14}deg) rotateX(${-ny * 12}deg)`;
       depthEls.forEach((el) => { const d = +el.dataset.depth; el.style.transform = `translate(${nx * d * 0.5}px, ${ny * d * 0.5}px)`; });
     });
@@ -595,6 +665,152 @@
     setTray(false);
     say("Đã gỡ hết sticker");
   });
+
+  /* ================= Xác nhận tham dự & lưu bút → Google Sheet ================= */
+  // (cùng cách làm với baongoc-graduation; backend: google-sheet/Code.gs)
+  const endpoint = R.endpoint;
+  const LS_ATTEND = "mn-rsvp", LS_WISHES = "mn-wishes", LS_DEVICE = "mn-device";
+  const invitedAs = (new URLSearchParams(location.search).get("to") || "").trim().slice(0, 80);
+  const readLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } };
+  const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+  const deviceId = () => {
+    let id = readLS(LS_DEVICE, "");
+    if (!id) { id = crypto.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`; writeLS(LS_DEVICE, id); }
+    return id;
+  };
+  if (!endpoint) console.warn("[rsvp] Chưa cấu hình rsvp.endpoint trong js/config.js: xác nhận & lưu bút chỉ lưu trên máy khách.");
+
+  // gửi dạng text/plain để tránh preflight CORS (Apps Script không trả lời OPTIONS)
+  async function send(payload) {
+    if (!endpoint) return;
+    const opts = { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "text/plain;charset=utf-8" } };
+    try {
+      const res = await fetch(endpoint, opts);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "rejected");
+    } catch (err) {
+      // webview Zalo/Facebook đôi khi không đọc được phản hồi chuyển hướng → gửi no-cors
+      if (err instanceof TypeError) await fetch(endpoint, { ...opts, mode: "no-cors" });
+      else throw err;
+    }
+  }
+
+  const form = $("#rsvpForm"), msg = $("#rsvpMsg"), submit = $("#rsvpSubmit"), done = $("#rsvpDone");
+  const guestsField = $("#guestsField"), guestsOut = $("#guestsOut"), wishCount = $("#wishCount");
+  const MAX_GUESTS = R.maxGuests || 10;
+  const setGuests = (n) => {
+    n = Math.min(MAX_GUESTS, Math.max(1, n | 0));
+    form.guests.value = n;
+    guestsOut.textContent = n;
+    $$("[data-step]", guestsField).forEach((b) => { b.disabled = (+b.dataset.step < 0 && n <= 1) || (+b.dataset.step > 0 && n >= MAX_GUESTS); });
+  };
+  $$("[data-step]", guestsField).forEach((b) => b.addEventListener("click", () => setGuests(+form.guests.value + +b.dataset.step)));
+  const syncGuests = () => (guestsField.hidden = form.attend.value !== "yes");
+  form.addEventListener("change", syncGuests);
+  const syncCount = () => (wishCount.textContent = `${form.wish.value.length} / 500`);
+  form.wish.addEventListener("input", syncCount);
+
+  const showDone = (r) => {
+    $("#rsvpDoneTitle").textContent = `Cảm ơn ${r.name} nha!`;
+    $("#rsvpDoneText").textContent = (r.attend === "yes"
+      ? `${C.name} đã ghi nhận: ${r.guests > 1 ? `${r.guests} người` : "bạn"} sẽ đến chung vui. Hẹn gặp ở Yearbook Day nhé ♡`
+      : `${C.name} đã ghi nhận bạn không đến được. Tiếc ghê, nhưng cảm ơn bạn đã báo nha ♡`)
+      + (r.wish ? " Lưu bút của bạn ở ngay bên dưới đó." : "");
+    form.hidden = true;
+    done.hidden = false;
+  };
+  $("#rsvpEdit").addEventListener("click", () => {
+    done.hidden = true;
+    form.hidden = false;
+    msg.textContent = "";
+    form.name.focus();
+  });
+
+  // điền lại lần gửi trước (sửa không mất lưu bút), hoặc tên trong link mời
+  (() => {
+    const prev = readLS(LS_ATTEND, null);
+    form.name.value = prev?.name || (guest !== C.defaultGuest ? guest : "");
+    if (prev) {
+      if (prev.relation) form.relation.value = prev.relation;
+      if (prev.attend) form.attend.value = prev.attend;
+      form.wish.value = prev.wish || "";
+      setGuests(prev.guests || 1);
+      if (prev.confirmed) showDone(prev);
+    } else setGuests(1);
+    syncGuests();
+    syncCount();
+  })();
+
+  // bảng lưu bút: giấy note nhiều màu dán nghiêng (độ nghiêng cố định theo tên, không nhảy mỗi lần tải)
+  const noteColors = ["#fff4a8", "#ffd6e4", "#d6ecff", "#dcf5d2", "#ffe2c2", "#e9ddff"];
+  const hash = (t) => [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 7);
+  const renderWishes = (list) => {
+    const items = list.filter((w) => w.wish).slice(0, 50);
+    $("#wishes").innerHTML = items.length
+      ? items.map((w, i) => {
+          const h = Math.abs(hash(w.name + w.wish));
+          return `<article class="gb-note" style="--c:${noteColors[i % noteColors.length]};--r:${(h % 9) - 4}deg">
+            <span class="gb-note__tape" aria-hidden="true"></span>
+            <p>${esc(w.wish)}</p>
+            <footer>— <b>${esc(w.name)}</b>${w.relation ? ` · ${esc(w.relation)}` : ""}</footer></article>`;
+        }).join("")
+      : `<p class="guestbook__empty">${esc(R.guestbookEmpty)}</p>`;
+  };
+  async function loadWishes() {
+    let list = readLS(LS_WISHES, []);
+    if (endpoint) {
+      try {
+        const res = await fetch(`${endpoint}?action=wishes`);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.wishes)) {
+          const seen = new Set(data.wishes.map((w) => w.name + "|" + w.wish));
+          list = [...list.filter((w) => !seen.has(w.name + "|" + w.wish)), ...data.wishes];
+        }
+      } catch (_) { /* giữ danh sách trên máy */ }
+    }
+    renderWishes(list);
+  }
+  loadWishes();
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    form.name.closest(".field").classList.toggle("is-invalid", !name);
+    if (!name) {
+      msg.className = "rsvp__msg is-error";
+      msg.textContent = "Bạn quên ghi tên rồi nè";
+      form.name.focus();
+      return;
+    }
+    const attend = form.attend.value;
+    const r = {
+      type: "both", name, relation: form.relation.value, attend,
+      guests: attend === "yes" ? +form.guests.value : 0,
+      wish: form.wish.value.trim(), invitedAs, deviceId: deviceId(),
+    };
+    submit.disabled = true;
+    msg.className = "rsvp__msg";
+    msg.textContent = "Đang gửi…";
+    try {
+      await send(r);
+      writeLS(LS_ATTEND, { ...r, confirmed: true });
+      const list = readLS(LS_WISHES, []).filter((w) => w.deviceId !== r.deviceId);
+      if (r.wish) list.unshift(r);
+      writeLS(LS_WISHES, list.slice(0, 20));
+      msg.textContent = "";
+      showDone(r);
+      loadWishes();
+      if (attend === "yes") confetti(60);
+    } catch (_) {
+      msg.className = "rsvp__msg is-error";
+      msg.textContent = "Gửi chưa được, bạn thử lại sau chút nha";
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  // nút "Xác nhận tham dự" trong thẻ mời: đóng thẻ rồi cuộn xuống form
+  $(".invite__rsvp").addEventListener("click", () => (invite.hidden = true));
 
   // --- Hiện dần khi cuộn ---
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.15 });

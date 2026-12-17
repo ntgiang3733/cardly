@@ -14,10 +14,8 @@ window.YB_CONFIG = {
   name: "Minh Nguyệt",
   defaultGuest: "bạn",
 
-  /* ---------- Màn hình mở thiệp ---------- */
+  /* ---------- Thẻ mời (mở bằng nút 💌 ở góc phải) ---------- */
   invite: {
-    corner: ["Minh Nguyệt", "10 / 01 / 27"],
-    title: "Yearbook Day",
     heading: "YEARBOOK DAY",
     greeting: "Gửi {guest} thân mến,",
     message:
@@ -29,7 +27,6 @@ window.YB_CONFIG = {
     ],
     quote: "One last day, a thousand memories",
     closing: "Sự hiện diện của bạn sẽ khiến ngày hôm ấy thêm trọn vẹn.",
-    enterButton: "Mở cuốn kỷ yếu ✦",
   },
 
   /* ---------- Phần 1: Nhạc (player kiểu Spotify) ----------
@@ -44,7 +41,7 @@ window.YB_CONFIG = {
     album: "a letter from my heart",
     year: "2024",
     color: "#4f8f84",
-    autoplayOnOpen: true, // tự phát khi khách bấm "Mở cuốn kỷ yếu"
+    autoplayOnOpen: true, // tự phát khi vào trang (trình duyệt chặn thì phát ở lần chạm đầu tiên)
   },
 
   /* ---------- Phần 2: Sân khấu + phong thư ---------- */
@@ -116,6 +113,23 @@ window.YB_CONFIG = {
     "The days were long, but the years were short.",
     "Thank you for being part of my favorite chapter.",
   ],
+  /* ---------- Xác nhận tham dự & lưu bút → Google Sheet ----------
+   * endpoint: link Web app (…/exec) của Google Apps Script — cách tạo xem google-sheet/README.md.
+   * ĐỂ "" thì khách vẫn gửi được nhưng CHỈ LƯU TRÊN MÁY KHÁCH, bạn sẽ không nhận được gì.
+   * relations: giữ giống RELATIONS trong google-sheet/Code.gs (để tab Thống kê đếm đúng). */
+  rsvp: {
+    endpoint: "",
+    title: "Xác nhận tham dự",
+    intro: "Báo cho Minh Nguyệt biết bạn có đến được không nha, tiện viết luôn vài dòng lưu bút ♡",
+    relations: ["Bạn cùng lớp", "Bạn bè", "Thầy cô", "Gia đình", "Khác"], // mục đầu là mặc định
+    maxGuests: 10,
+    wishPlaceholder: "Viết đôi dòng kỷ niệm, lời chúc hay điều bạn muốn nói với Minh Nguyệt…",
+    doneSticker: "e22.webp", // sticker trong kho assets/emoji/web/ hiện khi gửi xong
+    guestbookTitle: "Lưu bút",
+    guestbookIntro: "những lời nhắn gửi Minh Nguyệt",
+    guestbookEmpty: "Chưa có ai viết lưu bút cả, bạn là người đầu tiên nha ✦",
+  },
+
   theEnd: "The end .",
 
   /* ---------- Kho sticker (emoji) ----------

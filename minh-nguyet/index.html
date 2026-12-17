@@ -18,32 +18,9 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="locked">
-  <!-- ============ MÀN HÌNH MỞ THIỆP ============ -->
-  <div id="intro" class="intro" aria-label="Thiệp mời">
-    <div class="intro__corner intro__corner--l" data-bind="corner0"></div>
-    <div class="intro__corner intro__corner--r" data-bind="corner1"></div>
-    <h1 class="intro__title" data-bind="introTitle"></h1>
-
-    <div class="env" id="env">
-      <div class="env__back"></div>
-      <div class="env__letter">
-        <div class="env__letter-label">Invitation</div>
-        <div class="env__letter-to">to: <b data-bind="guest"></b></div>
-        <div class="env__letter-key" data-sticker="key"></div>
-        <div class="env__letter-lines"></div>
-      </div>
-      <svg class="env__front" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 40 Q120 120 170 240 Q200 290 230 240 Q280 120 400 40 L400 300 L0 300Z" fill="#c5d7e8" />
-        <path d="M0 40 Q120 120 170 240 Q200 290 230 240 Q280 120 400 40" fill="none" stroke="#a9c1d8" stroke-width="2" />
-      </svg>
-      <button class="env__bow" id="bow" type="button" aria-label="Mở thiệp" data-sticker="bow"></button>
-    </div>
-    <p class="intro__hint">chạm vào chiếc nơ để mở thiệp ✦</p>
-  </div>
-
+<body>
   <!-- ============ THẺ THIỆP MỜI ============ -->
-  <div id="invite" class="invite" role="dialog" aria-modal="true" aria-label="Nội dung thiệp mời" hidden>
+  <div id="invite" class="invite review" role="dialog" aria-modal="true" aria-label="Nội dung thiệp mời" hidden>
     <article class="invite__card">
       <button class="invite__close" type="button" aria-label="Đóng">×</button>
       <div class="invite__label">Invitation</div>
@@ -54,7 +31,7 @@
       <dl class="invite__details" data-bind="details"></dl>
       <p class="invite__quote" data-bind="quote"></p>
       <p class="invite__closing" data-bind="closing"></p>
-      <button class="invite__enter" type="button" data-bind="enter"></button>
+      <a class="invite__rsvp" href="#rsvp">Xác nhận tham dự ✦</a>
       <div class="invite__key" data-sticker="key"></div>
       <span class="invite__spark s1" data-sticker="sparkleBlue"></span>
       <span class="invite__spark s2" data-sticker="sparkleBlue"></span>
@@ -72,10 +49,14 @@
     <section class="s-journey" id="journey"></section>
     <!-- 5. Video + cuộn phim -->
     <section class="s-film" id="film"></section>
+    <!-- 6. Xác nhận tham dự + lưu bút -->
+    <section class="s-rsvp paper" id="rsvp"></section>
+    <!-- 7. The end -->
+    <section class="s-end" id="end"></section>
   </main>
 
-  <button class="fab" id="fab" type="button" aria-label="Xem lại thiệp mời" hidden>💌</button>
-  <button class="fab fab--tray" id="trayBtn" type="button" aria-label="Mở kho sticker" aria-expanded="false" hidden><img src="assets/emoji/web/e10.webp" alt="" /></button>
+  <button class="fab" id="fab" type="button" aria-label="Xem thiệp mời" title="Xem thiệp mời">💌</button>
+  <button class="fab fab--tray" id="trayBtn" type="button" aria-label="Mở kho sticker" aria-expanded="false" title="Kho sticker"><img src="assets/emoji/web/e10.webp" alt="" /></button>
 
   <!-- ============ KHO STICKER ============ -->
   <div class="tray" id="tray" role="dialog" aria-label="Kho sticker" hidden>

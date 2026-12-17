@@ -213,6 +213,8 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   animation: fadeIn .5s ease both;
 }
 @keyframes fadeIn { from { opacity: 0; } }
+.invite.closing { animation: fadeOut .45s ease forwards; }
+@keyframes fadeOut { to { opacity: 0; } }
 .invite__card {
   position: relative;
   width: min(100%, 460px);
@@ -225,9 +227,8 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   text-align: center;
   color: var(--blue-700);
   font-family: var(--f-serif);
-  animation: cardIn .9s cubic-bezier(.2, .9, .25, 1.15) both;
+  transform-origin: 50% 50%;
 }
-@keyframes cardIn { from { opacity: 0; transform: translateY(80px) scale(.6) rotate(-6deg); } }
 .invite__close { position: absolute; z-index: 5; top: 8px; right: 10px; width: 40px; height: 40px; display: none; place-items: center; font-size: 1.7rem; line-height: 1; color: var(--blue-500); border-radius: 50%; }
 .invite__close:hover { background: var(--blue-50); }
 .invite.review .invite__close { display: grid; }
@@ -501,6 +502,8 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   transition: transform .3s;
 }
 .env--stage:hover { transform: translateX(-50%) translateY(-6px) scale(1.03); }
+.env--stage .env__letter { transition: opacity .2s; }
+.env--stage.sent .env__letter { opacity: 0; } /* lá thư đã được rút ra thành thẻ mời */
 .env--stage > span, .env--stage .env__letter > span { display: block; }
 /* bố cục theo ảnh mẫu: lá thư nhô cao, chìa khoá nằm chéo bên trái, nơ ren ở giữa đáy */
 .env--stage .env__letter { height: 130%; padding: 6% 8%; background: #fff; }
@@ -530,47 +533,6 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   color: #fff;
   text-shadow: 0 0 2px #4a2412, 0 2px 4px #4a2412, 0 0 10px rgba(74, 36, 18, .6);
 }
-
-/* Thẻ bật lên */
-.popcard {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 9;
-  width: min(84vw, 380px);
-  padding: 18px 18px 22px;
-  background: #fff; /* tờ thư bên trong: giấy trắng trơn */
-  box-shadow: 0 30px 50px -12px rgba(60, 20, 0, .55);
-  transform: translate(-50%, -50%) rotate(-5deg);
-  transform-style: preserve-3d;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.popcard.show { opacity: 1; visibility: visible; pointer-events: auto; } /* hiệu ứng phóng to từ phong bì: js (Web Animations) */
-.env--stage .env__letter { transition: opacity .2s; }
-.env--stage.sent .env__letter { opacity: 0; }
-.popcard__close { position: absolute; top: 6px; right: 10px; font-size: 1.5rem; color: #b0336b; z-index: 3; }
-.popcard__stage { position: relative; height: 250px; transform-style: preserve-3d; }
-.popcard [data-depth] { position: absolute; transition: transform .15s ease-out; }
-.popcard__photo { left: 22%; right: 18%; top: 22px; bottom: 30px; }
-.popcard__photo img { width: 100%; height: 100%; }
-.popcard__18 {
-  left: 6px; top: 2px;
-  font: 800 4.4rem/1 var(--f-round);
-  background: linear-gradient(90deg, #ff2e93 0 48%, #ff9a3c 52%);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent;
-  -webkit-text-stroke: 2px #fff;
-  filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, .25));
-}
-.popcard__cake { left: 0; top: 108px; width: 70px; }
-.popcard__ribbon { left: 8%; right: 8%; bottom: -4px; }
-.popcard__tag { right: 0; bottom: 94px; z-index: 2; font: 700 2rem var(--f-script); color: #fff; -webkit-text-stroke: 1.2px #2f3f8f; transform: rotate(-12deg); text-shadow: 3px 3px 0 #c9b8ff; }
-.popcard__s1 { right: 10px; top: 6px; width: 46px; }
-.popcard__s2 { right: 60px; top: 60px; width: 26px; }
-.popcard__s3 { left: 70px; top: 70px; width: 30px; }
-.popcard__wish { margin: 10px 4px 0; font: 500 .98rem/1.55 var(--f-hand); color: #5a2a6b; text-align: center; transform: rotate(-2deg); }
 
 .trail { position: absolute; z-index: 10; width: 22px; pointer-events: none; animation: trail 1s ease-out forwards; }
 @keyframes trail { to { transform: translate(var(--dx), var(--dy)) rotate(200deg) scale(.2); opacity: 0; } }
@@ -1005,10 +967,9 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 @keyframes boing { 0% { transform: translateY(var(--y, -50%)) rotate(var(--r)) scale(1); } 35% { transform: translateY(calc(var(--y, -50%) - 25%)) rotate(calc(var(--r) * -1)) scale(1.18, .9); } 100% { transform: translateY(var(--y, -50%)) rotate(var(--r)) scale(1); } }
 
 /* nút mở kho: nằm trên nút 💌 */
-.fab--tray { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 64px); background: #fff4c7; padding: 4px; display: grid; place-items: center; animation-delay: -1.5s; }
+.fab--tray { background: #fff4c7; padding: 4px; display: grid; place-items: center; animation-delay: -1.5s; }
 .fab--tray img { width: 100%; height: 100%; object-fit: contain; }
 .fab--tray[aria-expanded="true"] { background: var(--pink-soft); }
-@media (max-width: 640px) { .fab--tray { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 56px); } }
 
 /* ngăn kéo kho sticker */
 .tray { position: fixed; inset: 0; z-index: 55; display: flex; align-items: flex-end; justify-content: center; background: rgba(40, 50, 70, .28); animation: fadeIn .25s ease both; }

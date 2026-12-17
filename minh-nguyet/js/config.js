@@ -14,7 +14,7 @@ window.YB_CONFIG = {
   name: "Minh Nguyệt",
   defaultGuest: "bạn",
 
-  /* ---------- Thẻ mời (mở bằng nút 💌 ở góc phải) ---------- */
+  /* ---------- Thẻ mời YEARBOOK DAY (mở khi bấm phong thư trên sân khấu) ---------- */
   invite: {
     heading: "YEARBOOK DAY",
     greeting: "Gửi {guest} thân mến,",
@@ -46,13 +46,7 @@ window.YB_CONFIG = {
 
   /* ---------- Phần 2: Sân khấu + phong thư ---------- */
   stage: {
-    hint: "Click vào phong thư, sau đó di chuột qua lại sẽ có điều bất ngờ",
-    number: "18",
-    photo: "", // ← SỬA: ảnh cutout nhân vật chính, vd "assets/photos/stage.png"
-    tag: "Minh Nguyệt",
-    ribbon: "I DID MY BEST",
-    wish:
-      "12 năm đi học, cuối cùng cũng tới ngày này rồi! Cảm ơn mọi người đã cùng mình đi qua những năm tháng ngốc nghếch mà rực rỡ nhất. Mình đã cố gắng hết sức — và mình muốn ngày cuối cùng ấy có bạn ở đó ♡",
+    hint: "Bấm vào phong thư để mở thiệp mời ✦",
   },
 
   /* ---------- Phần 3: Scrapbook ---------- */

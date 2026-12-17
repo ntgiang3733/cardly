@@ -103,21 +103,7 @@
       </svg>
       <img class="env__bow" src="assets/env/bow.webp" alt="" draggable="false">
     </button>
-    <p class="stage__hint">${esc(st.hint)}</p>
-    <div class="popcard" id="popcard" aria-hidden="true">
-      <button class="popcard__close" type="button" aria-label="Đóng">×</button>
-      <div class="popcard__stage">
-        <div class="popcard__photo" data-depth="10">${cutout(st.photo, "ảnh nhân vật chính")}</div>
-        <div class="popcard__18" data-depth="26">${esc(st.number)}</div>
-        <div class="popcard__cake" data-depth="18">${S.cake()}</div>
-        <div class="popcard__s1" data-depth="34">${S.star("#3d2fb3", { outline: false })}</div>
-        <div class="popcard__s2" data-depth="40">${S.star("#ff4f8b", { outline: false })}</div>
-        <div class="popcard__s3" data-depth="22">${S.star("#5a3fd1", { outline: false })}</div>
-        <div class="popcard__tag" data-depth="30">${esc(st.tag)}</div>
-        <div class="popcard__ribbon" data-depth="16">${S.ribbon(st.ribbon)}</div>
-      </div>
-      <p class="popcard__wish">${esc(st.wish)}</p>
-    </div>`;
+    <p class="stage__hint">${esc(st.hint)}</p>`;
 
   /* ================= 3. Scrapbook ================= */
   const sb = C.scrapbook;
@@ -299,15 +285,14 @@
 
   /* ================= Tương tác ================= */
 
-  // --- Thẻ mời: vào trang là vào thiệp luôn, thẻ mời mở bằng nút 💌 ---
-  const invite = $("#invite"), fab = $("#fab");
-  const closeInvite = () => (invite.hidden = true);
-  $(".invite__close").addEventListener("click", closeInvite);
+  // --- Thẻ mời: mở bằng cách bấm phong thư trên sân khấu (xem "Phong thư → thẻ mời") ---
+  const invite = $("#invite");
+  let closeInvite = () => (invite.hidden = true); // gán lại bên dưới để có hiệu ứng thu vào phong thư
+  $(".invite__close").addEventListener("click", () => closeInvite());
   invite.addEventListener("click", (e) => e.target === invite && closeInvite());
-  fab.addEventListener("click", () => (invite.hidden = false));
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    closeInvite();
+    if (!invite.hidden) closeInvite();
     $("#lightbox").hidden = true;
   });
 
@@ -404,49 +389,50 @@
     im.src = M.cover;
   }
 
-  // --- Phong thư + thẻ bật lên ---
-  const stage = $("#stage"), mail = $("#mail"), pop = $("#popcard");
-  const depthEls = $$("[data-depth]", pop);
-  // mở: tờ thư phóng to từ đúng vị trí lá thư trong phong bì ra giữa sân khấu; đóng: thu nhỏ ngược vào
+  // --- Phong thư → thẻ mời YEARBOOK DAY ---
+  // mở: thẻ mời phóng to từ đúng vị trí lá thư trong phong bì ra giữa màn hình; đóng: thu nhỏ ngược vào
+  const stage = $("#stage"), mail = $("#mail"), card = $(".invite__card");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const POP_END = "translate(-50%, -50%) rotate(-5deg)";
-  let popAnim = null;
+  let cardAnim = null;
   const fromEnvelope = () => {
-    // tâm tờ thư (khi chưa biến đổi) nằm ở điểm left/top 50% của sân khấu
-    const L = $(".env__letter", mail).getBoundingClientRect(), S = stage.getBoundingClientRect();
-    const dx = L.left + L.width / 2 - (S.left + pop.offsetLeft);
-    const dy = L.top + L.height / 2 - (S.top + pop.offsetTop);
-    const sc = Math.max(0.12, Math.min(L.width / pop.offsetWidth, L.height / pop.offsetHeight));
-    return `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${sc}) rotate(0deg)`;
+    const L = $(".env__letter", mail).getBoundingClientRect(), R0 = card.getBoundingClientRect();
+    // bỏ ảnh hưởng của transform đang chạy: đo theo vị trí bố cục của thẻ
+    const cx = R0.left + R0.width / 2, cy = R0.top + R0.height / 2;
+    const dx = L.left + L.width / 2 - cx, dy = L.top + L.height / 2 - cy;
+    const sc = Math.max(0.08, Math.min(L.width / card.offsetWidth, L.height / card.offsetHeight));
+    return `translate(${dx}px, ${dy}px) scale(${sc})`;
   };
-  const resetTilt = () => { pop.style.transform = ""; depthEls.forEach((el) => (el.style.transform = "")); };
-  const togglePop = (show) => {
-    if (popAnim) popAnim.cancel();
-    mail.setAttribute("aria-expanded", String(show));
-    pop.setAttribute("aria-hidden", String(!show));
-    if (show) {
-      resetTilt();
-      pop.classList.add("show");
-      mail.classList.add("sent"); // ẩn lá thư nhỏ trong phong bì: như thể nó được rút ra
-      if (reduceMotion) return;
-      popAnim = pop.animate(
-        [{ transform: fromEnvelope(), opacity: 0.35, offset: 0 }, { opacity: 1, offset: 0.25 }, { transform: POP_END, opacity: 1 }],
-        { duration: 700, easing: "cubic-bezier(.2, .85, .25, 1.08)" }
-      );
-      popAnim.onfinish = () => { popAnim = null; burst(stage, stage.clientWidth / 2, stage.clientHeight * 0.5, 14); };
-    } else {
-      const done = () => { popAnim = null; pop.classList.remove("show"); mail.classList.remove("sent"); resetTilt(); };
-      if (reduceMotion) return done();
-      const from = pop.style.transform || POP_END;
-      popAnim = pop.animate(
-        [{ transform: from, opacity: 1 }, { opacity: 1, offset: 0.7 }, { transform: fromEnvelope(), opacity: 0.2 }],
-        { duration: 450, easing: "cubic-bezier(.5, 0, .75, .4)" }
-      );
-      popAnim.onfinish = done;
-    }
+  const envOnScreen = () => { const r = mail.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  const openInvite = () => {
+    if (cardAnim) cardAnim.cancel();
+    invite.hidden = false;
+    invite.scrollTop = 0;
+    mail.setAttribute("aria-expanded", "true");
+    mail.classList.add("sent"); // ẩn lá thư nhỏ trong phong bì: như thể nó được rút ra
+    $(".invite__close").focus({ preventScroll: true });
+    if (reduceMotion) return;
+    card.style.transform = "none";
+    const start = fromEnvelope();
+    card.style.transform = "";
+    cardAnim = card.animate(
+      [{ transform: start, opacity: 0.35, offset: 0 }, { opacity: 1, offset: 0.25 }, { transform: "none", opacity: 1 }],
+      { duration: 700, easing: "cubic-bezier(.2, .85, .25, 1.06)" }
+    );
+    cardAnim.onfinish = () => (cardAnim = null);
   };
-  mail.addEventListener("click", () => togglePop(!pop.classList.contains("show")));
-  $(".popcard__close", pop).addEventListener("click", () => togglePop(false));
+  closeInvite = (instant = false) => {
+    if (invite.hidden) return;
+    if (cardAnim) cardAnim.cancel();
+    const done = () => { cardAnim = null; invite.hidden = true; mail.classList.remove("sent"); mail.setAttribute("aria-expanded", "false"); };
+    if (instant || reduceMotion || !envOnScreen()) return done();
+    invite.classList.add("closing");
+    cardAnim = card.animate(
+      [{ transform: "none", opacity: 1 }, { opacity: 1, offset: 0.7 }, { transform: fromEnvelope(), opacity: 0.2 }],
+      { duration: 450, easing: "cubic-bezier(.5, 0, .75, .4)" }
+    );
+    cardAnim.onfinish = () => { invite.classList.remove("closing"); done(); };
+  };
+  mail.addEventListener("click", openInvite);
 
   const trailColors = ["#ffe14d", "#ff4f8b", "#7fd3ff", "#b07cff", "#5ed07a", "#fff"];
   const spawnStar = (host, x, y, spread = 60) => {
@@ -463,24 +449,17 @@
   };
   function burst(host, x, y, n) { for (let i = 0; i < n; i++) spawnStar(host, x, y, 120); }
 
-  let lastTrail = 0, raf = 0;
+  // di chuột / vuốt trên sân khấu → sao bay theo
+  let lastTrail = 0;
   const onMove = (cx, cy) => {
-    if (!pop.classList.contains("show")) return;
-    const r = stage.getBoundingClientRect();
-    const x = cx - r.left, y = cy - r.top;
     const now = performance.now();
-    if (now - lastTrail > 40) { lastTrail = now; spawnStar(stage, x, y); }
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      const nx = (x / r.width) * 2 - 1, ny = (y / r.height) * 2 - 1;
-      if (popAnim) return; // đang phóng to/thu nhỏ thì chưa nghiêng
-      pop.style.transform = `translate(-50%, -50%) rotate(-5deg) rotateY(${nx * 14}deg) rotateX(${-ny * 12}deg)`;
-      depthEls.forEach((el) => { const d = +el.dataset.depth; el.style.transform = `translate(${nx * d * 0.5}px, ${ny * d * 0.5}px)`; });
-    });
+    if (now - lastTrail < 40) return;
+    lastTrail = now;
+    const r = stage.getBoundingClientRect();
+    spawnStar(stage, cx - r.left, cy - r.top);
   };
   stage.addEventListener("pointermove", (e) => onMove(e.clientX, e.clientY));
   stage.addEventListener("touchmove", (e) => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
-  pop.addEventListener("pointerdown", (e) => { const r = stage.getBoundingClientRect(); burst(stage, e.clientX - r.left, e.clientY - r.top, 8); });
 
   // --- Click here ---
   const ch = $("#clickhere");
@@ -810,7 +789,7 @@
   });
 
   // nút "Xác nhận tham dự" trong thẻ mời: đóng thẻ rồi cuộn xuống form
-  $(".invite__rsvp").addEventListener("click", () => (invite.hidden = true));
+  $(".invite__rsvp").addEventListener("click", () => closeInvite(true));
 
   // --- Hiện dần khi cuộn ---
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.15 });

@@ -1,5 +1,5 @@
 import { html, bilingual } from '../utils/html.js';
-import { sectionTitle, dateBlock, decor as img } from './partials.js';
+import { sectionTitle, dateBlock, mapBlock, decor as img } from './partials.js';
 
 function family({ label, names, address }) {
   return html`
@@ -13,7 +13,7 @@ function family({ label, names, address }) {
 
 export function renderCeremony({ ceremony, decor }) {
   const [bride, groom] = ceremony.couple;
-  const { event } = ceremony;
+  const { event, party } = ceremony;
 
   return html`
     <section class="ceremony">
@@ -46,6 +46,13 @@ export function renderCeremony({ ceremony, decor }) {
         <div class="event__time">${event.time}</div>
         ${dateBlock(event.date)}
       </div>
+
+      ${party
+        ? html`<div class="event event--party reveal">
+            <p class="event__desc">${bilingual(party.description)}</p>
+            ${mapBlock(party)}
+          </div>`
+        : ''}
     </section>
   `;
 }

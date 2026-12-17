@@ -50,3 +50,15 @@ export async function withBusyButton(button, task, ctx) {
     button.textContent = label;
   }
 }
+
+/** Địa chỉ + bản đồ Google Maps + nút Chỉ đường. mapEmbed: link "Nhúng bản đồ"; thiếu thì tạo từ mapQuery. */
+export function mapBlock({ address, mapQuery, mapEmbed }) {
+  const q = encodeURIComponent(mapQuery);
+  const embedUrl = mapEmbed || `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+  return html`
+    <p class="venue__address">${address}</p>
+    <iframe class="venue__map" src="${embedUrl}" title="Bản đồ" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <a class="btn btn--outline" href="${directionsUrl}" target="_blank" rel="noopener noreferrer">📍 Chỉ đường</a>
+  `;
+}

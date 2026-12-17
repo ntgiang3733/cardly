@@ -10,6 +10,13 @@ export function renderReception({ reception, decor }) {
       ${img(decor.flower1, 'reception__flower', { 'data-rotate': '-25' })}
       ${img(decor.tree2, 'reception__branch', { 'data-parallax-y': '0.07', 'data-rotate': '50' })}
 
+      ${reception.preface
+        ? html`<div class="reception__preface reveal">
+            <h3 class="reception__intro">${bilingual(reception.preface.description)}</h3>
+            <div class="event__time">${reception.preface.time}</div>
+          </div>`
+        : ''}
+
       <div class="reveal">
         ${sectionTitle(reception.title, { inline: true })}
         <h3 class="reception__intro">${bilingual(reception.intro)}</h3>

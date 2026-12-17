@@ -150,6 +150,13 @@ section {
   font-size: 22px;
   margin: 18px 0;
 }
+/* Tiệc cưới nhà gái: địa chỉ + bản đồ ngay dưới khối Lễ vu quy */
+.event--party {
+  margin-top: 28px;
+}
+.event--party .event__desc {
+  margin-bottom: 12px;
+}
 
 /* Khối ngày dùng chung */
 .date-block__row {
@@ -236,6 +243,12 @@ section {
   right: -20%;
   top: 25%;
   opacity: 0.35;
+}
+.reception__preface {
+  margin-bottom: 28px;
+}
+.reception__preface .event__time {
+  margin: 10px 0 0;
 }
 .reception__intro {
   font-size: 13px;

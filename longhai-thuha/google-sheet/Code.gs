@@ -99,20 +99,14 @@ function setup() {
     rsvp.setColumnWidth(5, 180);
     rsvp.setColumnWidth(7, 120);
 
-    // Ô thống kê bên phải (cột I:J). Dùng setFormulas (luôn hiểu dấu phẩy) thay vì setValues:
-    // Sheet để ngôn ngữ Việt Nam sẽ đọc chuỗi công thức theo dấu ";" và báo lỗi phân tích cú pháp.
     rsvp.getRange("I1:J1").setValues([["Thống kê", ""]]).setFontWeight("bold").setBackground(HEADER_BG).setFontColor("#ffffff");
     rsvp.getRange("I2:I5").setValues([["Tổng số phản hồi"], ["Sẽ tham dự"], ["Không tham dự"], ["TỔNG SỐ NGƯỜI THAM DỰ"]]);
-    rsvp.getRange("J2:J5").setFormulas([
-      ["=COUNTA(B2:B)"],
-      ['=COUNTIF(C2:C,"Có")'],
-      ['=COUNTIF(C2:C,"Không")'],
-      ['=SUMIF(C2:C,"Có",D2:D)'],
-    ]);
     rsvp.getRange("I5:J5").setFontWeight("bold").setBackground("#e9eedd");
     rsvp.setColumnWidth(8, 24);
     rsvp.setColumnWidth(9, 200);
   }
+
+  writeStatsFormulas_(rsvp);
 
   let wishes = ss.getSheetByName(SHEET_WISHES);
   if (!wishes) {
@@ -129,6 +123,21 @@ function setup() {
     const name = s.getName();
     if (name !== SHEET_RSVP && name !== SHEET_WISHES && s.getLastRow() === 0) ss.deleteSheet(s);
   });
+}
+
+/**
+ * Công thức ô thống kê (J2:J5). Ghi lại mỗi lần setup() chạy, nên Sheet đã tạo trước đó cũng được sửa.
+ *
+ * Chỉ dùng hàm 1 tham số (không có dấu phân cách): Sheet để ngôn ngữ Việt Nam dùng ";" thay cho ","
+ * nên công thức kiểu COUNTIF(C2:C,"Có") bị lỗi #ERROR!. SUMPRODUCT(1 tham số) chạy được với mọi ngôn ngữ.
+ */
+function writeStatsFormulas_(sheet) {
+  sheet.getRange("J2:J5").setFormulas([
+    ["=COUNTA(B2:B)"],
+    ['=SUMPRODUCT((C2:C="Có")*1)'],
+    ['=SUMPRODUCT((C2:C="Không")*1)'],
+    ['=SUMPRODUCT((C2:C="Có")*D2:D)'],
+  ]);
 }
 
 function styleHeader_(sheet, headers) {

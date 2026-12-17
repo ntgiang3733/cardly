@@ -81,8 +81,16 @@ export const config = {
     ],
     event: {
       description: { vi: 'LỄ VU QUY ĐƯỢC CỬ HÀNH TẠI\nTƯ GIA NHÀ GÁI' },
-      time: '14:00',
+      time: '14h00',
       date: CEREMONY_DAY,
+    },
+    /** Tiệc cưới nhà gái — hiển thị ngay dưới khối Lễ vu quy, kèm bản đồ. */
+    party: {
+      description: { vi: 'TIỆC CƯỚI NHÀ GÁI TỔ CHỨC TẠI' },
+      address: 'Thạch Cầu, Long Biên, Hà Nội',
+      mapQuery: '17 Ngõ 14 Thạch Cầu, Long Biên, Hà Nội',
+      mapEmbed:
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.209467328323!2d105.88050129999999!3d21.024303099999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135a95e8d187eb9%3A0x15cb47ec858aaa27!2zMTcgTmfDtSAxNCBUaOG6oWNoIEPhuqd1LCBUaOG6oWNoIEPhuqd1LCBMb25nIEJpw6puLCBIw6AgTuG7mWksIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1797517272754!5m2!1svi!2s',
     },
   },
 
@@ -94,13 +102,18 @@ export const config = {
   },
 
   reception: {
+    /** Hiển thị ngay phía trên tiêu đề "THÔNG TIN TIỆC CƯỚI". */
+    preface: {
+      description: { vi: 'LỄ THÀNH HÔN DIỄN RA VÀO LÚC' },
+      time: '17h00',
+    },
     title: { vi: 'THÔNG TIN TIỆC CƯỚI' },
     intro: { vi: 'Tiệc cưới sẽ diễn ra vào lúc:' },
-    time: '17h - 17h30',
+    time: '17h30 - 18h00',
     date: RECEPTION_DAY,
     highlights: [
-      { label: { vi: 'Đón khách' }, time: '17h' },
-      { label: { vi: 'Khai tiệc' }, time: '17h30' },
+      { label: { vi: 'Đón khách' }, time: '17h30' },
+      { label: { vi: 'Khai tiệc' }, time: '18h00' },
     ],
     /** Mốc đếm ngược (ISO, có timezone). */
     countdownTo: '2027-01-19T17:00:00+07:00',
@@ -124,7 +137,7 @@ export const config = {
     mapQuery: 'Nhà văn hoá thôn 2 Kim Lan, Bát Tràng, Hà Nội',
     /** Link embed Google Maps (lấy từ "Chia sẻ → Nhúng bản đồ"). */
     mapEmbed:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.7220352139966!2d105.90435939999999!3d20.963675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135aef3c43fffff%3A0x5b5f9458103414b4!2zTWnhur91IELhuqNu!5e0!3m2!1svi!2s!4v1797257524650!5m2!1svi!2s',
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.818391191593!2d105.90570629999999!3d20.959807100000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135af0050350d67%3A0x270847af9d54f686!2zTmjDoCB2xINuIGjDs2EgdGjDtG4gMyBLaW0gTGFuIHjDoyBCw6F0IFRyw6BuZw!5e0!3m2!1svi!2s!4v1797517410815!5m2!1svi!2s',
   },
 
   guestbook: {

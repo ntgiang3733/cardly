@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Yearbook Day — Minh Nguyệt</title>
+  <meta name="description" content="Lời mời tham dự Yearbook Day của Minh Nguyệt — 10.01.2027 tại THPT Chuyên Hưng Yên." />
+  <meta name="theme-color" content="#c5d7e8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Yearbook Day ✦ Minh Nguyệt" />
+  <meta property="og:description" content="One last day, a thousand memories — 10.01.2027, THPT Chuyên Hưng Yên." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Chewy&family=Codystar&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Dancing+Script:wght@500;700&family=Figtree:wght@400;600;800;900&family=Great+Vibes&family=Lora:ital@1&family=Mali:wght@400;500;600&family=VT323&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="locked">
+  <!-- ============ MÀN HÌNH MỞ THIỆP ============ -->
+  <div id="intro" class="intro" aria-label="Thiệp mời">
+    <div class="intro__corner intro__corner--l" data-bind="corner0"></div>
+    <div class="intro__corner intro__corner--r" data-bind="corner1"></div>
+    <h1 class="intro__title" data-bind="introTitle"></h1>
+
+    <div class="env" id="env">
+      <div class="env__back"></div>
+      <div class="env__letter">
+        <div class="env__letter-label">Invitation</div>
+        <div class="env__letter-to">to: <b data-bind="guest"></b></div>
+        <div class="env__letter-key" data-sticker="key"></div>
+        <div class="env__letter-lines"></div>
+      </div>
+      <svg class="env__front" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 40 Q120 120 170 240 Q200 290 230 240 Q280 120 400 40 L400 300 L0 300Z" fill="#c5d7e8" />
+        <path d="M0 40 Q120 120 170 240 Q200 290 230 240 Q280 120 400 40" fill="none" stroke="#a9c1d8" stroke-width="2" />
+      </svg>
+      <button class="env__bow" id="bow" type="button" aria-label="Mở thiệp" data-sticker="bow"></button>
+    </div>
+    <p class="intro__hint">chạm vào chiếc nơ để mở thiệp ✦</p>
+  </div>
+
+  <!-- ============ THẺ THIỆP MỜI ============ -->
+  <div id="invite" class="invite" role="dialog" aria-modal="true" aria-label="Nội dung thiệp mời" hidden>
+    <article class="invite__card">
+      <button class="invite__close" type="button" aria-label="Đóng">×</button>
+      <div class="invite__label">Invitation</div>
+      <h2 class="invite__heading" data-bind="heading"></h2>
+      <div class="invite__name" data-bind="name"></div>
+      <p class="invite__greet" data-bind="greeting"></p>
+      <p class="invite__msg" data-bind="message"></p>
+      <dl class="invite__details" data-bind="details"></dl>
+      <p class="invite__quote" data-bind="quote"></p>
+      <p class="invite__closing" data-bind="closing"></p>
+      <button class="invite__enter" type="button" data-bind="enter"></button>
+      <div class="invite__key" data-sticker="key"></div>
+      <span class="invite__spark s1" data-sticker="sparkleBlue"></span>
+      <span class="invite__spark s2" data-sticker="sparkleBlue"></span>
+    </article>
+  </div>
+
+  <main id="book">
+    <!-- 1. Thanh phát nhạc -->
+    <section class="s-music paper" id="music"></section>
+    <!-- 2. Sân khấu + phong thư -->
+    <section class="s-stage" id="stage"></section>
+    <!-- 3. Scrapbook -->
+    <section class="s-scrap paper" id="scrap"></section>
+    <!-- 4. Our Journey -->
+    <section class="s-journey" id="journey"></section>
+    <!-- 5. Video + cuộn phim -->
+    <section class="s-film" id="film"></section>
+  </main>
+
+  <button class="fab" id="fab" type="button" aria-label="Xem lại thiệp mời" hidden>💌</button>
+  <button class="fab fab--tray" id="trayBtn" type="button" aria-label="Mở kho sticker" aria-expanded="false" hidden><img src="assets/emoji/web/e10.webp" alt="" /></button>
+
+  <!-- ============ KHO STICKER ============ -->
+  <div class="tray" id="tray" role="dialog" aria-label="Kho sticker" hidden>
+    <div class="tray__sheet">
+      <div class="tray__head">
+        <b>Kho sticker ✦</b>
+        <span>chạm để dán lên thiệp · kéo để di chuyển</span>
+        <button class="tray__x" type="button" aria-label="Đóng kho sticker">×</button>
+      </div>
+      <div class="tray__grid" id="trayGrid"></div>
+      <div class="tray__foot"><button class="tray__clear" type="button">Gỡ hết sticker đã dán</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+  <div class="lightbox" id="lightbox" hidden><img alt="" /></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/stickers.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

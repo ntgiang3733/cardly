@@ -95,7 +95,8 @@ window.YB_CONFIG = {
     title: ["Nostalgic", "vlog"],
     /* Link YouTube (dạng https://www.youtube.com/watch?v=... hoặc youtu.be/...) hoặc file mp4 trong assets/.
      * Để "" thì hiện khung "Your video". */
-    src: "",
+    src: "assets/video/vlog.mp4",
+    poster: "assets/video/poster.jpg", // ảnh bìa video (bắt buộc nên có để Zalo trên iPhone không hiện khung đen)
     sidePhoto: "assets/photos/cutout-vlog.webp", // ảnh cutout bên trái khung video
   },
   /* Ảnh cho 2 dải phim (chỉ hiện ảnh). Để "" thì hiện ô "Picture". */
@@ -138,7 +139,7 @@ window.YB_CONFIG = {
   theEnd: "The end .",
 
   /* ---------- Kho sticker (emoji) ----------
-   * Ảnh gốc ở assets/emoji/*.png, bản nhẹ cho web ở assets/emoji/web/eXX.webp.
+   * Sticker ở assets/emoji/web/eXX.webp (ảnh PNG gốc đã xoá, lấy lại từ git nếu cần).
    * - tray: các sticker trong "kho" (nút 🧸) — khách chạm để dán lên thiệp, kéo để di chuyển.
    * - deco: sticker trang trí cố định, nằm vắt ngang ranh giới giữa 2 phần.
    *   after = id phần phía trên (music | stage | scrap | journey); left/right = vị trí ngang;

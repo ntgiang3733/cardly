@@ -43,7 +43,7 @@ Mọi ô ảnh đang là khung giữ chỗ (viền nét đứt). Bỏ ảnh vào
 
 ## Sticker (emoji)
 
-- Ảnh gốc: `assets/emoji/*.png` (~12MB, **trang không dùng**). Trang dùng bản nhẹ `assets/emoji/web/e01…e29.webp` (~576KB, đã cắt viền trống, 360px).
+- Trang dùng bản nhẹ `assets/emoji/web/e01…e29.webp` (~576KB, đã cắt viền trống, 360px).
 - Thêm sticker mới: cắt nền trong suốt → lưu `.webp` (hoặc `.png` nhỏ) vào `assets/emoji/web/` → thêm tên file vào `emoji.tray` trong `js/config.js`.
 - Đổi vị trí sticker trang trí: sửa `emoji.deco` (`after`, `left`/`right`, `rot`, `size`, `y`).
 

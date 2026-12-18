@@ -200,7 +200,10 @@
     const id = ytId(V.src);
     screen = id
       ? `<iframe src="https://www.youtube.com/embed/${id}?rel=0" title="Video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
-      : `<video src="${esc(V.src)}" controls playsinline preload="metadata"></video>`;
+      /* Video file: KHÔNG tự phát (trình duyệt trong Zalo trên iPhone hễ gọi play() là bật toàn màn hình),
+         khách tự bấm nút play. poster: ảnh bìa — thiếu nó WebView iOS/Zalo chỉ hiện khung đen.
+         webkit-playsinline: cho WebView iOS cũ phát ngay trong trang. File mp4 nên là H.264 ≤ 720p, moov ở đầu file. */
+      : `<video controls playsinline webkit-playsinline preload="metadata"${V.poster ? ` poster="${esc(V.poster)}"` : ""}><source src="${esc(V.src)}" type="video/mp4"></video>`;
   }
 
   const reel = (list) => {
@@ -333,6 +336,17 @@
   const toggleBtn = (b, on) => { b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); };
   toggleBtn($(".sp__repeat", sp), true);
   $(".sp__repeat", sp).addEventListener("click", (e) => { audio.loop = !audio.loop; toggleBtn(e.currentTarget, audio.loop); });
+
+  // Xem vlog thì tạm dừng nhạc nền, dừng/xem xong vlog thì phát nhạc lại (nếu trước đó đang phát)
+  const vlogVideo = $(".vlog__screen video");
+  if (vlogVideo) {
+    let resumeMusic = false;
+    vlogVideo.addEventListener("play", () => { resumeMusic = !audio.paused; audio.pause(); });
+    const resume = () => { if (resumeMusic) { resumeMusic = false; playMusic().catch(() => {}); } };
+    vlogVideo.addEventListener("pause", resume);
+    vlogVideo.addEventListener("ended", resume);
+    audio.addEventListener("play", () => { if (!vlogVideo.paused) { resumeMusic = false; vlogVideo.pause(); } });
+  }
   $(".sp__like", sp).addEventListener("click", (e) => {
     const b = e.currentTarget, on = b.getAttribute("aria-pressed") !== "true";
     toggleBtn(b, on);

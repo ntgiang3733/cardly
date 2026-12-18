@@ -59,10 +59,10 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   background-image: var(--fibers), var(--tooth), var(--grain);
 }
 
-/* Ảnh cutout: viền trắng kiểu sticker + bóng nhẹ */
+/* Ảnh cutout: viền trắng kiểu sticker đã vẽ sẵn trong file ảnh — CSS chỉ thêm bóng nhẹ.
+   (4 lớp drop-shadow trắng bằng CSS bị vỡ thành vệt răng cưa quanh tóc trên Chrome) */
 .cutout {
-  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
-    drop-shadow(0 6px 8px rgba(0, 0, 0, .25));
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .25));
   object-fit: contain;
 }
 /* Khung giữ chỗ khi chưa có ảnh */
@@ -680,6 +680,7 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   text-align: center;
   --r: -3deg;
 }
+.note--center { width: min(100%, 680px); justify-self: center; }
 .note__cat { position: absolute; width: 110px; right: 16px; bottom: -18px; }
 .note__hint { position: absolute; left: 18px; bottom: 16px; font: 700 1.1rem var(--f-script); color: #e0217a; }
 

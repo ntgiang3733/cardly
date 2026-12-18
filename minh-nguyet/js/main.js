@@ -173,13 +173,10 @@
       <div class="journey__girl float">${S.phoneGirl()}</div>
     </header>
     <div class="timeline">
-      <div class="trow">
-        <div class="note" data-reveal>${esc(J.intro)}<span class="note__hint">${esc(J.introHint)} ↘</span><div class="note__cat">${S.orangeCat()}</div></div>
-        ${envBox(0)}
-      </div>
-      <div class="trow trow--rev">${envBox(1)}${tbox(J.texts[0] || "")}</div>
-      <div class="trow">${tbox(J.texts[1] || "")}${envBox(2)}</div>
-      ${J.texts[2] ? `<div class="trow">${tbox(J.texts[2], "tbox--wide")}</div>` : ""}
+      <div class="note note--center" data-reveal>${esc(J.intro)}<span class="note__hint">${esc(J.introHint)} ↓</span><div class="note__cat">${S.orangeCat()}</div></div>
+      ${groups.map((_, i) => (i % 2
+        ? `<div class="trow trow--rev">${envBox(i)}${tbox(J.texts[i] || "")}</div>`
+        : `<div class="trow">${tbox(J.texts[i] || "")}${envBox(i)}</div>`)).join("")}
       <div class="moonrow">
         <div class="moon" id="moon" role="button" tabindex="0" aria-label="Mặt trăng">
           <div class="moon__sitter">${S.bunny()}</div>
@@ -206,12 +203,10 @@
       : `<video src="${esc(V.src)}" controls playsinline preload="metadata"></video>`;
   }
 
-  let qi = 0;
   const reel = (list) => {
     const items = [];
     list.forEach((src, i) => {
       items.push(`<div class="tile">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="tile__label">Picture</span>`}</div>`);
-      if (i % 2 === 1 && C.quotes.length) items.push(`<div class="tile tile--quote"><p>${esc(C.quotes[qi++ % C.quotes.length])}</p></div>`);
     });
     const html = items.join("");
     return `<div class="strip__track" style="--dur:${items.length * 6}s">${html}${html}</div>`;

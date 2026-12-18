@@ -6,7 +6,7 @@
  *  - Tên khách mời: thêm ?to=Tên vào link, ví dụ  index.html?to=Lan%20Anh
  *    → "Gửi Lan Anh thân mến,". Không có ?to= thì dùng defaultGuest.
  *  - Ảnh: bỏ file vào assets/photos/ rồi ghi đường dẫn vào đây.
- *    Ảnh "cutout" nên là PNG đã tách nền (remove.bg...) để có viền sticker trắng.
+ *    Ảnh "cutout" nên là ảnh đã tách nền, có sẵn viền trắng sticker vẽ trong ảnh (CSS chỉ thêm bóng).
  *    Để "" thì hiện khung giữ chỗ.
  *  - Những chỗ đánh dấu  ← SỬA  là nội dung mẫu, nhớ thay bằng thông tin thật.
  */
@@ -52,13 +52,13 @@ window.YB_CONFIG = {
   /* ---------- Phần 3: Scrapbook ---------- */
   scrapbook: {
     nameLines: ["Minh", "Nguyệt"],
-    namePhotos: ["", ""], // ← SỬA: 2 ảnh cutout dán quanh tên
+    namePhotos: ["assets/photos/cutout-name-1.webp", "assets/photos/cutout-name-2.webp"], // 2 ảnh cutout dán quanh tên
     confession:
-      "Ba năm cấp ba trôi nhanh như một cái chớp mắt. Mới hôm nào còn bỡ ngỡ ngày nhập học, vậy mà giờ đã sắp phải nói lời tạm biệt rồi. Sau này mỗi đứa một phương, có lẽ sẽ không còn ngồi chung một lớp, không còn chép bài hộ nhau nữa… nhưng mong rằng mình vẫn sẽ là bạn của nhau như bây giờ.",
-    confessionPhoto: "", // ← SỬA: ảnh cutout bên trái thẻ hồng
+      "Thời gian trôi qua nhanh hơn chúng ta vẫn tưởng. Mới ngày nào còn ngập ngừng làm quen, cùng nhau tạo nên những kỷ niệm chẳng thể nào quên, vậy mà giờ đây đã đến lúc lưu giữ những khoảnh khắc ấy trong một cuốn kỷ yếu. Có thể sau này, mỗi người sẽ đi trên một hành trình riêng, gặp gỡ những con người mới và viết tiếp những câu chuyện của riêng mình. Nhưng mình mong rằng, dù thời gian có trôi qua bao lâu, chúng ta vẫn sẽ nhớ về nhau như một phần thật đẹp của những năm tháng thanh xuân.",
+    confessionPhoto: "assets/photos/cutout-mouse.webp", // ảnh cutout bên trái thẻ hồng (cạnh chú chuột)
     shyla: { before: "You're", mid: "my", word: "Shyla!" },
-    shylaPhoto: "", // ← SỬA: ảnh cutout bên phải
-    clickPhoto: "", // ← SỬA: ảnh cutout cạnh mũi tên "Click here !"
+    shylaPhoto: "assets/photos/cutout-shyla.webp", // ảnh cutout bên phải
+    clickPhoto: "assets/photos/cutout-click.webp", // ảnh cutout cạnh mũi tên "Click here !"
     clickText: "Click here !",
     clickSurprise: "Bất ngờ chưa! Hẹn gặp bạn ngày 10.01 nha ✦",
     dogPhoto: "", // ← SỬA (tuỳ chọn): ảnh chó cutout; để "" sẽ dùng sticker vẽ
@@ -69,25 +69,25 @@ window.YB_CONFIG = {
   journey: {
     title: "Our Journey",
     intro:
-      "Để giới thiệu chút xíu ha, đây là khu vực kỉ niệm của tụi mình — những ngày ngồi chung bàn, những buổi trốn tiết xuống căng tin, những lần khóc cười vì điểm số. Nhớ hồi mới lên lớp 10 còn chưa biết tên nhau, vậy mà giờ thân như thế này, chắc là định mệnh đó!",
+      "Để giới thiệu một chút xíu ha, đây là khu vực kỷ niệm của chúng ta – nơi lưu giữ những bức ảnh, những khoảnh khắc và những câu chuyện đáng nhớ bên mọi người. Mỗi bức ảnh là một mảnh ghép nhỏ, cùng tạo nên một thanh xuân thật đáng nhớ!",
     introHint: "click vô lá thư để xem thêm",
     texts: [
-      "Hồi mới vào trường, mình là đứa ít nói nhất lớp. Chẳng ai nghĩ một đứa rụt rè như vậy lại có ngày đứng trên sân khấu hội xuân, hát hò nhảy nhót cùng cả lớp. Cảm ơn mọi người đã kéo mình ra khỏi cái vỏ ốc đó.",
-      "Có những ngày ôn thi tới khuya, nhắn tin hỏi bài nhau lúc 1 giờ sáng. Có những hôm cả lớp bị phạt chung vì một đứa nói chuyện. Giờ nghĩ lại thấy thương ghê, những ngày đó sẽ không quay lại nữa đâu.",
-      "Dù sau này mỗi người một ngả, mình mong ai cũng sẽ tự tin bước tiếp con đường mình chọn. Và nếu có lúc mệt, cứ quay về đây, lật lại cuốn kỷ yếu này nhé.",
+      "Có những người bạn đã xuất hiện từ những năm tháng tiểu học, trung học và vẫn đồng hành cùng mình cho đến tận bây giờ. Cùng nhau lớn lên, trải qua biết bao đổi thay và góp nhặt thật nhiều kỷ niệm. Thật vui vì trên hành trình thanh xuân này, chúng ta vẫn có nhau!",
+      "Năm con người, cùng một lớp học và vô số câu chuyện chẳng thể kể hết. Cảm ơn vì đã cùng nhau trải qua những ngày tháng cấp ba, từ những khoảnh khắc bình thường nhất đến những kỷ niệm đáng nhớ nhất. Mong rằng sau này, chúng ta vẫn sẽ luôn là một phần trong cuộc sống của nhau.",
+      "Có những nơi mình đến rồi đi, nhưng cũng có những nơi để lại thật nhiều điều hơn cả những gì mình từng mong đợi. Với mình, L’AFRA là một nơi như thế. Là những con người, những lần đồng hành, những câu chuyện và cả những tình bạn thật đẹp được bắt đầu từ đây. Cảm ơn vì đã trở thành một phần đặc biệt trong những năm tháng cấp 3 của mình.",
     ],
-    /* Ảnh polaroid hiện ra khi bấm phong bì (chia đều cho các phong bì). */
+    /* Ảnh polaroid hiện ra khi bấm phong bì: 3 phong bì, mỗi phong bì 2 ảnh, theo thứ tự texts ở trên. */
     polaroids: [
-      { src: "", note: "ki yeu 2026" },
-      { src: "", note: "hoi xuan 12" },
-      { src: "", note: "nhung ngay cuoi cung" },
-      { src: "", note: "tong ket cuoi nam" },
-      { src: "", note: "tong dai va vo be bong" },
-      { src: "", note: "sigma boy" },
+      { src: "assets/photos/mem-kyyeu-1st.webp", note: "ky yeu 1st" },
+      { src: "assets/photos/mem-dreamcows.webp", note: "my.dreamcows" },
+      { src: "assets/photos/mem-rauma-1610.webp", note: "rau má cô nương 16/10" },
+      { src: "assets/photos/mem-rauma-2011.webp", note: "rau má cô nương 20/11" },
+      { src: "assets/photos/mem-lafra-26.webp", note: "L'AFRA 26" },
+      { src: "assets/photos/mem-tam-minh.webp", note: "tam minh" },
     ],
     moonText: "Click vào mặt trăng iiiii",
-    moonPhoto: "", // ← SỬA: ảnh bí mật hiện trước mặt trăng
-    moonCaption: "tụi mình của năm 18 tuổi ♡",
+    moonPhoto: "assets/photos/moon-secret.webp", // ảnh bí mật hiện trước mặt trăng
+    moonCaption: "hãy tạo ra vụ nổ lớn vào ngày của tuii",
   },
 
   /* ---------- Phần 5: Video + cuộn phim ---------- */
@@ -96,16 +96,27 @@ window.YB_CONFIG = {
     /* Link YouTube (dạng https://www.youtube.com/watch?v=... hoặc youtu.be/...) hoặc file mp4 trong assets/.
      * Để "" thì hiện khung "Your video". */
     src: "",
-    sidePhoto: "", // ← SỬA: ảnh cutout bên trái khung video
+    sidePhoto: "assets/photos/cutout-vlog.webp", // ảnh cutout bên trái khung video
   },
-  /* Ảnh cho 2 dải phim. Để "" thì hiện ô "Picture". */
-  filmTop: ["", "", "", "", "", ""],
-  filmBottom: ["", "", "", "", "", ""],
-  quotes: [
-    "We might live in different cities, but our memories are in the same place.",
-    "Same class, same jokes, same memories — forever.",
-    "The days were long, but the years were short.",
-    "Thank you for being part of my favorite chapter.",
+  /* Ảnh cho 2 dải phim (chỉ hiện ảnh). Để "" thì hiện ô "Picture". */
+  filmTop: [
+    "assets/photos/film-01.webp",
+    "assets/photos/film-12.webp",
+    "assets/photos/film-02.webp",
+    "assets/photos/film-03.webp",
+    "assets/photos/film-13.webp",
+    "assets/photos/film-04.webp",
+    "assets/photos/film-05.webp",
+    "assets/photos/film-06.webp",
+  ],
+  filmBottom: [
+    "assets/photos/film-07.webp",
+    "assets/photos/film-14.webp",
+    "assets/photos/film-08.webp",
+    "assets/photos/film-09.webp",
+    "assets/photos/film-15.webp",
+    "assets/photos/film-10.webp",
+    "assets/photos/film-11.webp",
   ],
   /* ---------- Xác nhận tham dự & lưu bút → Google Sheet ----------
    * endpoint: link Web app (…/exec) của Google Apps Script — cách tạo xem google-sheet/README.md.

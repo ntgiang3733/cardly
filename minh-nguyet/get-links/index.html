@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#c5d7e8" />
+  <title>Lấy link thiệp — Minh Nguyệt</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Dancing+Script:wght@700&family=Mali:wght@400;500;600&display=swap" />
+  <style>
+    :root {
+      --blue-50: #f3f7fb; --blue-100: #dfe9f3; --blue-200: #c5d7e8; --blue-300: #a9c1d8;
+      --blue-500: #7f9db4; --blue-700: #536f86; --pink: #e0217a; --pink-soft: #ffd9e5;
+      --ink: #2b2321; --ok: #2e7d4f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100dvh; font-family: "Mali", "Baloo 2", sans-serif; font-size: 16px; color: var(--ink);
+      background: radial-gradient(circle at 20% 0%, #fff 0, transparent 45%), linear-gradient(180deg, var(--blue-100), var(--blue-200));
+      padding: calc(20px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+    }
+    .wrap { width: 100%; max-width: 460px; margin: 0 auto; }
+    .card {
+      background: #fffdf8; border-radius: 22px; padding: 22px 18px 20px;
+      box-shadow: 0 10px 30px rgb(83 111 134 / 0.18); border: 2px dashed var(--blue-300);
+    }
+    h1 { font-family: "Dancing Script", cursive; font-size: 40px; line-height: 1.1; text-align: center; color: var(--blue-700); }
+    .sub { text-align: center; font-size: 14px; color: var(--blue-700); opacity: 0.85; margin: 4px 0 20px; }
+    label { display: block; font-family: "Baloo 2", sans-serif; font-weight: 700; margin-bottom: 6px; }
+    input {
+      width: 100%; padding: 14px 14px; border-radius: 14px; border: 2px solid var(--blue-200);
+      font: inherit; font-size: 17px; /* >=16px để iPhone không tự zoom */ color: inherit; background: #fff;
+    }
+    input:focus { outline: none; border-color: var(--blue-500); box-shadow: 0 0 0 4px rgb(127 157 180 / 0.2); }
+    .hint { font-size: 13px; opacity: 0.7; margin-top: 6px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 48px; padding: 0 18px; border: 0; border-radius: 14px; cursor: pointer;
+      font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 17px; color: #fff; background: var(--blue-700);
+      text-decoration: none; transition: transform 0.1s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn--main { width: 100%; margin-top: 14px; background: var(--pink); box-shadow: 0 6px 16px rgb(224 33 122 / 0.3); }
+    .btn--ghost { color: var(--blue-700); background: var(--blue-100); }
+    .btn--sm { min-height: 40px; font-size: 15px; padding: 0 14px; border-radius: 12px; }
+    .btn.is-done { background: var(--ok); color: #fff; }
+
+    .result { margin-top: 18px; padding: 14px; border-radius: 16px; background: var(--blue-50); border: 1px solid var(--blue-200); }
+    .result__name { font-weight: 600; margin-bottom: 6px; }
+    .url {
+      display: block; font-size: 14px; line-height: 1.45; word-break: break-all; color: var(--blue-700);
+      background: #fff; border-radius: 10px; padding: 10px; border: 1px solid var(--blue-200); text-decoration: none;
+    }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .actions .btn--wide { grid-column: 1 / -1; }
+
+    .list { margin-top: 22px; }
+    .list__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .list__head h2 { font-family: "Baloo 2", sans-serif; font-size: 18px; color: var(--blue-700); }
+    .empty { text-align: center; font-size: 14px; opacity: 0.6; padding: 12px 0; }
+    .item { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px dashed var(--blue-300); }
+    .item__name { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item__x { background: transparent; color: var(--blue-500); font-size: 22px; min-height: 40px; padding: 0 8px; }
+    .settings { margin-top: 18px; font-size: 13px; }
+    .settings summary { cursor: pointer; opacity: 0.7; }
+    .settings input { margin-top: 8px; font-size: 15px; padding: 10px 12px; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 0.92; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card">
+      <h1>Lấy link thiệp</h1>
+      <p class="sub">Yearbook Day ✦ Minh Nguyệt — mỗi khách một link riêng</p>
+
+      <form id="form" autocomplete="off">
+        <label for="guest">Tên khách mời</label>
+        <input id="guest" name="guest" maxlength="60" placeholder="Ví dụ: Lan Anh" enterkeyhint="go" required />
+        <p class="hint">Thiệp sẽ hiện: "Gửi <em id="preview">[tên]</em> thân mến,"</p>
+        <button class="btn btn--main" type="submit">Tạo link ✦</button>
+      </form>
+
+      <section class="result" id="result" hidden>
+        <div class="result__name" id="resultName"></div>
+        <a class="url" id="resultUrl" target="_blank" rel="noopener"></a>
+        <div class="actions">
+          <button class="btn btn--sm" type="button" id="copyBtn">Sao chép</button>
+          <a class="btn btn--sm btn--ghost" id="openBtn" target="_blank" rel="noopener">Mở thử</a>
+          <button class="btn btn--sm btn--ghost btn--wide" type="button" id="shareBtn" hidden>Gửi qua app khác…</button>
+        </div>
+      </section>
+
+      <section class="list">
+        <div class="list__head">
+          <h2>Đã tạo</h2>
+          <button class="btn btn--sm btn--ghost" id="copyAll" type="button" hidden>Chép tất cả</button>
+        </div>
+        <div id="items"></div>
+      </section>
+
+      <details class="settings">
+        <summary>Địa chỉ thiệp</summary>
+        <input id="base" type="url" inputmode="url" />
+        <p class="hint">Để trống sẽ dùng địa chỉ mặc định.</p>
+      </details>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const KEY = "minhnguyet.getLinks";
+      const PROD = "https://cardly-gray.vercel.app/minh-nguyet/";
+      const $ = (id) => document.getElementById(id);
+      const form = $("form"), guestInput = $("guest"), baseInput = $("base"), itemsBox = $("items");
+
+      // Đang chạy trên server thật thì lấy thư mục cha (…/minh-nguyet/), chạy thử ở máy thì dùng link thật.
+      const isLocal = location.protocol === "file:" || /^(localhost|127\.|0\.0\.0\.0|192\.168\.)/.test(location.hostname);
+      const defaultBase = isLocal ? PROD : new URL("../", location.href).href;
+      baseInput.placeholder = defaultBase;
+      baseInput.value = localStorage.getItem(KEY + ".base") || "";
+      baseInput.addEventListener("change", () => {
+        const v = baseInput.value.trim();
+        v ? localStorage.setItem(KEY + ".base", v) : localStorage.removeItem(KEY + ".base");
+        render();
+      });
+
+      const clean = (s) => s.trim().replace(/\s+/g, " ").slice(0, 60);
+      const now = () => Math.floor(Date.now() / 1000);
+
+      // Link dạng …/minh-nguyet/?to=Tên&v=epoch
+      //  - giữ dấu "/" cuối: Vercel (trailingSlash) không phải chuyển hướng, Facebook giữ nguyên ?to=
+      //  - &v= mỗi lần tạo một khác → Facebook/Zalo coi là link mới, lấy lại ảnh xem trước
+      //  - dấu cách để %20 thay vì "+" cho chắc ăn khi dán vào Messenger
+      function linkFor({ name, v }) {
+        let url;
+        try { url = new URL(baseInput.value.trim() || defaultBase); } catch { url = new URL(defaultBase); }
+        if (!url.pathname.endsWith("/") && !/\.html?$/.test(url.pathname)) url.pathname += "/";
+        url.search = "";
+        url.searchParams.set("to", name);
+        url.searchParams.set("v", v);
+        return url.href.replace(/\+/g, "%20");
+      }
+
+      let items = [];
+      try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch { items = []; }
+      const save = () => localStorage.setItem(KEY, JSON.stringify(items.slice(0, 300)));
+
+      const toastEl = $("toast");
+      let toastT;
+      function toast(msg) {
+        toastEl.textContent = msg; toastEl.classList.add("show");
+        clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 1600);
+      }
+
+      async function copy(text, btn) {
+        try { await navigator.clipboard.writeText(text); }
+        catch {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0;top:0";
+          document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+          document.execCommand("copy"); ta.remove();
+        }
+        if (btn) {
+          const old = btn.textContent;
+          btn.textContent = "Đã chép ✓"; btn.classList.add("is-done");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("is-done"); }, 1500);
+        } else toast("Đã sao chép ✓");
+      }
+
+      let current = null;
+      function showResult(item) {
+        current = item;
+        const url = linkFor(item);
+        $("result").hidden = false;
+        $("resultName").textContent = "Link cho " + item.name;
+        $("resultUrl").textContent = url; $("resultUrl").href = url; $("openBtn").href = url;
+      }
+
+      function render() {
+        $("copyAll").hidden = items.length < 2;
+        if (current) showResult(current);
+        if (!items.length) { itemsBox.innerHTML = '<p class="empty">Chưa có link nào.</p>'; return; }
+        itemsBox.innerHTML = "";
+        items.forEach((item, i) => {
+          const row = document.createElement("div");
+          row.className = "item";
+          row.innerHTML = '<span class="item__name"></span>' +
+            '<button type="button" class="btn btn--sm btn--ghost" data-act="copy">Chép</button>' +
+            '<button type="button" class="btn item__x" data-act="del" aria-label="Xoá">×</button>';
+          row.querySelector(".item__name").textContent = item.name;
+          row.querySelector(".item__name").addEventListener("click", () => { showResult(item); window.scrollTo({ top: 0, behavior: "smooth" }); });
+          row.querySelector('[data-act="copy"]').addEventListener("click", (e) => copy(linkFor(item), e.currentTarget));
+          row.querySelector('[data-act="del"]').addEventListener("click", () => {
+            items.splice(i, 1);
+            if (current === item) { current = null; $("result").hidden = true; }
+            save(); render();
+          });
+          itemsBox.appendChild(row);
+        });
+      }
+
+      guestInput.addEventListener("input", () => { $("preview").textContent = clean(guestInput.value) || "[tên]"; });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = clean(guestInput.value);
+        if (!name) return guestInput.focus();
+        const item = { name, v: now() };
+        items = [item, ...items.filter((it) => it.name !== name)];
+        save(); showResult(item); render();
+        copy(linkFor(item), $("copyBtn"));
+        guestInput.value = ""; $("preview").textContent = "[tên]";
+        guestInput.blur(); // ẩn bàn phím để thấy link
+      });
+
+      $("copyBtn").addEventListener("click", (e) => current && copy(linkFor(current), e.currentTarget));
+      if (navigator.share) {
+        $("shareBtn").hidden = false;
+        $("shareBtn").addEventListener("click", () => {
+          if (!current) return;
+          // Chỉ gửi url (không kèm text) để Messenger/Zalo hiện khung xem trước của thiệp
+          navigator.share({ url: linkFor(current) }).catch(() => {});
+        });
+      }
+      $("copyAll").addEventListener("click", (e) =>
+        copy(items.map((it) => it.name + ": " + linkFor(it)).join("\n"), e.currentTarget));
+
+      render();
+    })();
+  </script>
+</body>
+</html>

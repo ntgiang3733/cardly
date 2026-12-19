@@ -658,7 +658,6 @@
   // (cùng cách làm với baongoc-graduation; backend: google-sheet/Code.gs)
   const endpoint = R.endpoint;
   const LS_ATTEND = "mn-rsvp", LS_WISHES = "mn-wishes", LS_DEVICE = "mn-device";
-  const invitedAs = (new URLSearchParams(location.search).get("to") || "").trim().slice(0, 80);
   const readLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } };
   const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
   const deviceId = () => {
@@ -774,7 +773,7 @@
     const r = {
       type: "both", name, relation: form.relation.value, attend,
       guests: attend === "yes" ? +form.guests.value : 0,
-      wish: form.wish.value.trim(), invitedAs, deviceId: deviceId(),
+      wish: form.wish.value.trim(), deviceId: deviceId(),
     };
     submit.disabled = true;
     msg.className = "rsvp__msg";

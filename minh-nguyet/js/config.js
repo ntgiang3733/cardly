@@ -122,9 +122,9 @@ window.YB_CONFIG = {
   /* ---------- Xác nhận tham dự & lưu bút → Google Sheet ----------
    * endpoint: link Web app (…/exec) của Google Apps Script — cách tạo xem google-sheet/README.md.
    * ĐỂ "" thì khách vẫn gửi được nhưng CHỈ LƯU TRÊN MÁY KHÁCH, bạn sẽ không nhận được gì.
-   * relations: giữ giống RELATIONS trong google-sheet/Code.gs (để tab Thống kê đếm đúng). */
+   * maxGuests: giữ giống MAX_GUESTS trong google-sheet/Code.gs. */
   rsvp: {
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbxZNdL_Q7_Lg1kVAWmT1llKw6nXQK-o0s9X_6u-rZh70dy9w6zETfSbRGErAFSNTbpo9w/exec",
     title: "Xác nhận tham dự",
     intro: "Báo cho Minh Nguyệt biết bạn có đến được không nha, tiện viết luôn vài dòng lưu bút ♡",
     relations: ["Bạn cùng lớp", "Bạn bè", "Thầy cô", "Gia đình", "Khác"], // mục đầu là mặc định

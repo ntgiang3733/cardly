@@ -9,7 +9,9 @@
   const coarse = matchMedia("(pointer: coarse)").matches;
 
   const guest = (new URLSearchParams(location.search).get("to") || "").trim().slice(0, 60) || C.defaultGuest;
-  const withGuest = (t) => esc(t).replace(/\{guest\}/g, esc(guest));
+  const hasGuest = guest !== C.defaultGuest; // link có ?to=Tên
+  const guestHtml = `<b class="guest-name">${esc(guest)}</b>`;
+  const withGuest = (t) => esc(t).replace(/\{guest\}/g, hasGuest ? guestHtml : esc(guest));
 
   /** Ảnh cutout (PNG tách nền) hoặc khung giữ chỗ. */
   const cutout = (src, label = "ảnh cutout") =>
@@ -92,7 +94,7 @@
     <button class="env env--stage" id="mail" type="button" aria-label="Mở phong thư" aria-expanded="false">
       <span class="env__back"></span>
       <span class="env__letter">
-        <span class="env__letter-label">for you</span>
+        <span class="env__letter-label">for ${hasGuest ? guestHtml : "you"}</span>
         <span class="env__letter-to">from: <b>${esc(C.name)}</b></span>
         <img class="env__letter-key" src="assets/env/key.webp" alt="" draggable="false">
         <span class="env__letter-lines"></span>
@@ -716,7 +718,7 @@
   // điền lại lần gửi trước (sửa không mất lưu bút), hoặc tên trong link mời
   (() => {
     const prev = readLS(LS_ATTEND, null);
-    form.name.value = prev?.name || (guest !== C.defaultGuest ? guest : "");
+    form.name.value = prev?.name || (hasGuest ? guest : "");
     if (prev) {
       if (prev.relation) form.relation.value = prev.relation;
       if (prev.attend) form.attend.value = prev.attend;

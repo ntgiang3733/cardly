@@ -33,9 +33,9 @@ Vào web là vào thẳng thiệp (không còn màn mở phong bì). Thiệp m�
 
 Thêm `?to=Tên` vào link: `…/minh-nguyet/?to=Lan%20Anh` → "Gửi Lan Anh thân mến,".
 
-Cách nhanh: mở `…/minh-nguyet/get-links/` trên điện thoại → nhập tên → **Tạo link** (tự sao chép, có nút "Gửi qua app khác…"). Link có thêm `&v=…` để Facebook/Zalo lấy lại ảnh xem trước.
+Cách nhanh: mở `…/minh-nguyet/get-links/` trên điện thoại → nhập tên → **Tạo link** (tự sao chép, có nút "Gửi qua app khác…"). Link có thêm `&v=…` để Facebook/Zalo lấy lại bản xem trước.
 
-Xem trước khi gửi qua Facebook/Messenger/Zalo nằm ở thẻ `og:*` trong `index.html` (ảnh `assets/photos/og-image.jpg`, 1200×630). **Không** thêm `og:url` hay `<link rel="canonical">`, nếu không Facebook sẽ bỏ mất `?to=`.
+Xem trước khi gửi qua Facebook/Messenger/Zalo nằm ở thẻ `og:*` trong `index.html`. **Không** thêm `og:url` hay `<link rel="canonical">`, nếu không Facebook sẽ bỏ mất `?to=`.
 
 ## Thay ảnh
 

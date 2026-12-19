@@ -168,6 +168,9 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 .env__letter-label { text-align: center; color: #b29a6a; font-size: clamp(.9rem, 3vw, 1.15rem); border-bottom: 1px solid #d9c9a3; width: max-content; margin: 0 auto; padding: 0 1.2em 2px; }
 .env__letter-to { text-align: right; margin-top: 6%; font-size: clamp(.85rem, 2.8vw, 1.05rem); font-style: italic; }
 .env__letter-to b { font-weight: 600; font-style: normal; }
+.env__letter-label { max-width: 100%; line-height: 1.15; overflow-wrap: anywhere; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.env__letter-label:has(.guest-name) { position: relative; z-index: 1; padding: 0 .3em 2px; }
+.env__letter-label .guest-name { font-weight: 700; font-size: 1.15em; color: #8a6f3c; }
 .env__letter-key { position: absolute; left: 12%; top: 26%; width: 22%; transform: rotate(-35deg); opacity: .95; }
 .env__letter-lines { position: absolute; right: 10%; top: 34%; width: 46%; height: 26%; background: repeating-linear-gradient(0deg, transparent 0 13px, #e3eaf1 13px 14px); }
 .env__front { position: absolute; inset: auto 0 0 0; height: 100%; width: 100%; filter: drop-shadow(0 -2px 6px rgba(70, 100, 130, .2)); }
@@ -238,6 +241,7 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 @media (max-width: 420px) { .invite__heading { letter-spacing: .1em; font-size: 1.85rem; } }
 .invite__name { font: 400 clamp(2.2rem, 10vw, 3rem)/1.1 var(--f-fancy); color: var(--blue-500); margin-top: 2px; }
 .invite__greet { margin: 18px 0 6px; font: italic 500 1.2rem var(--f-serif); color: #4b6378; }
+.invite__greet .guest-name { font-weight: 700; font-size: 1.2em; color: #36506a; }
 .invite__msg { margin: 0 auto; max-width: 34ch; font: 500 1.08rem/1.55 var(--f-serif); color: #4b6378; }
 .invite__details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 22px 0 18px; padding: 14px 0; border-top: 1px solid var(--blue-200); border-bottom: 1px solid var(--blue-200); }
 .invite__details div { display: grid; gap: 4px; }

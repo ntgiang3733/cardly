@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi" class="is-locked">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp cưới</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&family=Allison&display=swap&subset=vietnamese" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 0. Màn hình mở thiệp: bìa hộ chiếu, bấm để mở và cất cánh -->
+  <div class="opening" id="opening">
+    <div class="opening__sky" aria-hidden="true">
+      <span class="cloud cloud--1"></span><span class="cloud cloud--2"></span>
+      <span class="cloud cloud--3"></span><span class="cloud cloud--4"></span>
+    </div>
+
+    <div class="passport" id="passport">
+      <div class="passport__page">
+        <p class="passport__page-title">VISA · THỊ THỰC · 簽證</p>
+        <div class="stamp stamp--round passport__stamp">
+          <span>APPROVED</span><b data-bind="routeCodes"></b><span data-bind="ceremonyDots"></span>
+        </div>
+        <p class="passport__page-note">Valid for: a lifetime of love</p>
+      </div>
+      <div class="passport__cover">
+        <p class="passport__title">HỘ CHIẾU HẠNH PHÚC</p>
+        <p class="passport__zh">幸 福 護 照</p>
+        <svg class="passport__emblem" viewBox="-40 -40 80 80" aria-hidden="true">
+          <circle r="30" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <ellipse rx="12" ry="30" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M-30 0H30M-26 -15H26M-26 15H26" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M0 9C-10 1-9-8-4-8C-2-8 0-6 0-4C0-6 2-8 4-8C9-8 10 1 0 9Z" fill="currentColor"/>
+          <text y="-34" text-anchor="middle" font-size="9" fill="currentColor">囍</text>
+        </svg>
+        <p class="passport__en">PASSPORT</p>
+        <p class="passport__names" data-bind="coupleFull"></p>
+        <p class="passport__route" data-bind="routeLine"></p>
+      </div>
+    </div>
+
+    <p class="opening__guest">Kính gửi<b id="opening-guest"></b></p>
+    <button class="opening__btn" id="btn-open" type="button">
+      <svg viewBox="-14 -12 28 24" aria-hidden="true"><path class="plane-shape"/></svg>
+      Mở thiệp &amp; cất cánh
+    </button>
+
+    <div class="runway" aria-hidden="true"></div>
+    <div class="takeoff" aria-hidden="true">
+      <span class="takeoff__trail"></span>
+      <svg viewBox="-14 -12 28 24"><path class="plane-shape"/></svg>
+    </div>
+  </div>
+
+  <!-- Tim rơi -->
+  <div class="heart-rain" id="heart-rain" aria-hidden="true"></div>
+
+  <!-- Nút điều khiển nổi -->
+  <button class="fab fab--scroll" id="btn-autoscroll" title="Tự động cuộn" aria-label="Tự động cuộn">
+    <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+  <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
+    <img src="assets/decor/icon-music.png" alt="" />
+  </button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <main class="card">
+
+    <!-- 1. Mở đầu: tên, chữ "Wedding Invitation", ảnh nghiêng -->
+    <section class="hero">
+      <p class="hero__names" data-anim="up" data-bind="coupleFull"></p>
+      <div class="hero__stage">
+        <img class="hero__pattern" src="assets/decor/pattern-wedding-invitation.png" alt="" aria-hidden="true" />
+        <div class="photo" data-anim="up">
+          <img class="tilt zoomable" style="--r:-3deg" data-src="hero" alt="Ảnh cưới" />
+          <div class="stamp stamp--round hero__stamp"><span>DEPARTED</span><b data-bind="routeCodes"></b><span data-bind="ceremonyDots"></span></div>
+          <div class="tag hero__tag"><span data-bind="flightNumber"></span> · ✈</div>
+        </div>
+      </div>
+      <p class="hero__tagline" data-anim="up" data-bind="tagline"></p>
+      <p class="hero__zh" data-anim="up">我們結婚了 · 囍</p>
+    </section>
+
+    <!-- 2. Phong thư: lời mời khách + lời nhắn -->
+    <section class="letter" data-anim="up">
+      <div class="envelope">
+        <img class="envelope__img" src="assets/decor/envelope.png" alt="" />
+        <div class="postage" aria-hidden="true">
+          <svg viewBox="-14 -12 28 24"><path class="plane-shape"/></svg>
+          <span>AIR MAIL</span><b>囍</b>
+        </div>
+        <div class="stamp stamp--round envelope__postmark" aria-hidden="true"><span>PAR AVION</span><b data-bind="routeCodes"></b><span data-bind="ceremonyDots"></span></div>
+        <div class="envelope__paper">
+          <p class="envelope__invite">Trân trọng kính mời</p>
+          <p class="envelope__guest" id="guest-name"></p>
+          <p class="envelope__text" data-bind="letter"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ngày cưới + lịch 3 ngày -->
+    <section class="date">
+      <p class="date__big" data-anim="left" data-bind="ceremonyYmd"></p>
+      <div class="calendar" id="calendar"><!-- render từ config.ceremony --></div>
+
+      <!-- Vé lên máy bay -->
+      <div class="pass" data-anim="up">
+        <div class="pass__main">
+          <p class="pass__head"><span data-bind="airline"></span><span>BOARDING PASS</span></p>
+          <div class="pass__route">
+            <div><b data-bind="fromCode"></b><small data-bind="fromCity"></small></div>
+            <svg class="pass__plane" viewBox="-14 -12 28 24" aria-hidden="true"><path class="plane-shape"/></svg>
+            <div><b data-bind="toCode"></b><small data-bind="toCity"></small></div>
+          </div>
+          <dl class="pass__grid">
+            <div class="pass__wide"><dt>Hành khách · Passenger</dt><dd id="pass-guest"></dd></div>
+            <div><dt>Chuyến bay</dt><dd data-bind="flightNumber"></dd></div>
+            <div><dt>Ngày · Date</dt><dd data-bind="ceremonyShort"></dd></div>
+            <div><dt>Lên tàu</dt><dd data-bind="ceremonyTime"></dd></div>
+            <div><dt>Cổng · Gate</dt><dd>♥</dd></div>
+            <div><dt>Ghế · Seat</dt><dd id="pass-seat"></dd></div>
+            <div><dt>Hạng</dt><dd>VIP</dd></div>
+          </dl>
+          <p class="pass__class" data-bind="seatClass"></p>
+        </div>
+        <div class="pass__stub">
+          <p>ONE WAY<br>TO FOREVER</p>
+          <div class="pass__barcode" aria-hidden="true"></div>
+          <p class="pass__codes" data-bind="routeCodes"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Save the date -->
+    <section class="save">
+      <div class="route route--heart" data-route="heart" aria-hidden="true"></div>
+      <div class="photo" data-anim="up"><img class="tilt zoomable" style="--r:1deg" data-src="saveTheDate" alt="Ảnh cưới" /></div>
+      <h2 class="deco-title deco-title--save" data-anim="right"><img src="assets/decor/text-save-the-date.png" alt="Save The Date" /></h2>
+      <p class="quote quote--right" data-anim="up" data-bind="saveTheDate"></p>
+    </section>
+
+    <!-- 5. Love – You + đếm ngược -->
+    <section class="love">
+      <div class="route route--love" data-route="love" aria-hidden="true"></div>
+      <div class="photo photo--wide" data-anim="up"><img class="tilt zoomable" style="--r:-3deg" data-src="love" alt="Ảnh cưới" /></div>
+      <p class="quote quote--left" data-anim="up" data-bind="grateful"></p>
+      <h2 class="deco-title deco-title--love" data-anim="left"><img src="assets/decor/text-love.png" alt="Love" /></h2>
+      <div class="photo photo--wide" data-anim="up"><img class="tilt zoomable" style="--r:-1deg" data-src="you" alt="Ảnh cưới" /></div>
+      <h2 class="deco-title deco-title--you" data-anim="right"><img src="assets/decor/text-you.png" alt="You" /></h2>
+
+      <p class="countdown__label" data-anim="up">✈ Cất cánh sau · Boarding in</p>
+      <div class="countdown" id="countdown" data-anim="up">
+        <div class="countdown__box"><b data-unit="days">0</b><small>ngày</small></div>
+        <div class="countdown__box"><b data-unit="hours">0</b><small>giờ</small></div>
+        <div class="countdown__box"><b data-unit="minutes">0</b><small>phút</small></div>
+        <div class="countdown__box"><b data-unit="seconds">0</b><small>giây</small></div>
+      </div>
+
+      <p class="quote quote--center" data-anim="up" data-bind="journey"></p>
+    </section>
+
+    <!-- 6. Wedding + lịch trình -->
+    <section class="wedding">
+      <div class="route route--wedding" data-route="wave" aria-hidden="true"></div>
+      <div class="photo" data-anim="up"><img class="tilt zoomable" style="--r:-1deg" data-src="wedding" alt="Ảnh cưới" /></div>
+      <h2 class="deco-title deco-title--wedding" data-anim="left"><img src="assets/decor/text-wedding.png" alt="Wedding" /></h2>
+
+      <div class="timeline">
+        <div class="route route--timeline" data-route="timeline" aria-hidden="true"></div>
+        <div class="timeline__items" id="timeline"><!-- render từ config.timeline (tối đa 3 mục) --></div>
+      </div>
+    </section>
+
+    <!-- 7. Groom & Bride -->
+    <section class="couple">
+      <div class="photo" data-anim="up">
+        <img class="tilt zoomable" style="--r:-3deg" data-src="couple" alt="Ảnh cưới" />
+        <div class="stamp stamp--rect couple__stamp"><span>ARRIVED · 入境</span><b data-bind="toCode"></b><span data-bind="ceremonyDots"></span></div>
+      </div>
+      <div class="couple__names" id="families"><!-- render từ config.groom/bride/families --></div>
+      <p class="quote quote--center" data-anim="up" data-bind="counting"></p>
+    </section>
+
+    <!-- 8. Địa điểm + bản đồ -->
+    <section class="address">
+      <div class="route route--address" data-route="address" aria-hidden="true"></div>
+      <h2 class="deco-title deco-title--address" data-anim="up"><img src="assets/decor/text-wedding-address.png" alt="Wedding Address" /></h2>
+      <p class="address__label" data-anim="up">Điểm đến · Destination</p>
+      <p class="address__name" data-anim="up" data-bind="venueName"></p>
+      <p class="address__line" data-anim="up" data-bind="venueAddress"></p>
+      <div class="map" data-anim="up">
+        <iframe id="map-frame" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="map__link" id="map-link" target="_blank" rel="noopener">Mở trong Google Map ↗</a>
+      </div>
+      <div class="photo photo--wide" data-anim="up"><img class="tilt zoomable" style="--r:2deg" data-src="address" alt="Ảnh cưới" /></div>
+      <p class="caps center" data-anim="up" data-bind="ending"></p>
+      <div class="photo photo--narrow" data-anim="up"><img class="tilt zoomable" style="--r:-3deg" data-src="ending" alt="Ảnh cưới" /></div>
+      <div class="route route--heart2" data-route="heart2" aria-hidden="true"></div>
+    </section>
+
+    <!-- 9. Xác nhận tham dự -->
+    <section class="rsvp" id="rsvp">
+      <form class="rsvp__form" id="rsvp-form" data-anim="up">
+        <h3>Xác nhận tham dự</h3>
+        <label>Họ và tên
+          <input name="name" placeholder="Nhập tên của bạn" maxlength="40" required />
+        </label>
+        <fieldset>
+          <legend>Bạn sẽ tham dự chứ?</legend>
+          <label class="radio"><input type="radio" name="attend" value="yes" checked /> Có, tôi sẽ tham dự</label>
+          <label class="radio"><input type="radio" name="attend" value="no" /> Tôi bận, rất tiếc không thể tham dự</label>
+        </fieldset>
+        <label>Số lượng người tham dự
+          <select name="count">
+            <option value="">Chọn số người tham dự</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </label>
+        <button type="submit">Gửi xác nhận</button>
+        <p class="rsvp__done" id="rsvp-done" hidden></p>
+      </form>
+    </section>
+
+    <!-- 10. Lời cảm ơn -->
+    <section class="thanks">
+      <h2 class="deco-title deco-title--thanks" data-anim="up"><img src="assets/decor/text-thank-you.png" alt="Thank You" /></h2>
+      <p class="thanks__text" data-anim="up" data-bind="thanks"></p>
+    </section>
+  </main>
+
+  <!-- Thanh dưới: lời chúc, bắn tim, RSVP -->
+  <div class="dock">
+    <ul class="wishes" id="wishes"></ul>
+    <div class="dock__bar">
+      <a class="dock__rsvp" href="#rsvp" aria-label="Xác nhận tham dự">RSVP</a>
+      <form class="wish-form" id="wish-form">
+        <input name="name" placeholder="Tên" maxlength="30" required />
+        <input name="text" placeholder="Gửi lời chúc..." maxlength="120" required />
+        <button type="submit" aria-label="Gửi">➤</button>
+      </form>
+      <button class="heart-btn" id="btn-heart" aria-label="Bắn tim"><img src="assets/decor/icon-heart.png" alt="" /> Bắn tim <span id="heart-count">0</span></button>
+    </div>
+  </div>
+
+  <!-- Xem ảnh phóng to -->
+  <div class="lightbox" id="lightbox" hidden><img alt="" /></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/flight.js"></script>
+</body>
+</html>

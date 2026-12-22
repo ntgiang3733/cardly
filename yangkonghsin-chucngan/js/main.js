@@ -300,10 +300,9 @@
     flyPlane();                                      // máy bay cất cánh
     document.body.classList.remove("locked");
     fallingHearts();
-    const touched = userTouched();
+    hintScroll(userTouched());                       // cùng lúc đó màn hình trôi lên
     await wait(2700);
     hero.classList.add("flown");
-    if (!touched()) hintScroll(touched);
   }
 
   /* ---------- Gợi ý cuộn: tự trôi lên một chút để lộ phần tiếp theo; khách chạm vào là dừng ---------- */
@@ -312,7 +311,7 @@
     ["touchstart", "wheel", "keydown", "mousedown"].forEach((e) => addEventListener(e, () => { hit = true; }, { once: true, passive: true }));
     return () => hit;
   }
-  function hintScroll(touched, ms = 2600) {
+  function hintScroll(touched, ms = 1600) {
     if (reduced) return;
     const from = scrollY;
     const dist = hero.getBoundingClientRect().bottom - innerHeight * 0.7; // phần sau hiện khoảng 30% màn hình

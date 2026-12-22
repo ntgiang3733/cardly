@@ -48,7 +48,7 @@ window.CARD = {
     polaroids: ["assets/photos/album-4.webp", "assets/photos/album-6.webp"], // 2 ảnh trong phong bì
     cover: "assets/photos/cover.webp",
     wide: "assets/photos/thanks.webp",
-    strip: ["assets/photos/album-2.webp", "assets/photos/album-7.webp"],
+    strip: ["assets/photos/strip-gate.webp", "assets/photos/strip-garden.webp"],
     groom: "assets/photos/groom-arch.webp",
     bride: "assets/photos/bride-garden.webp",
     thanks: "assets/photos/album-1.webp",

@@ -41,7 +41,7 @@ Những chỗ **không** đọc từ config.js, phải sửa thẳng:
 
 - Ảnh cưới trong `assets/photos/` (webp/jpg đều được), nên nén còn khoảng 200–400 KB mỗi ảnh.
 - Album: thêm/bớt ảnh trong `album`, chiều cao album tự co giãn theo số ảnh. `pos` là phần ảnh giữ lại khi cắt (`"50% 0%"` = giữ phần trên).
-- `assets/photos/og-couple.jpg` (1200×630): ảnh xem trước khi gửi link.
+- `assets/photos/og-garden.jpg` (1200×630): ảnh xem trước khi gửi link.
 
 ## Gửi cho từng khách
 

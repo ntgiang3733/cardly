@@ -1,0 +1,56 @@
+/* Font riêng, biến màu và khung trang */
+
+@font-face {
+  font-family: "Lora";
+  src: url("https://w.ladicdn.com/691804d3a89f3900120ca482/lora-regular-20260507122944-joqic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Mozart Script";
+  src: url("https://w.ladicdn.com/691804d3a89f3900120ca482/mozartscript-regular-20260630084615-fx8uh.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Noto Serif Display";
+  src: url("https://w.ladicdn.com/691804d3a89f3900120ca482/notoserifdisplay-variablefont_wdthwght-20260708083957-t-7p3.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "1FTV VIP Lazuardi";
+  src: url("https://w.ladicdn.com/691804d3a89f3900120ca482/1ftv-vip-lazuardi-20260623105043-0zc9k.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "UTM Amherst";
+  src: url("https://w.ladicdn.com/691804d3a89f3900120ca482/utm-amherst-20260707020417-bkqmt.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("https://w.ladicdn.com/691804d3a89f3900120ca482/cinzeldecorative-regular-20260608072146-oxrr_.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyon Script";
+  src: url("https://w.ladicdn.com/691804d3a89f3900120ca482/pinyonscript-regular-20260623062843-wen-v.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "1FTV VIP High Spirited";
+  src: url("https://w.ladicdn.com/691804d3a89f3900120ca482/1ftv-vip-high-spirited-20260517150751-hrtrm.otf");
+}
+
+:root {
+  --color-navy: rgb(42, 42, 82);
+  --color-gold: rgb(179, 115, 37);
+}
+
+body {
+  direction: ltr;
+  font-family: "Open Sans", sans-serif;
+}
+
+.ladi-wraper {
+  width: 420px;
+  margin: 0 auto;
+}

@@ -1,0 +1,441 @@
+/* love-story: Love story, album ảnh (#SECTION18) */
+
+#SECTION18 {
+  height: 1546.68px;
+}
+
+#IMAGE435 > .ladi-image > .ladi-image-background,
+#IMAGE436 > .ladi-image > .ladi-image-background,
+#IMAGE437 > .ladi-image > .ladi-image-background,
+#IMAGE438 > .ladi-image > .ladi-image-background,
+#IMAGE445 > .ladi-image > .ladi-image-background,
+#IMAGE446 > .ladi-image > .ladi-image-background {
+  top: 0px;
+  left: 0px;
+  width: 420px;
+  height: 421px;
+  background-image: url("https://w.ladicdn.com/s750x750/691804d3a89f3900120ca482/bg-20260630071016-unvf4.png");
+}
+
+#IMAGE435 {
+  width: 420px;
+  height: 410px;
+  top: 1136.68px;
+  left: 1.0211px;
+}
+
+#IMAGE436 {
+  width: 420px;
+  height: 410px;
+  top: 814.782px;
+  left: 0px;
+}
+
+#IMAGE437 {
+  width: 420px;
+  height: 419.692px;
+  top: 395.09px;
+  left: 1.0211px;
+}
+
+#IMAGE438 {
+  width: 420px;
+  height: 410px;
+  top: 0px;
+  left: 0.181px;
+}
+
+#IMAGE439 > .ladi-image > .ladi-image-background {
+  top: 0px;
+  left: 0px;
+  width: 420px;
+  height: 720.757px;
+  background-image: url("https://w.ladicdn.com/s750x1050/691804d3a89f3900120ca482/1-20260703032350-n3w3p.png");
+}
+
+#IMAGE439 {
+  width: 420px;
+  height: 720.757px;
+  top: 808.352px;
+  left: -501.378px;
+}
+
+#GALLERY4 {
+  width: 420px;
+  height: 729.897px;
+  top: 816.783px;
+  left: 0px;
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-view .ladi-gallery-view-arrow {
+  background-image: url("data:image/svg+xml;utf8, %3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22rgba(255%2C%20255%2C%20255%2C%201)%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M7.00015%200.585938L18.4144%2012.0002L7.00015%2023.4144L5.58594%2022.0002L15.5859%2012.0002L5.58594%202.00015L7.00015%200.585938Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-control .ladi-gallery-control-arrow {
+  background-image: url("data:image/svg+xml;utf8, %3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22rgba(255%2C%20255%2C%20255%2C%201)%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M7.00015%200.585938L18.4144%2012.0002L7.00015%2023.4144L5.58594%2022.0002L15.5859%2012.0002L5.58594%202.00015L7.00015%200.585938Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");
+}
+
+#GALLERY4 > .ladi-gallery > .ladi-gallery-view {
+  height: calc(100% - 90px);
+}
+
+#GALLERY4 > .ladi-gallery > .ladi-gallery-control {
+  height: 80px;
+}
+
+#GALLERY4 > .ladi-gallery > .ladi-gallery-control > .ladi-gallery-control-box > .ladi-gallery-control-item {
+  width: 80px;
+  height: 80px;
+  margin-right: 10px;
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-view-item[data-index="0"] {
+  background-image: url("https://w.ladicdn.com/s750x1050/691804d3a89f3900120ca482/has01781-20260922161046-7nvxd.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-control-item[data-index="0"] {
+  background-image: url("https://w.ladicdn.com/s400x400/691804d3a89f3900120ca482/has01781-20260922161046-7nvxd.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-view-item[data-index="1"] {
+  background-image: url("https://w.ladicdn.com/s750x1050/691804d3a89f3900120ca482/72-20260922160210-jeg_a.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-control-item[data-index="1"] {
+  background-image: url("https://w.ladicdn.com/s400x400/691804d3a89f3900120ca482/72-20260922160210-jeg_a.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-view-item[data-index="2"] {
+  background-image: url("https://w.ladicdn.com/s750x1050/691804d3a89f3900120ca482/6-20260922160208-jrffo.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-control-item[data-index="2"] {
+  background-image: url("https://w.ladicdn.com/s400x400/691804d3a89f3900120ca482/6-20260922160208-jrffo.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-view-item[data-index="3"] {
+  background-image: url("https://w.ladicdn.com/s750x1050/691804d3a89f3900120ca482/4-20260922160206-pob2e.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-control-item[data-index="3"] {
+  background-image: url("https://w.ladicdn.com/s400x400/691804d3a89f3900120ca482/4-20260922160206-pob2e.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-view-item[data-index="4"] {
+  background-image: url("https://w.ladicdn.com/s750x1050/691804d3a89f3900120ca482/3-20260922160205-um9re.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-control-item[data-index="4"] {
+  background-image: url("https://w.ladicdn.com/s400x400/691804d3a89f3900120ca482/3-20260922160205-um9re.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-view-item[data-index="5"] {
+  background-image: url("https://w.ladicdn.com/s750x1050/691804d3a89f3900120ca482/184-20260922155933-5vpoc.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-control-item[data-index="5"] {
+  background-image: url("https://w.ladicdn.com/s400x400/691804d3a89f3900120ca482/184-20260922155933-5vpoc.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-view-item[data-index="6"] {
+  background-image: url("https://w.ladicdn.com/s750x1050/691804d3a89f3900120ca482/138-20260922155905-lsusg.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-control-item[data-index="6"] {
+  background-image: url("https://w.ladicdn.com/s400x400/691804d3a89f3900120ca482/138-20260922155905-lsusg.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-view-item[data-index="7"] {
+  background-image: url("https://w.ladicdn.com/s750x1050/691804d3a89f3900120ca482/139-20260922155907-c2suu.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-control-item[data-index="7"] {
+  background-image: url("https://w.ladicdn.com/s400x400/691804d3a89f3900120ca482/139-20260922155907-c2suu.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-view-item[data-index="8"] {
+  background-image: url("https://w.ladicdn.com/s750x1050/691804d3a89f3900120ca482/013-20260922155744-e7ckg.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-control-item[data-index="8"] {
+  background-image: url("https://w.ladicdn.com/s400x400/691804d3a89f3900120ca482/013-20260922155744-e7ckg.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-view-item[data-index="9"] {
+  background-image: url("https://w.ladicdn.com/s750x1050/691804d3a89f3900120ca482/113-20260922155839-hbkqu.jpg");
+}
+
+#GALLERY4 .ladi-gallery .ladi-gallery-control-item[data-index="9"] {
+  background-image: url("https://w.ladicdn.com/s400x400/691804d3a89f3900120ca482/113-20260922155839-hbkqu.jpg");
+}
+
+#GROUP207.ladi-animation > .ladi-group {
+  animation-name: fadeInUp;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#GROUP207 {
+  width: 113.5px;
+  height: 139px;
+  top: 21.332px;
+  left: 130.75px;
+}
+
+#HEADLINE289 {
+  top: 0px;
+  left: 0px;
+  width: 73px;
+}
+
+#HEADLINE289 > .ladi-headline,
+#HEADLINE290 > .ladi-headline,
+#HEADLINE291 > .ladi-headline,
+#HEADLINE292 > .ladi-headline {
+  font-family: "UTM Amherst";
+  font-size: 51px;
+  line-height: 1.6;
+  color: var(--color-navy);
+  text-align: center;
+}
+
+#HEADLINE290 {
+  width: 67px;
+  top: 19px;
+  left: 23px;
+}
+
+#HEADLINE291 {
+  width: 72px;
+  top: 57px;
+  left: 6px;
+}
+
+#HEADLINE292 {
+  width: 61px;
+  top: 57px;
+  left: 52.5px;
+}
+
+#HEADLINE293 > .ladi-headline:hover,
+#HEADLINE294 > .ladi-headline:hover,
+#HEADLINE295 > .ladi-headline:hover {
+  opacity: 1;
+}
+
+#HEADLINE293 > .ladi-headline {
+  font-family: "Mozart Script";
+  font-size: 32px;
+  line-height: 1.6;
+  color: var(--color-navy);
+  text-align: center;
+}
+
+#HEADLINE293.ladi-animation > .ladi-headline,
+#HEADLINE294.ladi-animation > .ladi-headline,
+#HEADLINE295.ladi-animation > .ladi-headline {
+  animation-name: fadeInUp;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE293 {
+  width: 139px;
+  top: 21.332px;
+  left: 130.75px;
+}
+
+#IMAGE440:hover > .ladi-image,
+#IMAGE441:hover > .ladi-image,
+#IMAGE442:hover > .ladi-image,
+#IMAGE443:hover > .ladi-image,
+#IMAGE444:hover > .ladi-image {
+  opacity: 1;
+}
+
+#IMAGE440.ladi-animation > .ladi-image,
+#IMAGE444.ladi-animation > .ladi-image {
+  animation-name: fadeInRight;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#IMAGE440 {
+  width: 177.645px;
+  height: 251.763px;
+  top: 96.332px;
+  left: 243.25px;
+}
+
+#IMAGE440 > .ladi-image > .ladi-image-background {
+  width: 377.644px;
+  height: 251.763px;
+  top: 0px;
+  left: -101px;
+  background-image: url("https://w.ladicdn.com/s700x600/691804d3a89f3900120ca482/dsc_1486-20260922160028-ajovd.jpg");
+}
+
+#IMAGE441.ladi-animation > .ladi-image,
+#IMAGE442.ladi-animation > .ladi-image,
+#IMAGE443.ladi-animation > .ladi-image {
+  animation-name: fadeInLeft;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#IMAGE441 {
+  width: 136.938px;
+  height: 182.406px;
+  top: 122.332px;
+  left: 0px;
+}
+
+#IMAGE441 > .ladi-image > .ladi-image-background {
+  width: 273.609px;
+  height: 182.406px;
+  top: -1px;
+  left: -62px;
+  background-image: url("https://w.ladicdn.com/s600x500/691804d3a89f3900120ca482/dsc_0974-20260922160026-et1wk.jpg");
+}
+
+#IMAGE442 {
+  width: 94.1935px;
+  height: 125.469px;
+  top: 179.269px;
+  left: 142.75px;
+}
+
+#IMAGE442 > .ladi-image > .ladi-image-background {
+  width: 188.203px;
+  height: 125.469px;
+  top: 0px;
+  left: -50px;
+  background-image: url("https://w.ladicdn.com/s500x450/691804d3a89f3900120ca482/dsc_1098-20260922160027-vlwt2.jpg");
+}
+
+#HEADLINE294 {
+  width: 214px;
+  top: 341.095px;
+  left: 0px;
+}
+
+#HEADLINE294 > .ladi-headline {
+  font-family: "Roboto Slab", serif;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-navy);
+  text-align: right;
+}
+
+#IMAGE443 {
+  width: 269.75px;
+  height: 334.407px;
+  top: 427.243px;
+  left: 0px;
+}
+
+#IMAGE443 > .ladi-image > .ladi-image-background {
+  width: 503.111px;
+  height: 335.407px;
+  top: 0px;
+  left: -78px;
+  background-image: url("https://w.ladicdn.com/s850x650/691804d3a89f3900120ca482/dsc_1704-20260922160136-kqfpj.jpg");
+}
+
+#IMAGE444 {
+  width: 143.25px;
+  height: 266.407px;
+  top: 379.91px;
+  left: 276.75px;
+}
+
+#IMAGE444 > .ladi-image > .ladi-image-background {
+  width: 200px;
+  height: 266.407px;
+  top: 0px;
+  left: -23px;
+  background-image: url("https://w.ladicdn.com/s550x600/691804d3a89f3900120ca482/dsc_1549-20260922160134-zbdhr.jpg");
+}
+
+#HEADLINE295 {
+  width: 118px;
+  top: 680.095px;
+  left: 280.75px;
+}
+
+#HEADLINE295 > .ladi-headline {
+  font-family: "Roboto Slab", serif;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-navy);
+  text-transform: uppercase;
+  text-align: left;
+}
+
+#IMAGE445 {
+  width: 420px;
+  height: 410px;
+  top: 254.09px;
+  left: -674px;
+}
+
+#IMAGE446 {
+  width: 420px;
+  height: 410px;
+  top: 284.09px;
+  left: -674px;
+}
+
+#GROUP208.ladi-animation > .ladi-group {
+  animation-name: fadeInLeft;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#GROUP208 {
+  width: 93px;
+  height: 17px;
+  top: 53.832px;
+  left: 0px;
+}
+
+#LINE54 {
+  top: 0px;
+  left: 0px;
+  width: 92px;
+}
+
+#LINE54 > .ladi-line {
+  width: 100%;
+  padding: 8px 0px;
+}
+
+#LINE54 > .ladi-line > .ladi-line-container {
+  border-top: 1px solid var(--color-navy);
+  border-right: 1px solid var(--color-navy);
+  border-bottom: 1px solid var(--color-navy);
+  border-left: 0px !important;
+}
+
+#SHAPE51 svg:last-child {
+  fill: var(--color-navy);
+}
+
+#SHAPE51 {
+  width: 8.28427px;
+  height: 8.7654px;
+  top: 3px;
+  left: 84.7157px;
+}
+
+#SHAPE51.ladi-animation > .ladi-shape {
+  animation-name: pulse;
+  animation-delay: 0s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}

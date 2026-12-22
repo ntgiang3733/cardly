@@ -127,7 +127,9 @@ img.el { height: var(--h, auto); }
 .sec--hero {
   --hero-h: max(688px, calc(100vh / var(--zoom, 1)));
   --dy: calc((var(--hero-h) - 688px) / 2);
-  height: var(--hero-h);
+  /* --screen-h (main.js): Safari iPhone cho trang hiện cả phía sau thanh địa chỉ, vùng đó không nằm trong svh.
+     Nền kéo dài hết màn hình, còn nội dung vẫn canh giữa theo phần nhìn thấy (--hero-h). */
+  height: max(var(--hero-h), calc(var(--screen-h, 0px) / var(--zoom, 1)));
   background: var(--white);
 }
 @supports (height: 100svh) {

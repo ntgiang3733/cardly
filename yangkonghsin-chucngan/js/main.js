@@ -98,6 +98,7 @@
     const z = (Math.min(document.documentElement.clientWidth, 480) / 380).toFixed(4);
     card.style.zoom = z;
     card.style.setProperty("--zoom", z); // CSS dùng để tính chiều cao hero vừa kín màn hình
+    card.style.setProperty("--screen-h", matchMedia("(pointer: coarse)").matches ? `${screen.height}px` : "0px");
   };
   fit();
   addEventListener("resize", fit);

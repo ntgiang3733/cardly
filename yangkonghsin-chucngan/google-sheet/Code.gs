@@ -1,10 +1,10 @@
 /**
- * Nhận "Xác nhận tham dự" từ thiệp cưới NA04 và ghi vào Google Sheet này.
+ * Nhận "Xác nhận tham dự" từ thiệp cưới Cung Minh & Chúc Ngân và ghi vào Google Sheet này.
  * Cài đặt: xem google-sheet/README.md.
  */
 
 const SHEET_NAME = "Xác nhận";
-const HEADERS = ["Thời gian", "Họ và tên", "Tham dự", "Số người", "Khách mời của", "Lời nhắn", "Link mời (?to=)"];
+const HEADERS = ["Thời gian", "Họ và tên", "Tham dự", "Số người", "Khách mời của", "Lời chúc", "Tên trên link mời", "Giờ mời"];
 const MAX_GUESTS = 10;
 
 function doPost(e) {
@@ -23,6 +23,7 @@ function doPost(e) {
       clean_(d.guestOf, 30),
       clean_(d.message, 500),
       clean_(d.to, 60),
+      clean_(d.gio, 5),
     ]);
     return json_({ ok: true });
   } catch (err) {

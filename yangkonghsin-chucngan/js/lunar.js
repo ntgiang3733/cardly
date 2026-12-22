@@ -79,18 +79,11 @@ window.Lunar = (function () {
 
   const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
   const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
-  const ZH_CAN = "甲乙丙丁戊己庚辛壬癸";
-  const ZH_CHI = "子丑寅卯辰巳午未申酉戌亥";
-  const ZH_NUM = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二"];
 
-  /** (y, m, d) dương lịch → chữ âm lịch theo ngôn ngữ */
-  function text(y, m, d, lang) {
+  /** (y, m, d) dương lịch → chữ âm lịch */
+  function text(y, m, d) {
     const l = lunar(new Date(y, m - 1, d));
-    if (lang === "zh") {
-      const day = l.day <= 10 ? "初" + ZH_NUM[l.day] : l.day < 20 ? "十" + ZH_NUM[l.day - 10] : l.day === 20 ? "二十" : l.day < 30 ? "廿" + ZH_NUM[l.day - 20] : "三十";
-      return `（農曆${ZH_CAN[(l.year + 6) % 10]}${ZH_CHI[(l.year + 8) % 12]}年${l.leap ? "閏" : ""}${ZH_NUM[l.month]}月${day}）`;
-    }
-    return `(Tức ngày ${l.day} tháng ${l.leap ? "nhuận " : ""}${l.month} năm ${CAN[(l.year + 6) % 10]} ${CHI[(l.year + 8) % 12]})`;
+    return `(Nhằm ngày ${String(l.day).padStart(2, "0")} tháng ${l.leap ? "nhuận " : ""}${String(l.month).padStart(2, "0")} năm ${CAN[(l.year + 6) % 10]} ${CHI[(l.year + 8) % 12]})`;
   }
 
   return { lunar, text };

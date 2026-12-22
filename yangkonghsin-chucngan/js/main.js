@@ -9,61 +9,48 @@
   const params = new URLSearchParams(location.search);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Ngôn ngữ ---------- */
-  let lang = params.get("lang") === "zh" ? "zh" : params.get("lang") === "vi" ? "vi" : C.lang || "vi";
-  // Chữ song ngữ { vi, zh } → chuỗi theo ngôn ngữ đang chọn
-  const t = (v) => (v && typeof v === "object" && ("vi" in v || "zh" in v) ? v[lang] ?? v.vi : v);
-
+  /* ---------- Chữ trên giao diện ---------- */
   const UI = {
-    vi: {
-      to: "Gửi", tapToOpen: "Chạm vào con dấu để mở thiệp",
-      cdD: "Ngày", cdH: "Giờ", cdM: "Phút", cdS: "Giây",
-      groomSide: "NHÀ TRAI", brideSide: "NHÀ GÁI", map: "Chỉ đường",
-      groom: "Chú rể", bride: "Cô dâu",
-      namePh: "Tên của bạn", msgPh: "Gửi lời nhắn đến dâu rể", yes: "Có, tôi sẽ tham dự", no: "Không, tôi không thể tham dự",
-      guestsPh: "Số người tham dự", guestOf: "Khách mời của", submit: "GỬI LỜI NHẮN VÀ XÁC NHẬN",
-      gift: "GỬI QUÀ MỪNG CƯỚI", giftTitle: "Hộp mừng cưới", copy: "Sao chép số tài khoản", copied: "Đã sao chép ✓",
-      needName: "Bạn vui lòng nhập tên nhé.", sending: "Đang gửi…",
-      thanksYes: "Cảm ơn bạn! Hẹn gặp bạn trong ngày vui nhé ♥", thanksNo: "Cảm ơn lời nhắn của bạn ♥",
-      failed: "Chưa gửi được, bạn thử lại giúp mình nhé.", switchTo: "中文",
-    },
-    zh: {
-      to: "致", tapToOpen: "輕觸封蠟 · 開啟喜帖",
-      cdD: "天", cdH: "時", cdM: "分", cdS: "秒",
-      groomSide: "男方家長", brideSide: "女方家長", map: "導航",
-      groom: "新郎", bride: "新娘",
-      namePh: "您的姓名", msgPh: "給新人的祝福", yes: "我會出席", no: "很遺憾無法出席",
-      guestsPh: "出席人數", guestOf: "您是哪一方的賓客", submit: "送出祝福與回覆",
-      gift: "禮金祝福", giftTitle: "禮金", copy: "複製帳號", copied: "已複製 ✓",
-      needName: "請輸入您的姓名。", sending: "傳送中…",
-      thanksYes: "謝謝您！期待在婚禮上與您相見 ♥", thanksNo: "謝謝您的祝福 ♥",
-      failed: "傳送失敗，請再試一次。", switchTo: "Tiếng Việt",
-    },
+    to: "Gửi", tapToOpen: "Chạm vào con dấu để mở thiệp",
+    cdD: "Ngày", cdH: "Giờ", cdM: "Phút", cdS: "Giây",
+    groomSide: "NHÀ TRAI", brideSide: "NHÀ GÁI", map: "Chỉ đường", ceremony: "Giờ lễ", party: "Giờ tiệc",
+    groom: "Chú rể", bride: "Cô dâu",
+    namePh: "Tên của bạn", msgPh: "Gửi lời nhắn đến dâu rể", yes: "Có, tôi sẽ tham dự", no: "Không, tôi không thể tham dự",
+    guestsPh: "Số người tham dự", guestOf: "Khách mời của", submit: "GỬI LỜI NHẮN VÀ XÁC NHẬN",
+    gift: "GỬI QUÀ MỪNG CƯỚI", giftTitle: "Hộp mừng cưới", copy: "Sao chép số tài khoản", copied: "Đã sao chép ✓",
+    needName: "Bạn vui lòng nhập tên nhé.", sending: "Đang gửi…",
+    thanksYes: "Cảm ơn bạn! Hẹn gặp bạn trong ngày vui nhé ♥", thanksNo: "Cảm ơn lời nhắn của bạn ♥",
+    failed: "Chưa gửi được, bạn thử lại giúp mình nhé.",
   };
-  const ui = (k) => UI[lang][k];
+  const ui = (k) => UI[k];
 
-  /* ---------- Ngày giờ (đọc theo múi giờ ghi trong event.date) ---------- */
-  const when = new Date(C.event.date);
-  const tz = C.event.date.match(/([+-])(\d\d):(\d\d)$/);
+  /* ---------- Ngày giờ (đọc theo múi giờ event.tz) ---------- */
+  // Giờ mời riêng theo link (?gio=10:00, lấy từ trang get-links/) thay cho giờ tiệc trong config
+  const gio = params.get("gio")?.trim().match(/^([01]\d|2[0-3]):[0-5]\d$/)?.[0];
+  const partyTime = gio || C.event.partyTime;
+  const when = new Date(`${C.event.date}T${C.event.ceremonyTime || partyTime || "00:00"}:00${C.event.tz}`);
+  const tz = C.event.tz.match(/([+-])(\d\d):(\d\d)$/);
   const offset = tz ? (tz[1] === "-" ? -1 : 1) * (+tz[2] * 60 + +tz[3]) : 420;
   const local = new Date(when.getTime() + offset * 60e3);
   const Y = local.getUTCFullYear(), M = local.getUTCMonth(), D = local.getUTCDate();
-  const hh = local.getUTCHours(), mm = local.getUTCMinutes(), wd = local.getUTCDay();
+  const wd = local.getUTCDay();
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const VI_WD = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
   const guestParam = params.get("to")?.trim().slice(0, 60) || "";
 
-  const withZh = (p) => ({ ...p, display: p.zhName ? `${p.name} · ${p.zhName}` : p.name });
+  // Dòng nhỏ dưới tên: vai vế · tên chữ Hán
+  const withSub = (p) => ({ ...p, sub: [p.role, p.altName].filter(Boolean).join(" · ") });
   const data = () => ({
     ...C,
-    groom: withZh(C.groom),
-    bride: withZh(C.bride),
-    guest: guestParam || t(C.defaultGuest),
+    groom: withSub(C.groom),
+    bride: withSub(C.bride),
+    guest: guestParam || C.defaultGuest,
     dateDots: `${pad(D)}.${pad(M + 1)}.${Y}`,
     dateShort: `${pad(D)}.${pad(M + 1)}.${Y}`,
-    timeText: lang === "zh" ? `${hh < 12 ? "上午" : "下午"} ${hh % 12 || 12}:${pad(mm)}` : `${pad(hh)} giờ ${pad(mm)}`,
-    weekday: lang === "zh" ? `星期${"日一二三四五六"[wd]}` : VI_WD[wd],
-    lunarText: window.Lunar ? window.Lunar.text(Y, M + 1, D, lang) : "",
+    ceremonyText: C.event.ceremonyTime && `${ui("ceremony")}: ${C.event.ceremonyTime}`,
+    partyText: partyTime && `${ui("party")}: ${partyTime}`,
+    weekday: VI_WD[wd],
+    lunarText: window.Lunar ? window.Lunar.text(Y, M + 1, D) : "",
     monthName: MONTHS[M],
     routeText: `${C.flight.from} ✈ ${C.flight.to} · Wedding Flight`,
     routeLong: `${C.flight.from} ✈ ${C.flight.to}`,
@@ -71,22 +58,18 @@
   });
   const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
 
-  /* ---------- Đổ nội dung (gọi lại khi đổi ngôn ngữ) ---------- */
+  /* ---------- Đổ nội dung ---------- */
   function render() {
     const d = data();
-    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "vi";
     $$("[data-bind]").forEach((el) => {
-      const v = t(get(d, el.dataset.bind)) ?? "";
+      const v = get(d, el.dataset.bind) ?? "";
       if (el.hasAttribute("data-html")) el.innerHTML = v;
       else el.textContent = v;
     });
     $$("[data-i18n]").forEach((el) => { el.textContent = ui(el.dataset.i18n); });
     $$("[data-i18n-ph]").forEach((el) => { el.placeholder = ui(el.dataset.i18nPh); });
-    $("#langBtn").textContent = ui("switchTo");
-    const sel = $("#guestOf"), picked = sel.selectedIndex;
-    sel.innerHTML = `<option value="">${esc(ui("guestOf"))}</option>` +
-      C.rsvp.guestOf.map((o) => `<option value="${esc(o.vi ?? o)}">${esc(t(o))}</option>`).join("");
-    sel.selectedIndex = Math.max(0, picked);
+    $("#guestOf").innerHTML = `<option value="">${esc(ui("guestOf"))}</option>` +
+      C.rsvp.guestOf.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("");
     $("#giftList").innerHTML = C.gifts.map(giftCard).join("");
   }
 
@@ -95,7 +78,7 @@
   const giftCard = (g) => {
     // Mã QR VietQR chỉ tạo khi đã điền số tài khoản thật (toàn chữ số)
     const qr = g.qr || (g.bankId && /^\d[\d\s]*$/.test(g.number) ? vietQr(g) : "");
-    return `<div class="gift"><h4>${esc(t(g.title))}</h4>` +
+    return `<div class="gift"><h4>${esc(g.title)}</h4>` +
       (qr ? `<img src="${esc(qr)}" alt="QR" loading="lazy">` : "") +
       `<div>${esc(g.bank)}</div><div class="gift__num">${esc(g.number)}</div><div>${esc(g.holder)}</div>` +
       `<button type="button" data-copy="${esc(g.number)}">${esc(ui("copy"))}</button></div>`;
@@ -105,17 +88,17 @@
   $$("[data-href]").forEach((el) => { el.href = get(C, el.dataset.href) || "#"; });
   if (guestParam) document.title = `${guestParam} — ${document.title}`;
   render();
-
-  $("#langBtn").onclick = () => {
-    lang = lang === "zh" ? "vi" : "zh";
-    params.set("lang", lang);
-    history.replaceState(null, "", `${location.pathname}?${params}${location.hash}`);
-    render();
-  };
+  const times = [C.event.ceremonyTime, partyTime].filter(Boolean).length;
+  $(".sec--pass").classList.toggle("no-time", times === 0);
+  $(".sec--pass").classList.toggle("one-time", times === 1);
 
   /* ---------- Khung 380px co giãn theo màn hình ---------- */
   const card = $("#card");
-  const fit = () => { card.style.zoom = (Math.min(document.documentElement.clientWidth, 480) / 380).toFixed(4); };
+  const fit = () => {
+    const z = (Math.min(document.documentElement.clientWidth, 480) / 380).toFixed(4);
+    card.style.zoom = z;
+    card.style.setProperty("--zoom", z); // CSS dùng để tính chiều cao hero vừa kín màn hình
+  };
   fit();
   addEventListener("resize", fit);
 
@@ -140,9 +123,6 @@
     ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => `<span class="wd">${d}</span>`).join("") +
     "<span></span>".repeat(first) +
     Array.from({ length: days }, (_, i) => `<span class="day${i + 1 === D ? " on" : ""}">${i + 1}</span>`).join("");
-
-  /* ---------- Dresscode ---------- */
-  $("#dresscode").innerHTML = C.dresscode.map((c) => `<span style="background:${esc(c)}"></span>`).join("");
 
   /* ---------- Album 2 cột (cao/thấp xen kẽ) ---------- */
   const album = $("#album");
@@ -200,11 +180,13 @@
 
   /* ---------- Nhạc nền ---------- */
   const audio = $("#music"), musicBtn = $("#musicBtn");
-  const play = () => audio.play().then(() => musicBtn.classList.add("playing")).catch(() => {});
+  const play = () => audio.play().catch(() => {}); // trình duyệt chặn thì khách bấm nút nhạc
   if (C.music) {
     audio.src = C.music;
     musicBtn.hidden = false;
-    musicBtn.onclick = () => (audio.paused ? play() : (audio.pause(), musicBtn.classList.remove("playing")));
+    musicBtn.onclick = () => (audio.paused ? play() : audio.pause());
+    audio.onplay = audio.onpause = () => musicBtn.classList.toggle("playing", !audio.paused); // nút luôn đúng trạng thái thật
+    // Rời tab / khoá màn hình / sang app khác thì tắt nhạc, quay lại thì phát tiếp
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && !audio.paused) { audio.pause(); audio.dataset.resume = "1"; }
       else if (!document.hidden && audio.dataset.resume) { delete audio.dataset.resume; play(); }
@@ -266,6 +248,38 @@
     requestAnimationFrame(step);
   }
 
+  /* ---------- Bản đồ: máy bay bay qua lại Việt Nam ↔ Đài Loan khi phần này trên màn hình ---------- */
+  const routeMap = $("#routeMap");
+  const route = $(".route-map__line"), routeMask = $(".route-map__mask"), routePlane = $(".route-map__plane");
+  const routeLen = route.getTotalLength();
+  const FLY = 6000, REST = 900; // ms bay một chiều, ms nghỉ ở mỗi đầu
+  let routeT = 0, routeLast = 0, routeRaf = 0;
+  routeMask.style.strokeDasharray = routeLen;
+  function drawRoute() {
+    const leg = Math.floor(routeT / (FLY + REST)), back = leg % 2 === 1;
+    const x = Math.min(1, (routeT % (FLY + REST)) / FLY), e = (1 - Math.cos(Math.PI * x)) / 2;
+    const at = routeLen * (back ? 1 - e : e);
+    const p = route.getPointAtLength(at);
+    const a = route.getPointAtLength(Math.max(0, at - 5)), b = route.getPointAtLength(Math.min(routeLen, at + 5));
+    const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + (back ? 180 : 0);
+    routePlane.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${deg}) scale(${0.95 + 0.45 * Math.sin(Math.PI * e)})`);
+    routeMask.style.strokeDashoffset = leg ? 0 : routeLen * (1 - e); // lượt đầu vẽ dần đường bay, sau đó giữ nguyên
+  }
+  function stepRoute(now) {
+    routeT += Math.min(100, now - routeLast);
+    routeLast = now;
+    drawRoute();
+    routeRaf = requestAnimationFrame(stepRoute);
+  }
+  if (reduced) routeT = FLY; // giảm chuyển động: hiện sẵn đường bay, máy bay đứng yên ở điểm đến
+  drawRoute();
+  if (!reduced) {
+    new IntersectionObserver(([en]) => {
+      cancelAnimationFrame(routeRaf);
+      if (en.isIntersecting) { routeLast = performance.now(); routeRaf = requestAnimationFrame(stepRoute); }
+    }, { threshold: 0.4 }).observe(routeMap);
+  }
+
   /* ---------- Mở phong bì ---------- */
   const hero = $("#hero");
   let opened = false;
@@ -314,21 +328,25 @@
       guests: attend === "yes" ? Math.min(10, Math.max(1, parseInt(f.guests.value, 10) || 1)) : 0,
       guestOf: f.guestOf.value,
       to: guestParam,
-      lang,
+      gio: gio || "",
     };
     const btn = $("button", form);
     btn.disabled = true;
     toast(ui("sending"), 0);
     try {
-      if (C.rsvp.endpoint) {
-        // text/plain để không bị CORS preflight với Google Apps Script
-        const opts = { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) };
-        try { await fetch(C.rsvp.endpoint, opts); }
-        catch (err) { if (err instanceof TypeError) await fetch(C.rsvp.endpoint, { ...opts, mode: "no-cors" }); else throw err; }
-      }
-      localStorage.setItem("na04-rsvp", JSON.stringify({ ...payload, at: Date.now() }));
+      if (!C.rsvp.endpoint) throw new Error("Chưa điền rsvp.endpoint trong js/config.js (xem google-sheet/README.md)");
+      // text/plain để không bị CORS preflight với Google Apps Script
+      const res = await fetch(C.rsvp.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
+      const out = await res.json(); // chỉ báo thành công khi Sheet xác nhận đã ghi
+      if (!out.ok) throw new Error(out.error);
+      f.message.value = "";
       toast(ui(attend === "yes" ? "thanksYes" : "thanksNo"));
-    } catch {
+    } catch (err) {
+      console.error("RSVP:", err);
       toast(ui("failed"));
     } finally {
       btn.disabled = false;

@@ -300,8 +300,31 @@
     flyPlane();                                      // máy bay cất cánh
     document.body.classList.remove("locked");
     fallingHearts();
+    const touched = userTouched();
     await wait(2700);
     hero.classList.add("flown");
+    if (!touched()) hintScroll(touched);
+  }
+
+  /* ---------- Gợi ý cuộn: tự trôi lên một chút để lộ phần tiếp theo; khách chạm vào là dừng ---------- */
+  function userTouched() {
+    let hit = false;
+    ["touchstart", "wheel", "keydown", "mousedown"].forEach((e) => addEventListener(e, () => { hit = true; }, { once: true, passive: true }));
+    return () => hit;
+  }
+  function hintScroll(touched, ms = 2600) {
+    if (reduced) return;
+    const from = scrollY;
+    const dist = hero.getBoundingClientRect().bottom - innerHeight * 0.7; // phần sau hiện khoảng 30% màn hình
+    if (dist <= 0) return;
+    const t0 = performance.now();
+    const step = (now) => {
+      if (touched()) return;
+      const k = Math.min(1, Math.max(0, (now - t0) / ms));
+      scrollTo(0, from + (dist * (1 - Math.cos(Math.PI * k))) / 2);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
   $("#openBtn").addEventListener("click", (e) => { e.stopPropagation(); openEnvelope(); });
   hero.addEventListener("click", () => { if (!opened) openEnvelope(); });

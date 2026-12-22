@@ -112,7 +112,7 @@ img.el { height: var(--h, auto); }
 .stamp__xi { font: 700 22px "Noto Serif TC", serif; fill: #b03a2e !important; }
 .stamp__date { font: 6.5px var(--f-serif); letter-spacing: .5px; }
 
-/* Chữ lồng tên */
+/* Chữ lồng tên. Khung để rộng hơn chữ: nét bay của Great Vibes tràn ra ngoài, Safari cắt phần vượt khung */
 .mono { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--brown); }
 .mono span { font: 400 66px/1 var(--f-script); }
 .mono svg { width: 24px; height: 24px; fill: currentColor; rotate: 45deg; margin-top: -18px; }

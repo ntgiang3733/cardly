@@ -47,9 +47,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   box-shadow: 0 0 40px rgb(0 0 0 / .12);
 }
 .sec { position: relative; overflow: hidden; isolation: isolate; background: var(--blush); }
-/* Ảnh có nền trắng (giấy, hình máy bay) nhân với màu --blush nên phần trắng thành hồng, vẫn giữ vân và nét vẽ */
+/* Ảnh nền giấy trắng nhân với màu --blush nên phần trắng thành hồng, vẫn giữ vân */
 .tint { mix-blend-mode: multiply; }
-.tint:is([src*="sticker"], [src*="flight-line"]) { filter: brightness(1.1); } /* đẩy nền trắng ngà thành trắng hẳn để không lộ quầng quanh hình */
 .sec--cover    { height: 581px; }
 .sec--pass     { height: 1084px; }
 .sec--wide     { height: 258px; }

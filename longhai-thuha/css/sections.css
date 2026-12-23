@@ -150,12 +150,15 @@ section {
   font-size: 22px;
   margin: 18px 0;
 }
-/* Tiệc cưới nhà gái: địa chỉ + bản đồ ngay dưới khối Lễ vu quy */
+/* Tiệc cưới nhà gái: ngày + địa chỉ + bản đồ ngay dưới khối Lễ vu quy */
 .event--party {
-  margin-top: 28px;
+  margin-top: 56px;
 }
-.event--party .event__desc {
-  margin-bottom: 12px;
+.event--party .date-block {
+  margin-top: 18px;
+}
+.event__venue {
+  margin-top: 40px;
 }
 
 /* Khối ngày dùng chung */

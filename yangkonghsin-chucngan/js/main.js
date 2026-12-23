@@ -17,7 +17,6 @@
     groom: "Chú rể", bride: "Cô dâu",
     namePh: "Tên của bạn", msgPh: "Gửi lời nhắn đến dâu rể", yes: "Có, tôi sẽ tham dự", no: "Không, tôi không thể tham dự",
     guestsPh: "Số người tham dự", guestOf: "Khách mời của", submit: "GỬI LỜI NHẮN VÀ XÁC NHẬN",
-    gift: "GỬI QUÀ MỪNG CƯỚI", giftTitle: "Hộp mừng cưới", copy: "Sao chép số tài khoản", copied: "Đã sao chép ✓",
     needName: "Bạn vui lòng nhập tên nhé.", sending: "Đang gửi…",
     thanksYes: "Cảm ơn bạn! Hẹn gặp bạn trong ngày vui nhé ♥", thanksNo: "Cảm ơn lời nhắn của bạn ♥",
     failed: "Chưa gửi được, bạn thử lại giúp mình nhé.",
@@ -70,19 +69,7 @@
     $$("[data-i18n-ph]").forEach((el) => { el.placeholder = ui(el.dataset.i18nPh); });
     $("#guestOf").innerHTML = `<option value="">${esc(ui("guestOf"))}</option>` +
       C.rsvp.guestOf.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("");
-    $("#giftList").innerHTML = C.gifts.map(giftCard).join("");
   }
-
-  const vietQr = (g) =>
-    `https://img.vietqr.io/image/${encodeURIComponent(g.bankId)}-${encodeURIComponent(String(g.number).replace(/\s/g, ""))}-compact2.png?accountName=${encodeURIComponent(g.holder || "")}`;
-  const giftCard = (g) => {
-    // Mã QR VietQR chỉ tạo khi đã điền số tài khoản thật (toàn chữ số)
-    const qr = g.qr || (g.bankId && /^\d[\d\s]*$/.test(g.number) ? vietQr(g) : "");
-    return `<div class="gift"><h4>${esc(g.title)}</h4>` +
-      (qr ? `<img src="${esc(qr)}" alt="QR" loading="lazy">` : "") +
-      `<div>${esc(g.bank)}</div><div class="gift__num">${esc(g.number)}</div><div>${esc(g.holder)}</div>` +
-      `<button type="button" data-copy="${esc(g.number)}">${esc(ui("copy"))}</button></div>`;
-  };
 
   $$("[data-src]").forEach((el) => { el.src = get(C, el.dataset.src) || ""; });
   $$("[data-href]").forEach((el) => { el.href = get(C, el.dataset.href) || "#"; });
@@ -375,18 +362,4 @@
       btn.disabled = false;
     }
   });
-
-  /* ---------- Quà mừng ---------- */
-  const modal = $("#giftModal");
-  const closeModal = () => { modal.hidden = true; document.body.classList.remove("locked"); };
-  $("#giftBtn").onclick = () => { modal.hidden = false; document.body.classList.add("locked"); };
-  $(".modal__close", modal).onclick = closeModal;
-  modal.addEventListener("click", async (e) => {
-    if (e.target === modal) return closeModal();
-    const b = e.target.closest("[data-copy]");
-    if (!b) return;
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = ui("copied"); }
-    catch { b.textContent = b.dataset.copy; }
-  });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 })();

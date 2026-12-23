@@ -1,4 +1,4 @@
-/* popups: POPUP3: cảm ơn sau khi gửi form | POPUP4: thông tin mừng cưới | POPUP5: chi tiết Ceremony & Reception (#SECTION_POPUP) */
+/* popups: POPUP3: cảm ơn sau khi gửi form | POPUP4: thông tin mừng cưới | POPUP5: chi tiết Ceremony & Reception | POPUP6: Registry (#SECTION_POPUP) */
 
 #SECTION_POPUP {
   height: 0px;
@@ -285,4 +285,92 @@
   text-transform: uppercase;
   letter-spacing: 1px;
   text-align: left;
+}
+
+#POPUP6 {
+  top: 0px;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+  margin: auto;
+  width: 380px;
+  height: 330px;
+}
+
+#POPUP6 > .ladi-popup > .ladi-popup-background {
+  background-color: rgb(255, 255, 255);
+}
+
+.registry {
+  position: absolute;
+  inset: 0;
+  padding: 24px 32px;
+  color: var(--color-navy);
+  font-family: "Lora", serif;
+  text-align: center;
+}
+
+.registry__title {
+  font-family: "Pinyon Script", cursive;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.registry__intro {
+  margin: 4px 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.registry__options {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Thêm .registry để thắng rule màu link của ladipage.css */
+.registry .registry-link {
+  width: 96px;
+  color: var(--color-navy);
+  text-decoration: none;
+}
+
+.registry-link__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+}
+
+.registry-link__logo svg {
+  width: 38px;
+  height: 38px;
+  fill: rgb(255, 255, 255);
+}
+
+/* Logo Venmo là dạng chữ nên cần rộng hơn */
+.registry-link--venmo svg {
+  width: 60px;
+  height: 60px;
+}
+
+.registry-link--venmo .registry-link__logo {
+  background-color: rgb(0, 116, 222);
+}
+
+.registry-link--zelle .registry-link__logo {
+  background-color: rgb(109, 30, 212);
+}
+
+.registry-link--amazon .registry-link__logo {
+  background-color: rgb(35, 47, 62);
+}
+
+.registry-link__name {
+  display: block;
+  font-size: 15px;
+  line-height: 1.4;
 }

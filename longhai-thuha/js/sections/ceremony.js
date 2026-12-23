@@ -49,7 +49,10 @@ export function renderCeremony({ ceremony, decor }) {
 
       ${party
         ? html`<div class="event event--party reveal">
-            <p class="event__desc">${bilingual(party.description)}</p>
+            ${sectionTitle(party.title, { inline: true })}
+            <h3 class="reception__intro">${bilingual(party.intro)}</h3>
+            ${dateBlock(party.date, { divider: 'line' })}
+            <div class="event__venue">${sectionTitle(party.venueTitle)}</div>
             ${mapBlock(party)}
           </div>`
         : ''}

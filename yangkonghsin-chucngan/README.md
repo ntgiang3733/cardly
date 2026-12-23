@@ -6,7 +6,7 @@ Trang tĩnh HTML/CSS/JS, không cần build. Dựng lại từ mẫu NA04.
 yangkonghsin-chucngan/
 ├── index.html          # khung trang (các phần tử đặt toạ độ trên khung 380px)
 ├── css/style.css       # giao diện
-├── js/config.js        # ← SỬA FILE NÀY: tên, ngày giờ, địa điểm, ảnh, quà mừng, nhạc
+├── js/config.js        # ← SỬA FILE NÀY: tên, ngày giờ, địa điểm, ảnh, nhạc
 ├── js/main.js          # đổ nội dung từ config + tương tác
 ├── js/lunar.js         # đổi ngày âm lịch 
 ├── assets/img/         # hình trang trí (đã cắt sẵn từ sprite gốc)
@@ -25,12 +25,12 @@ yangkonghsin-chucngan/
 | 5 | Passport + dải ảnh + tờ lịch | Lịch tự vẽ theo tháng cưới, khoanh tim ngày cưới |
 | 6 | The Moments: chú rể, cô dâu, câu chuyện | |
 | 7 | Album 2 cột | Bấm ảnh để xem lớn, vuốt/phím ← → để chuyển |
-| 8 | Xác nhận tham dự + Gửi quà mừng cưới | Quà mừng: hộp số tài khoản, có nút sao chép, mã QR tuỳ chọn |
+| 8 | Xác nhận tham dự | Lời nhắn và xác nhận lưu vào Google Sheet |
 | 9 | Cảm ơn | |
 
 ## Sửa nội dung
 
-Mọi chữ và ảnh nằm trong [js/config.js](js/config.js). Thứ, ngày âm lịch, tên tháng trên lịch và đồng hồ đếm ngược đều tự tính từ `event.date`. Giờ lễ / giờ tiệc điền ở `event.ceremonyTime` / `event.partyTime` (để trống thì không hiện). Chỗ ghi `[ … ]` là thông tin còn thiếu (tên bố mẹ, số tài khoản…).
+Mọi chữ và ảnh nằm trong [js/config.js](js/config.js). Thứ, ngày âm lịch, tên tháng trên lịch và đồng hồ đếm ngược đều tự tính từ `event.date`. Giờ lễ / giờ tiệc điền ở `event.ceremonyTime` / `event.partyTime` (để trống thì không hiện). Chỗ ghi `[ … ]` là thông tin còn thiếu (tên bố mẹ…).
 
 Những chỗ **không** đọc từ config.js, phải sửa thẳng:
 

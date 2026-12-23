@@ -16,6 +16,15 @@ const CEREMONY_DAY = {
   lunar: '(Tức ngày 10 tháng 12 năm Bính Ngọ)',
 };
 
+/** Tiệc cưới nhà gái — Thứ Hai 18/01/2027 (tức 11/12 Bính Ngọ). */
+const BRIDE_PARTY_DAY = {
+  weekday: { vi: 'THỨ HAI' },
+  day: '18',
+  month: { vi: 'THÁNG 01' },
+  year: '2027',
+  lunar: '(Tức ngày 11 tháng 12 năm Bính Ngọ)',
+};
+
 /** Tiệc cưới — Thứ Ba 19/01/2027 (tức 12/12 Bính Ngọ). */
 const RECEPTION_DAY = {
   weekday: { vi: 'THỨ BA' },
@@ -86,7 +95,10 @@ export const config = {
     },
     /** Tiệc cưới nhà gái — hiển thị ngay dưới khối Lễ vu quy, kèm bản đồ. */
     party: {
-      description: { vi: 'TIỆC CƯỚI NHÀ GÁI TỔ CHỨC TẠI' },
+      title: { vi: 'THÔNG TIN TIỆC CƯỚI NHÀ GÁI' },
+      intro: { vi: 'Tiệc cưới sẽ diễn ra vào ngày:' },
+      date: BRIDE_PARTY_DAY,
+      venueTitle: { vi: 'Tiệc cưới sẽ tổ chức tại' },
       address: 'Thạch Cầu, Long Biên, Hà Nội',
       mapQuery: '17 Ngõ 14 Thạch Cầu, Long Biên, Hà Nội',
       mapEmbed:
@@ -105,18 +117,18 @@ export const config = {
     /** Hiển thị ngay phía trên tiêu đề "THÔNG TIN TIỆC CƯỚI". */
     preface: {
       description: { vi: 'LỄ THÀNH HÔN DIỄN RA VÀO LÚC' },
-      time: '17h00',
+      time: '16h30',
     },
     title: { vi: 'THÔNG TIN TIỆC CƯỚI' },
     intro: { vi: 'Tiệc cưới sẽ diễn ra vào lúc:' },
-    time: '17h30 - 18h00',
+    time: '17h00 - 17h30',
     date: RECEPTION_DAY,
     highlights: [
-      { label: { vi: 'Đón khách' }, time: '17h30' },
-      { label: { vi: 'Khai tiệc' }, time: '18h00' },
+      { label: { vi: 'Đón khách' }, time: '17h00' },
+      { label: { vi: 'Khai tiệc' }, time: '17h30' },
     ],
     /** Mốc đếm ngược (ISO, có timezone). */
-    countdownTo: '2027-01-19T17:00:00+07:00',
+    countdownTo: '2027-01-19T16:30:00+07:00',
   },
 
   calendar: {
@@ -125,7 +137,7 @@ export const config = {
     highlightDay: 19,
     event: {
       title: 'Tiệc cưới Phạm Long Hải & Hoàng Thu Hà',
-      start: '2027-01-19T17:00:00+07:00',
+      start: '2027-01-19T16:30:00+07:00',
       end: '2027-01-19T20:00:00+07:00',
       location: 'Nhà văn hoá thôn 2 Kim Lan, Bát Tràng, Hà Nội',
     },

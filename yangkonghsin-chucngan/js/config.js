@@ -84,13 +84,6 @@ window.CARD = {
     endpoint: "https://script.google.com/macros/s/AKfycbxcGa9b6ViSoAKdkhQnRjwqDwJv_IpyEe7EvvqYVX5De-DK5ETyW3dirqFGHy3s3GI/exec",
   },
 
-  // Hộp mừng cưới. Tài khoản Việt Nam: điền bankId (mã VietQR, vd "970436" = Vietcombank) thì mã QR tự tạo.
-  // Tài khoản Đài Loan: để bankId "", có thể tự bỏ ảnh QR (LINE Pay / JKOPay…) vào qr.
-  gifts: [
-    { title: "Cô dâu · Việt Nam", bank: "Vietcombank", bankId: "970436", number: "[Số tài khoản]", holder: "[TÊN CHỦ TÀI KHOẢN]", qr: "" },
-    { title: "Chú rể · Đài Loan", bank: "[Tên ngân hàng (mã)]", bankId: "", number: "[Số tài khoản]", holder: "YANG KONG HSIN", qr: "" },
-  ],
-
   thanks: "Cảm ơn Quý khách đã dành tình cảm cho chúng tôi!<br>Dù đến từ Việt Nam hay Đài Loan,<br>sự hiện diện của Quý khách<br>chính là món quà ý nghĩa nhất trong ngày trọng đại này.",
 
   // Nhạc nền: phát khi khách mở phong bì, tự tắt khi rời tab và phát lại khi quay lại. Để trống = không có nhạc.

@@ -1,0 +1,85 @@
+/* hero: Ảnh bìa, tên cô dâu chú rể (#SECTION1) */
+
+#SECTION1 {
+  height: 630px;
+}
+
+#BOX1 {
+  width: 420px;
+  height: 630px;
+  top: 0px;
+  left: 0px;
+}
+
+#BOX1 > .ladi-box {
+  border-radius: 0px;
+  background-image: url("../../assets/photos/hero.webp");
+  background-size: cover;
+  background-origin: content-box;
+  background-position: center top;
+  background-repeat: repeat;
+  background-attachment: scroll;
+}
+
+#BOX2 {
+  width: 420px;
+  height: 347px;
+  top: 283px;
+  left: 0px;
+}
+
+#BOX2 > .ladi-box {
+  border-radius: 0px;
+  background-image: linear-gradient(rgba(253, 251, 251, 0), rgba(2, 2, 2, 0.7));
+}
+
+#GROUP49 {
+  width: 420px;
+  height: 210px;
+  top: 400px;
+  left: 0px;
+}
+
+#HEADLINE3 {
+  width: 420px;
+  top: 0px;
+  left: 22px;
+}
+
+#HEADLINE3 > .ladi-headline,
+#HEADLINE4 > .ladi-headline {
+  font-family: "1FTV VIP Hastegi";
+  font-size: 74px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: left;
+}
+
+#HEADLINE3.ladi-animation > .ladi-headline,
+#HEADLINE4.ladi-animation > .ladi-headline,
+#HEADLINE5.ladi-animation > .ladi-headline {
+  animation-name: fadeInUp;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE4 {
+  width: 300px;
+  top: 92px;
+  left: 120px;
+}
+
+#HEADLINE5 {
+  width: 77px;
+  top: 55px;
+  left: 40px;
+}
+
+#HEADLINE5 > .ladi-headline {
+  font-family: "1FTV VIP Arcittya Begatri";
+  font-size: 120px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: left;
+}

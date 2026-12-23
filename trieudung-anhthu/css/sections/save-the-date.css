@@ -1,0 +1,137 @@
+/* save-the-date: Save the date (#SECTION2) */
+
+#SECTION2 {
+  height: 675.2px;
+}
+
+#IMAGE26 {
+  width: 420px;
+  height: 420px;
+  top: 419.2px;
+  left: 0px;
+}
+
+#IMAGE26 > .ladi-image > .ladi-image-background,
+#IMAGE25 > .ladi-image > .ladi-image-background {
+  width: 420px;
+  height: 420px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s750x750/6322a62f2dad980013bb5005/bd95284c466fe631bf7e-20240706091144-0xksq.jpg");
+}
+
+#IMAGE26 > .ladi-image {
+  transform: perspective(1000px) rotateX(180deg);
+  filter: brightness(106%);
+}
+
+#IMAGE25 {
+  width: 420px;
+  height: 420px;
+  top: 0px;
+  left: 0px;
+}
+
+#IMAGE25 > .ladi-image {
+  filter: brightness(106%);
+}
+
+#IMAGE17 {
+  width: 480.2px;
+  height: 480.2px;
+  top: 134px;
+  left: 0px;
+}
+
+#IMAGE17 > .ladi-image > .ladi-image-background {
+  width: 480.2px;
+  height: 480.2px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s800x800/6322a62f2dad980013bb5005/image-removebg-preview-7-20250323094100-slsgp.png");
+}
+
+#GROUP59 {
+  width: 359px;
+  height: 141px;
+  top: 33.5px;
+  left: 30.5px;
+}
+
+#HEADLINE6 {
+  width: 359px;
+  top: 0px;
+  left: 0px;
+}
+
+#HEADLINE6.ladi-animation > .ladi-headline,
+#HEADLINE7.ladi-animation > .ladi-headline,
+#HEADLINE8.ladi-animation > .ladi-headline {
+  animation-name: fadeInUp;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE6 > .ladi-headline {
+  font-family: "EB Garamond Medium";
+  font-size: 26px;
+  line-height: 1.4;
+  color: var(--color-blue);
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#HEADLINE7 {
+  width: 274px;
+  top: 83px;
+  left: 42.5px;
+}
+
+#HEADLINE7 > .ladi-headline {
+  font-family: "1FTV VIP Monsieur La Doulaise";
+  font-size: 36px;
+  line-height: 1.6;
+  color: var(--color-blue);
+  text-align: center;
+}
+
+#HEADLINE8 {
+  width: 207px;
+  top: 169.5px;
+  left: 111.5px;
+}
+
+#HEADLINE8 > .ladi-headline {
+  font-family: "Cormorant Infant Medium";
+  font-size: 35px;
+  line-height: 1.4;
+  color: var(--color-blue);
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#BOX3 {
+  width: 291px;
+  height: 356.351px;
+  top: 252.1px;
+  left: 64.5px;
+}
+
+#BOX3 > .ladi-box {
+  border-radius: 0px;
+  background-image: url("../../assets/photos/save-the-date.webp");
+  background-size: cover;
+  background-origin: content-box;
+  background-position: center top;
+  background-repeat: repeat;
+  background-attachment: scroll;
+  box-shadow: rgb(0, 0, 0) 0px 7px 20px -17px;
+}
+
+#BOX3.ladi-animation > .ladi-box {
+  animation-name: flipInY;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}

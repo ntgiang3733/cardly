@@ -1,0 +1,208 @@
+/* album: Album ảnh (#SECTION6) */
+
+#SECTION6 {
+  height: 1640px;
+}
+
+#BOX16 {
+  width: 420px;
+  height: 1640px;
+  top: 0px;
+  left: 0px;
+}
+
+#BOX16 > .ladi-box {
+  border-radius: 0px;
+  background-color: var(--color-blue);
+}
+
+#HEADLINE73 {
+  width: 306px;
+  top: 28.6px;
+  left: -8px;
+}
+
+#HEADLINE73.ladi-animation > .ladi-headline,
+#BOX23.ladi-animation > .ladi-box {
+  animation-name: fadeInLeft;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE73 > .ladi-headline {
+  font-family: "1FTV VIP Monsieur La Doulaise";
+  font-size: 54px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+#LINE5 {
+  width: 129px;
+  top: 73.6px;
+  left: 273px;
+}
+
+#LINE5.ladi-animation > .ladi-line,
+#BOX18.ladi-animation > .ladi-box,
+#BOX24.ladi-animation > .ladi-box,
+#BOX22.ladi-animation > .ladi-box {
+  animation-name: fadeInRight;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#LINE5 > .ladi-line {
+  width: 100%;
+  padding: 8px 0px;
+}
+
+#LINE5 > .ladi-line > .ladi-line-container {
+  border-top: 2px solid rgb(255, 255, 255);
+  border-right: 2px solid rgb(255, 255, 255);
+  border-bottom: 2px solid rgb(255, 255, 255);
+  border-left: 0px !important;
+}
+
+#HEADLINE74 {
+  width: 379px;
+  top: 114.6px;
+  left: 20.5px;
+}
+
+#HEADLINE74.ladi-animation > .ladi-headline,
+#BOX20.ladi-animation > .ladi-box {
+  animation-name: fadeInUp;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE74 > .ladi-headline {
+  font-family: "EB Garamond";
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: justify;
+}
+
+#BOX17 {
+  width: 379px;
+  height: 261px;
+  top: 258.2px;
+  left: 20.5px;
+}
+
+#BOX17 > .ladi-box {
+  border-radius: 0px;
+  box-shadow: rgb(31, 33, 36) 0px 13px 20px -17px;
+}
+
+#BOX17.ladi-animation > .ladi-box {
+  animation-name: flipInY;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#BOX18 {
+  width: 229px;
+  height: 389px;
+  top: 526.2px;
+  left: 20.5px;
+}
+
+#BOX18 > .ladi-box {
+  border-radius: 0px;
+  box-shadow: rgb(31, 33, 36) 0px 13px 20px -17px;
+}
+
+#BOX20 {
+  width: 144px;
+  height: 192px;
+  top: 526.2px;
+  left: 255.5px;
+}
+
+#BOX20 > .ladi-box {
+  border-radius: 0px;
+  box-shadow: rgb(31, 33, 36) 0px 13px 20px -17px;
+}
+
+#BOX21 {
+  width: 144px;
+  height: 192px;
+  top: 723.2px;
+  left: 255.5px;
+}
+
+#BOX21 > .ladi-box {
+  border-radius: 0px;
+  box-shadow: rgb(31, 33, 36) 0px 13px 20px -17px;
+}
+
+#BOX21.ladi-animation > .ladi-box {
+  animation-name: fadeInDown;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#GROUP61 {
+  width: 379px;
+  height: 661px;
+  top: 920.2px;
+  left: 20.5px;
+}
+
+#GROUP62 {
+  width: 379px;
+  height: 661px;
+  top: 0px;
+  left: 0px;
+}
+
+#BOX24 {
+  width: 379px;
+  height: 400px;
+  top: 261px;
+  left: 0px;
+}
+
+#BOX24 > .ladi-box {
+  border-radius: 0px;
+  box-shadow: rgb(31, 33, 36) 0px 13px 20px -17px;
+}
+
+#GROUP60 {
+  width: 379px;
+  height: 256px;
+  top: 0px;
+  left: 0px;
+}
+
+#BOX23 {
+  width: 187px;
+  height: 256px;
+  top: 0px;
+  left: 192px;
+}
+
+#BOX23 > .ladi-box {
+  border-radius: 0px;
+  box-shadow: rgb(31, 33, 36) 0px 13px 20px -17px;
+}
+
+#BOX22 {
+  width: 187px;
+  height: 256px;
+  top: 0px;
+  left: 0px;
+}
+
+#BOX22 > .ladi-box {
+  border-radius: 0px;
+  box-shadow: rgb(31, 33, 36) 0px 13px 20px -17px;
+}

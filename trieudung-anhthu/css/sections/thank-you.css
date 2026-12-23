@@ -1,0 +1,62 @@
+/* thank-you: Lời cảm ơn cuối trang (#SECTION8) */
+
+#SECTION8 {
+  height: 420px;
+}
+
+#BOX26 {
+  width: 420px;
+  height: 420px;
+  top: 0px;
+  left: 0px;
+}
+
+/* Lớp phủ tối dần phía dưới để đọc được chữ */
+#BOX26 > .ladi-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.7) 70%);
+}
+
+#GROUP47 {
+  width: 361px;
+  height: 160px;
+  top: 248px;
+  left: 29.5px;
+}
+
+#HEADLINE87 {
+  width: 361px;
+  top: 0px;
+  left: 0px;
+}
+
+#HEADLINE87.ladi-animation > .ladi-headline {
+  animation-name: fadeInUp;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE87 > .ladi-headline {
+  font-family: "EB Garamond";
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+#HEADLINE88 {
+  width: 146px;
+  top: 106px;
+  left: 107.5px;
+}
+
+#HEADLINE88 > .ladi-headline {
+  font-family: "1FTV VIP Monsieur La Doulaise";
+  font-size: 31.4px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: center;
+}

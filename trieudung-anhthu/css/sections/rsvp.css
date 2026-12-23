@@ -1,0 +1,330 @@
+/* rsvp: Đếm ngược, mừng cưới, form xác nhận tham dự (#SECTION7) */
+
+#SECTION7 {
+  height: 728.2px;
+}
+
+#IMAGE33 {
+  width: 420px;
+  height: 444px;
+  top: 299.4px;
+  left: 0.539px;
+}
+
+#IMAGE33 > .ladi-image > .ladi-image-background {
+  width: 420px;
+  height: 444px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s750x750/6322a62f2dad980013bb5005/bd95284c466fe631bf7e-20240706091144-0xksq.jpg");
+}
+
+#IMAGE33 > .ladi-image {
+  transform: perspective(1000px) rotateX(180deg);
+  filter: brightness(106%);
+}
+
+#IMAGE32 {
+  width: 420px;
+  height: 420px;
+  top: 0px;
+  left: 0px;
+}
+
+#IMAGE32 > .ladi-image > .ladi-image-background {
+  width: 420px;
+  height: 420px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s750x750/6322a62f2dad980013bb5005/bd95284c466fe631bf7e-20240706091144-0xksq.jpg");
+}
+
+#IMAGE32 > .ladi-image {
+  filter: brightness(106%);
+}
+
+#GROUP37 {
+  width: 517px;
+  height: 644px;
+  top: 0px;
+  left: -41px;
+}
+
+#IMAGE21 {
+  width: 461px;
+  height: 461px;
+  top: 183px;
+  left: 0px;
+}
+
+#IMAGE21 > .ladi-image > .ladi-image-background {
+  width: 461px;
+  height: 461px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s800x800/6322a62f2dad980013bb5005/image-removebg-preview-7-20250323101755-9nyqt.png");
+}
+
+#IMAGE21 > .ladi-image {
+  opacity: 0.84;
+}
+
+#IMAGE20 {
+  width: 476px;
+  height: 476px;
+  top: 0px;
+  left: 41px;
+}
+
+#IMAGE20 > .ladi-image > .ladi-image-background {
+  width: 476px;
+  height: 476px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s800x800/6322a62f2dad980013bb5005/image-removebg-preview-7-20250323094942-dxomo.png");
+}
+
+#IMAGE20 > .ladi-image {
+  opacity: 0.9;
+}
+
+#HEADLINE83 {
+  width: 306px;
+  top: 547.4px;
+  left: 57.539px;
+}
+
+#HEADLINE83.ladi-animation > .ladi-headline {
+  animation-name: pulse;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE83 > .ladi-headline {
+  font-family: "1FTV VIP Monsieur La Doulaise";
+  font-size: 54px;
+  line-height: 1.6;
+  color: var(--color-blue);
+  text-align: center;
+}
+
+#GROUP21 {
+  width: 297.544px;
+  height: 61px;
+  top: 633.4px;
+  left: 62.306px;
+}
+
+#COUNTDOWN1 {
+  width: 297.544px;
+  height: 53px;
+  top: 8px;
+  left: 0px;
+}
+
+#COUNTDOWN1 > .ladi-countdown {
+  font-family: "1FTV VIP Hastegi";
+  font-size: 46px;
+  color: var(--color-blue);
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#COUNTDOWN1 > .ladi-countdown > .ladi-element {
+  width: calc(25% - 2.25px);
+  height: 100%;
+  margin-right: 3px;
+}
+
+#HEADLINE84 {
+  width: 41px;
+  top: 0px;
+  left: 53.2715px;
+}
+
+#HEADLINE84 > .ladi-headline,
+#HEADLINE85 > .ladi-headline,
+#HEADLINE86 > .ladi-headline {
+  font-family: "iCiel Fort Foundry Rift";
+  font-size: 29.87px;
+  font-weight: bold;
+  line-height: 1.6;
+  color: var(--color-blue);
+  text-align: center;
+}
+
+#HEADLINE85 {
+  width: 41px;
+  top: 0px;
+  left: 128.272px;
+}
+
+#HEADLINE86 {
+  width: 41px;
+  top: 0px;
+  left: 203.272px;
+}
+
+#GROUP24 {
+  width: 382.078px;
+  height: 40px;
+  top: 476px;
+  left: 18.961px;
+}
+
+#GROUP24.ladi-animation > .ladi-group,
+#HEADLINE76.ladi-animation > .ladi-headline {
+  animation-name: fadeInUp;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#BOX28 {
+  width: 382.078px;
+  height: 40px;
+  top: 0px;
+  left: 0px;
+}
+
+#BOX28 > .ladi-box {
+  background-color: var(--color-blue);
+  border-width: 1px;
+  border-radius: 24px;
+  border-color: var(--color-blue);
+}
+
+#HEADLINE94 {
+  width: 200px;
+  top: 5px;
+  left: 91.039px;
+}
+
+#HEADLINE94 > .ladi-headline {
+  font-family: "EB Garamond Medium";
+  font-size: 19px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#HEADLINE76 {
+  width: 381px;
+  top: 43px;
+  left: 19.5px;
+}
+
+#HEADLINE76 > .ladi-headline {
+  font-family: "EB Garamond";
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-blue);
+  text-align: center;
+}
+
+#FORM2 {
+  width: 382.078px;
+  height: 338px;
+  top: 124.8px;
+  left: 19.5px;
+}
+
+#FORM2 > .ladi-form {
+  font-family: "EB Garamond";
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-blue);
+}
+
+#FORM2 .ladi-form-item .ladi-form-control::placeholder,
+#FORM2 .ladi-form-item select.ladi-form-control {
+  color: var(--color-blue);
+}
+
+#FORM2 .ladi-form-item {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#FORM2 .ladi-form-item-container .ladi-form-item .ladi-form-control-select {
+  background-image: url("data:image/svg+xml;utf8, %3Csvg%20width%3D%2232%22%20height%3D%2224%22%20viewBox%3D%220%200%2032%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpolygon%20points%3D%220%2C0%2032%2C0%2016%2C24%22%20style%3D%22fill%3A%20rgb(63%2C%2092%2C%20132)%22%3E%3C%2Fpolygon%3E%3C%2Fsvg%3E");
+}
+
+#FORM2 .ladi-form-item-container {
+  border-width: 1px;
+  border-radius: 20px;
+  border-style: solid;
+  border-color: var(--color-blue);
+}
+
+#FORM2 .ladi-form-item-background {
+  border-radius: 19px;
+  background-color: rgba(255, 255, 255, 0);
+}
+
+#FORM_ITEM2 {
+  width: 382.078px;
+  height: 36px;
+  top: 0px;
+  left: 0px;
+}
+
+#FORM_ITEM2 .ladi-form-item,
+#FORM_ITEM3 .ladi-form-item,
+#FORM_ITEM4 .ladi-form-item,
+#FORM_ITEM5 .ladi-form-item,
+#FORM_ITEM6 .ladi-form-item {
+  background-image: none !important;
+}
+
+#FORM_ITEM3 {
+  width: 382.078px;
+  height: 100px;
+  top: 50px;
+  left: 0px;
+}
+
+#FORM_ITEM4 {
+  width: 382.078px;
+  height: 35px;
+  top: 160px;
+  left: 0px;
+}
+
+#FORM_ITEM5 {
+  width: 382.078px;
+  height: 35px;
+  top: 205px;
+  left: 0px;
+}
+
+#FORM_ITEM6 {
+  width: 382.078px;
+  height: 35px;
+  top: 250px;
+  left: 0px;
+}
+
+.rsvp-submit {
+  position: absolute;
+  top: 298px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-blue);
+  border-radius: 28px;
+  background: transparent;
+  font-family: "EB Garamond Medium";
+  font-size: 19px;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.rsvp-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

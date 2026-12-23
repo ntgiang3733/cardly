@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lấy link thiệp - Triệu Dũng &amp; Anh Thư</title>
+  <!-- Font và biến màu dùng chung với thiệp -->
+  <link rel="stylesheet" href="../css/base.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; min-height: 100svh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px 20px;
+      font: 18px/1.5 "EB Garamond", serif; color: var(--color-blue); background: #f7f7f5;
+    }
+    main { width: 100%; max-width: 420px; }
+    h1 { font: 400 50px/1.3 "1FTV VIP Monsieur La Doulaise", cursive; text-align: center; }
+    form { margin-top: 24px; }
+    label { display: block; margin: 0 0 6px 16px; }
+    input, button {
+      width: 100%; height: 52px; padding: 0 18px;
+      border: 1px solid var(--color-blue); border-radius: 26px; font: inherit; color: inherit;
+    }
+    input { background: #fff; }
+    input::placeholder { color: inherit; opacity: .55; }
+    input:focus { outline: 3px solid rgb(63 92 132 / .25); }
+    button { margin-top: 14px; background: var(--color-blue); color: #fff; font-size: 19px; cursor: pointer; }
+    .result { margin-top: 22px; padding: 14px 18px; border: 1px dashed var(--color-blue); border-radius: 18px; background: #fff; }
+    .result a { display: block; color: inherit; overflow-wrap: anywhere; }
+    .result p { margin-top: 6px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Lấy link thiệp</h1>
+
+    <form id="form" autocomplete="off">
+      <label for="guest">Tên khách mời</label>
+      <input id="guest" type="text" maxlength="60" placeholder="Ví dụ: Anh Minh và gia đình" enterkeyhint="done" required>
+      <button id="submit" type="submit">Lấy link và sao chép</button>
+    </form>
+
+    <section class="result" id="result" aria-live="polite" hidden>
+      <a id="link" target="_blank" rel="noopener"></a>
+      <p id="note"></p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const guest = $("guest"), button = $("submit"), link = $("link");
+      const defaultLabel = button.textContent;
+
+      // Thiệp là index.html ở thư mục cha (mở bằng file:// thì phải trỏ thẳng tới file).
+      const card = new URL(location.protocol === "file:" ? "../index.html" : "../", location.href);
+
+      async function copy(text) {
+        try { await navigator.clipboard.writeText(text); return true; } catch { /* thử cách cũ bên dưới */ }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.readOnly = true;
+        ta.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px";
+        document.body.append(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch { /* trình duyệt chặn */ }
+        ta.remove();
+        return ok;
+      }
+
+      let timer;
+      $("form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const name = guest.value.trim().replace(/\s+/g, " ");
+        if (!name) { guest.value = ""; guest.reportValidity(); return; }
+
+        document.activeElement?.blur(); // ẩn bàn phím để thấy kết quả
+        const url = `${card.href}?to=${encodeURIComponent(name)}`;
+        link.href = link.textContent = url;
+        $("result").hidden = false;
+
+        const copied = await copy(url);
+        $("note").textContent = copied
+          ? `Đã sao chép link mời ${name}. Bấm vào link để xem thử.`
+          : "Chưa sao chép được, bạn nhấn giữ link ở trên để sao chép nhé.";
+        button.textContent = copied ? "Đã sao chép ✓" : defaultLabel;
+        clearTimeout(timer);
+        timer = setTimeout(() => (button.textContent = defaultLabel), 2000);
+      });
+    })();
+  </script>
+</body>
+</html>

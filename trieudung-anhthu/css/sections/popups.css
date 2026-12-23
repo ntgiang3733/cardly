@@ -1,0 +1,268 @@
+/* popups: Popup cảm ơn (POPUP1) và mừng cưới (POPUP3) (#SECTION_POPUP) */
+
+#SECTION_POPUP {
+  height: 0px;
+}
+
+#POPUP1 {
+  width: 420px;
+  height: 493px;
+  top: 0px;
+  right: 0px;
+  bottom: 0px;
+  left: 0px;
+  margin: auto;
+}
+
+#POPUP1 > .ladi-popup > .ladi-popup-background,
+#POPUP3 > .ladi-popup > .ladi-popup-background {
+  background-color: rgb(255, 255, 255);
+}
+
+#IMAGE24 {
+  width: 546px;
+  height: 546px;
+  top: 0px;
+  left: 0px;
+}
+
+#IMAGE24 > .ladi-image > .ladi-image-background {
+  width: 546px;
+  height: 546px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s850x850/6322a62f2dad980013bb5005/image-removebg-preview-7-20250323094942-dxomo.png");
+}
+
+#BOX27 {
+  width: 353.85px;
+  height: 210px;
+  top: 157.196px;
+  left: 33.075px;
+}
+
+#BOX27 > .ladi-box {
+  border-radius: 0px;
+  box-shadow: rgb(0, 0, 0) 0px 7px 20px -17px;
+  background-image: url("../../assets/photos/popup-thank-you.webp");
+  background-size: cover;
+  background-origin: content-box;
+  background-position: center top;
+  background-repeat: repeat;
+  background-attachment: scroll;
+}
+
+#BOX27.ladi-animation > .ladi-box {
+  animation-name: flipInX;
+  animation-delay: 0.5s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE90 {
+  width: 197px;
+  top: 114.196px;
+  left: 215px;
+}
+
+#HEADLINE90 > .ladi-headline:hover {
+  transform: rotate(0deg);
+  opacity: 1;
+}
+
+#HEADLINE90 > .ladi-headline {
+  font-family: "1FTV VIP Monsieur La Doulaise";
+  font-size: 37px;
+  line-height: 1.6;
+  color: var(--color-blue);
+  text-align: center;
+  transform: rotate(1deg);
+}
+
+#HEADLINE91 {
+  width: 345px;
+  top: 382px;
+  left: 42.925px;
+}
+
+#HEADLINE91 > .ladi-headline {
+  font-family: "EB Garamond";
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--color-blue);
+  text-align: right;
+}
+
+#HEADLINE92 {
+  width: 200px;
+  top: 23.8038px;
+  left: 184.925px;
+}
+
+#HEADLINE92 > .ladi-headline {
+  font-family: "Cormorant Infant Medium";
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--color-blue);
+  letter-spacing: 1px;
+  text-align: right;
+}
+
+#LINE8 {
+  width: 56px;
+  top: 87px;
+  left: 328px;
+}
+
+#LINE8 > .ladi-line {
+  width: 100%;
+  padding: 8px 0px;
+}
+
+#LINE8 > .ladi-line > .ladi-line-container {
+  border-top: 2px solid var(--color-blue);
+  border-right: 2px solid var(--color-blue);
+  border-bottom: 2px solid var(--color-blue);
+  border-left: 0px !important;
+}
+
+#HEADLINE93 {
+  width: 108px;
+  top: 437px;
+  left: 280.925px;
+}
+
+#HEADLINE93 > .ladi-headline {
+  font-family: "EB Garamond";
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--color-blue);
+  letter-spacing: 2px;
+  text-align: right;
+}
+
+#POPUP3 {
+  width: 420px;
+  height: 500px;
+  top: 0px;
+  right: 0px;
+  bottom: 0px;
+  left: 0px;
+  margin: auto;
+}
+
+#IMAGE49 {
+  width: 420.721px;
+  height: 500px;
+  top: 0px;
+  left: 0px;
+}
+
+#IMAGE49 > .ladi-image > .ladi-image-background {
+  width: 420.721px;
+  height: 688.935px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s750x1000/6322a62f2dad980013bb5005/untitled-3-20250420033408-bje7w.png");
+}
+
+.gift {
+  position: absolute;
+  inset: 0;
+  padding: 28px 16px 0;
+  color: var(--color-blue);
+  text-align: center;
+}
+
+.gift__title {
+  font-family: "1FTV VIP Monsieur La Doulaise";
+  font-size: 44px;
+  font-weight: normal;
+  line-height: 1.4;
+}
+
+.gift__cards {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.gift__card {
+  flex: 1;
+}
+
+.gift__role {
+  font-family: "EB Garamond Medium";
+  font-size: 18px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.gift__qr {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 10;
+  object-fit: contain;
+  margin: 8px 0 12px;
+  padding: 6px;
+  border: 1px solid var(--color-blue);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.gift__name {
+  font-family: "EB Garamond Medium";
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.gift__account {
+  font-family: "EB Garamond";
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.gift__download {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 18px;
+  border: 1px solid var(--color-blue);
+  border-radius: 20px;
+  font-family: "EB Garamond Medium";
+  font-size: 16px;
+  color: var(--color-blue);
+  text-decoration: none;
+}
+
+/* Đóng/mở bằng js/popups.js */
+.popup {
+  display: none;
+  position: fixed;
+  z-index: 100001;
+}
+
+.popup.is-open {
+  display: block;
+}
+
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.popup__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  background: none;
+  font-family: "Open Sans", sans-serif;
+  font-size: 32px;
+  line-height: 44px;
+  color: #000;
+  cursor: pointer;
+}

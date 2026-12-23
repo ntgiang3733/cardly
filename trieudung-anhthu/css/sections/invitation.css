@@ -1,0 +1,548 @@
+/* invitation: Thư mời, ngày giờ, địa điểm, hai bên gia đình (#SECTION3) */
+
+#SECTION3 {
+  height: 2360px;
+}
+
+#GROUP5 {
+  width: 280px;
+  height: 280px;
+  top: 753.3px;
+  left: 164.5px;
+}
+
+#GROUP5.ladi-animation > .ladi-group {
+  animation-name: rotateInDownRight;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#IMAGE4 {
+  width: 280px;
+  height: 280px;
+  top: 0px;
+  left: 0px;
+}
+
+#IMAGE4 > .ladi-image > .ladi-image-background {
+  width: 280px;
+  height: 280px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s600x600/6322a62f2dad980013bb5005/gedgvdf-20250323082653-8an0w.png");
+}
+
+#BOX5 {
+  width: 175px;
+  height: 200px;
+  top: 22px;
+  left: 55.5px;
+}
+
+#BOX5 > .ladi-box {
+  border-radius: 0px;
+  background-image: url("../../assets/photos/bride.webp");
+  background-size: cover;
+  background-origin: content-box;
+  background-position: center top;
+  background-repeat: repeat;
+  background-attachment: scroll;
+  transform: rotate(9deg);
+}
+
+#BOX5 > .ladi-box:hover,
+#BOX6 > .ladi-box:hover {
+  transform: rotate(0deg);
+  opacity: 1;
+}
+
+#GROUP23 {
+  width: 302.75px;
+  height: 302.75px;
+  top: 785.8px;
+  left: -14.25px;
+}
+
+#GROUP23.ladi-animation > .ladi-group {
+  animation-name: rotateInDownLeft;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#IMAGE3 {
+  width: 302.75px;
+  height: 302.75px;
+  top: 0px;
+  left: 0px;
+}
+
+#IMAGE3 > .ladi-image > .ladi-image-background {
+  width: 302.75px;
+  height: 302.75px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s650x650/6322a62f2dad980013bb5005/gedgvdf-20250323082614-an3s6.png");
+}
+
+#BOX6 {
+  width: 190px;
+  height: 216px;
+  top: 23.2px;
+  left: 47.25px;
+}
+
+#BOX6 > .ladi-box {
+  border-radius: 0px;
+  background-image: url("../../assets/photos/groom.webp");
+  background-size: cover;
+  background-origin: content-box;
+  background-position: center top;
+  background-repeat: repeat;
+  background-attachment: scroll;
+  transform: rotate(-9deg);
+}
+
+#BOX4 {
+  width: 420px;
+  height: 381px;
+  top: 0px;
+  left: 0px;
+}
+
+#BOX4 > .ladi-box {
+  border-radius: 0px;
+  background-image: url("https://w.ladicdn.com/s750x700/6322a62f2dad980013bb5005/untitled-1-20250323094510-knj_x.jpg");
+  background-size: cover;
+  background-origin: content-box;
+  background-position: center top;
+  background-repeat: repeat;
+  background-attachment: scroll;
+}
+
+#HEADLINE48 {
+  width: 383px;
+  top: 414.3px;
+  left: 18.5px;
+}
+
+#HEADLINE48.ladi-animation > .ladi-headline,
+#HEADLINE52.ladi-animation > .ladi-headline,
+#HEADLINE53.ladi-animation > .ladi-headline,
+#HEADLINE54.ladi-animation > .ladi-headline,
+#HEADLINE55.ladi-animation > .ladi-headline,
+#HEADLINE58.ladi-animation > .ladi-headline,
+#HEADLINE59.ladi-animation > .ladi-headline,
+#IMAGE7.ladi-animation > .ladi-image,
+#IMAGE8.ladi-animation > .ladi-image {
+  animation-name: fadeInUp;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE48 > .ladi-headline {
+  font-family: "EB Garamond Medium";
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  letter-spacing: 0px;
+  text-align: center;
+}
+
+#HEADLINE49 {
+  width: 349px;
+  top: 578px;
+  left: 35.5px;
+}
+
+#HEADLINE49 > .ladi-headline,
+#HEADLINE50 > .ladi-headline {
+  font-family: "Cormorant Infant Medium";
+  font-size: 47px;
+  line-height: 1.5;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#HEADLINE49.ladi-animation > .ladi-headline,
+#GROUP8.ladi-animation > .ladi-group {
+  animation-name: fadeInLeft;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE50 {
+  width: 349px;
+  top: 655.3px;
+  left: 37.5px;
+}
+
+#HEADLINE50.ladi-animation > .ladi-headline,
+#HEADLINE51.ladi-animation > .ladi-headline,
+#GROUP7.ladi-animation > .ladi-group,
+#HEADLINE56.ladi-animation > .ladi-headline,
+#HEADLINE57.ladi-animation > .ladi-headline {
+  animation-name: fadeInRight;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE51 {
+  width: 170px;
+  top: 519.3px;
+  left: 138.5px;
+}
+
+#HEADLINE51 > .ladi-headline:hover {
+  opacity: 1;
+}
+
+#HEADLINE51 > .ladi-headline {
+  font-family: "1FTV VIP Arcittya Begatri";
+  font-size: 172.53px;
+  line-height: 1.5;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  opacity: 0.4;
+}
+
+#HEADLINE52 {
+  width: 383px;
+  top: 1366.3px;
+  left: 20.5px;
+}
+
+#HEADLINE52 > .ladi-headline {
+  font-family: "EB Garamond Medium";
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  letter-spacing: 0px;
+  text-align: center;
+}
+
+#GROUP9 {
+  width: 290.5px;
+  height: 123.82px;
+  top: 1448.34px;
+  left: 68.25px;
+}
+
+#HEADLINE53 {
+  width: 273px;
+  top: 96.82px;
+  left: 11.75px;
+}
+
+#HEADLINE53 > .ladi-headline,
+#HEADLINE59 > .ladi-headline {
+  font-family: "EB Garamond Medium";
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-blue);
+  text-align: center;
+}
+
+#HEADLINE54 {
+  width: 143px;
+  top: 0px;
+  left: 76.75px;
+}
+
+#HEADLINE54 > .ladi-headline {
+  font-family: "EB Garamond Medium";
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#HEADLINE55 {
+  width: 91px;
+  top: 23.5px;
+  left: 101.5px;
+}
+
+#HEADLINE55 > .ladi-headline {
+  font-family: "Cormorant Infant Medium";
+  font-size: 46.54px;
+  line-height: 1.6;
+  color: var(--color-blue);
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#GROUP7 {
+  width: 117px;
+  height: 53px;
+  top: 37px;
+  left: 0px;
+}
+
+#LINE1,
+#LINE3 {
+  width: 96px;
+  top: 0px;
+  left: 9.5px;
+}
+
+#LINE1 > .ladi-line > .ladi-line-container,
+#LINE2 > .ladi-line > .ladi-line-container,
+#LINE3 > .ladi-line > .ladi-line-container,
+#LINE4 > .ladi-line > .ladi-line-container {
+  border-top: 1px solid var(--color-blue);
+  border-right: 1px solid var(--color-blue);
+  border-bottom: 1px solid var(--color-blue);
+  border-left: 0px !important;
+}
+
+#LINE1 > .ladi-line,
+#LINE2 > .ladi-line,
+#LINE3 > .ladi-line,
+#LINE4 > .ladi-line {
+  width: 100%;
+  padding: 8px 0px;
+}
+
+#HEADLINE56,
+#HEADLINE57 {
+  width: 117px;
+  top: 13px;
+  left: 0px;
+}
+
+#HEADLINE56 > .ladi-headline,
+#HEADLINE57 > .ladi-headline {
+  font-family: "EB Garamond Medium";
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#LINE2,
+#LINE4 {
+  width: 96px;
+  top: 36px;
+  left: 9.5px;
+}
+
+#GROUP8 {
+  width: 117px;
+  height: 53px;
+  top: 37px;
+  left: 173.5px;
+}
+
+#HEADLINE58 {
+  width: 383px;
+  top: 1668.3px;
+  left: 20.5px;
+}
+
+#HEADLINE58 > .ladi-headline {
+  font-family: "EB Garamond Medium";
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#HEADLINE59 {
+  width: 356px;
+  top: 1741.66px;
+  left: 35px;
+}
+
+#GROUP10 {
+  width: 159px;
+  height: 29px;
+  top: 1780px;
+  left: 134px;
+}
+
+#GROUP10.ladi-animation > .ladi-group {
+  animation-name: pulse;
+  animation-delay: 0s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+#HEADLINE60 {
+  width: 139px;
+  top: 0px;
+  left: 20px;
+}
+
+#HEADLINE60 > .ladi-headline {
+  font-family: "EB Garamond Medium";
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#IMAGE6 {
+  width: 24.5px;
+  height: 24.5px;
+  top: 2.5px;
+  left: 0px;
+}
+
+#IMAGE6 > .ladi-image > .ladi-image-background {
+  width: 24.5px;
+  height: 24.5px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s350x350/6322a62f2dad980013bb5005/gedgvdf-20250323084322-cpc_l.png");
+}
+
+#IMAGE7 {
+  width: 98px;
+  height: 98px;
+  top: 1255.3px;
+  left: 163px;
+}
+
+#IMAGE7 > .ladi-image > .ladi-image-background {
+  width: 98px;
+  height: 98px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s400x400/6322a62f2dad980013bb5005/gedgvdf-20250323084817-ey8uu.png");
+}
+
+#IMAGE8 {
+  width: 59.7px;
+  height: 59.7px;
+  top: 1592.6px;
+  left: 183.65px;
+}
+
+#IMAGE8 > .ladi-image > .ladi-image-background {
+  width: 59.7px;
+  height: 59.7px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s400x400/6322a62f2dad980013bb5005/gedgvdf-20250323085104-ib_ky.png");
+}
+
+#IMAGE8 > .ladi-image {
+  opacity: 0.95;
+}
+
+#LINE9 {
+  height: 110px;
+  top: 1121.8px;
+  left: 201px;
+}
+
+#LINE9 > .ladi-line > .ladi-line-container {
+  border-top: 0px !important;
+  border-right: 2px solid var(--color-blue);
+  border-bottom: 2px solid var(--color-blue);
+  border-left: 2px solid var(--color-blue);
+}
+
+#LINE9 > .ladi-line {
+  height: 100%;
+  padding: 0px 8px;
+}
+
+#GROUP43 {
+  width: 170px;
+  height: 106.2px;
+  top: 1123.7px;
+  left: 229.5px;
+}
+
+#HEADLINE176,
+#HEADLINE178 {
+  width: 106px;
+  top: 0px;
+  left: 32px;
+}
+
+#HEADLINE176 > .ladi-headline,
+#HEADLINE178 > .ladi-headline {
+  font-family: "EB Garamond";
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.6;
+  color: var(--color-blue);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+#HEADLINE177,
+#HEADLINE179 {
+  width: 170px;
+  top: 29.2px;
+  left: 0px;
+}
+
+#HEADLINE177 > .ladi-headline,
+#HEADLINE179 > .ladi-headline {
+  font-family: "EB Garamond";
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-blue);
+  text-align: center;
+}
+
+#GROUP44 {
+  width: 170px;
+  height: 106.2px;
+  top: 1123.7px;
+  left: 20.5px;
+}
+
+/* Nền giấy lặp lại theo chiều cao section */
+#SECTION3 > .ladi-section-background {
+  background: url("https://w.ladicdn.com/s750x750/6322a62f2dad980013bb5005/bd95284c466fe631bf7e-20240706091144-0xksq.jpg") center top / 420px auto repeat-y;
+  filter: brightness(106%);
+}
+
+/* Tên khách mời, js/guest-name.js điền từ link và thu nhỏ chữ nếu tên dài */
+.guest-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  font-family: "1FTV VIP Monsieur La Doulaise";
+  font-size: 40px;
+  line-height: 1.2;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.guest-name.is-long {
+  white-space: normal;
+}
+
+.venue-photo {
+  position: absolute;
+  top: 1840px;
+  left: 0;
+  width: 420px;
+  height: 520px;
+  object-fit: cover;
+}

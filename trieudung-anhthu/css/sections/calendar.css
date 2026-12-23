@@ -1,0 +1,331 @@
+/* calendar: Lịch tháng cưới (nằm trong SECTION3) (#GROUP38) */
+
+#GROUP38 {
+  width: 369px;
+  height: 287.5px;
+  top: 45.55px;
+  left: 25.5px;
+}
+
+#HEADLINE101 {
+  width: 143px;
+  top: 0px;
+  left: 113px;
+}
+
+#HEADLINE101 > .ladi-headline {
+  font-family: "1FTV VIP Monsieur La Doulaise";
+  font-size: 37.65px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+#HEADLINE101.ladi-animation > .ladi-headline {
+  animation-name: pulse;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE102 {
+  width: 29px;
+  top: 112.7px;
+  left: 223px;
+}
+
+#HEADLINE102 > .ladi-headline,
+#HEADLINE103 > .ladi-headline,
+#HEADLINE104 > .ladi-headline,
+#HEADLINE105 > .ladi-headline,
+#HEADLINE106 > .ladi-headline,
+#HEADLINE107 > .ladi-headline,
+#HEADLINE108 > .ladi-headline,
+#HEADLINE109 > .ladi-headline,
+#HEADLINE110 > .ladi-headline,
+#HEADLINE111 > .ladi-headline,
+#HEADLINE112 > .ladi-headline,
+#HEADLINE113 > .ladi-headline,
+#HEADLINE114 > .ladi-headline,
+#HEADLINE115 > .ladi-headline,
+#HEADLINE116 > .ladi-headline,
+#HEADLINE117 > .ladi-headline,
+#HEADLINE118 > .ladi-headline,
+#HEADLINE126 > .ladi-headline,
+#HEADLINE127 > .ladi-headline,
+#HEADLINE128 > .ladi-headline,
+#HEADLINE129 > .ladi-headline,
+#HEADLINE130 > .ladi-headline,
+#HEADLINE131 > .ladi-headline,
+#HEADLINE132 > .ladi-headline,
+#HEADLINE133 > .ladi-headline,
+#HEADLINE134 > .ladi-headline,
+#HEADLINE135 > .ladi-headline,
+#HEADLINE136 > .ladi-headline,
+#HEADLINE137 > .ladi-headline,
+#HEADLINE138 > .ladi-headline,
+#HEADLINE139 > .ladi-headline {
+  font-family: "Cormorant Infant Medium";
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+#HEADLINE103 {
+  width: 29px;
+  top: 112.7px;
+  left: 275.75px;
+}
+
+#HEADLINE104 {
+  width: 29px;
+  top: 112.7px;
+  left: 328.5px;
+}
+
+#HEADLINE105 {
+  width: 29px;
+  top: 147.5px;
+  left: 12px;
+}
+
+#HEADLINE106 {
+  width: 29px;
+  top: 147.5px;
+  left: 64.75px;
+}
+
+#HEADLINE107 {
+  width: 29px;
+  top: 147.5px;
+  left: 117.5px;
+}
+
+#HEADLINE108 {
+  width: 29px;
+  top: 147.5px;
+  left: 170.25px;
+}
+
+#HEADLINE109 {
+  width: 29px;
+  top: 147.5px;
+  left: 223px;
+}
+
+#HEADLINE110 {
+  width: 29px;
+  top: 147.5px;
+  left: 275.75px;
+}
+
+#HEADLINE111 {
+  width: 29px;
+  top: 147.5px;
+  left: 328.5px;
+}
+
+#HEADLINE112 {
+  width: 29px;
+  top: 184.5px;
+  left: 12px;
+}
+
+#HEADLINE113 {
+  width: 29px;
+  top: 184.5px;
+  left: 64.75px;
+}
+
+#HEADLINE114 {
+  width: 29px;
+  top: 184.5px;
+  left: 117.5px;
+}
+
+#HEADLINE115 {
+  width: 29px;
+  top: 184.5px;
+  left: 170.25px;
+}
+
+#HEADLINE116 {
+  width: 29px;
+  top: 184.5px;
+  left: 223px;
+}
+
+#HEADLINE117 {
+  width: 29px;
+  top: 184.5px;
+  left: 275.75px;
+}
+
+#HEADLINE118 {
+  width: 29px;
+  top: 261.5px;
+  left: 328.5px;
+}
+
+#IMAGE42 {
+  width: 43.8px;
+  height: 43.8px;
+  top: 211.7px;
+  left: 57.35px;
+}
+
+#IMAGE42 > .ladi-image > .ladi-image-background {
+  width: 43.8px;
+  height: 43.8px;
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s350x350/6322a62f2dad980013bb5005/png-clipart-computer-icons-arrow-miscellaneous-angle-20250323082200-ub0dm.png");
+}
+
+#IMAGE42.ladi-animation > .ladi-image {
+  animation-name: pulse;
+  animation-delay: 0s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+#HEADLINE119 {
+  width: 52px;
+  top: 70px;
+  left: 0px;
+}
+
+#HEADLINE119 > .ladi-headline,
+#HEADLINE120 > .ladi-headline,
+#HEADLINE121 > .ladi-headline,
+#HEADLINE122 > .ladi-headline,
+#HEADLINE123 > .ladi-headline,
+#HEADLINE124 > .ladi-headline,
+#HEADLINE125 > .ladi-headline {
+  font-family: "iCiel Novecento Sans";
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+#HEADLINE120 {
+  width: 52px;
+  top: 70px;
+  left: 52.8333px;
+}
+
+#HEADLINE121 {
+  width: 52px;
+  top: 70px;
+  left: 105.667px;
+}
+
+#HEADLINE122 {
+  width: 52px;
+  top: 70px;
+  left: 158.5px;
+}
+
+#HEADLINE123 {
+  width: 52px;
+  top: 70px;
+  left: 211.333px;
+}
+
+#HEADLINE124 {
+  width: 52px;
+  top: 70px;
+  left: 264.167px;
+}
+
+#HEADLINE125 {
+  width: 52px;
+  top: 70px;
+  left: 317px;
+}
+
+#HEADLINE126 {
+  width: 29px;
+  top: 221.5px;
+  left: 328.5px;
+}
+
+#HEADLINE127 {
+  width: 29px;
+  top: 261.5px;
+  left: 12px;
+}
+
+#HEADLINE128 {
+  width: 29px;
+  top: 261.5px;
+  left: 64.75px;
+}
+
+#HEADLINE129 {
+  width: 29px;
+  top: 261.5px;
+  left: 117.5px;
+}
+
+#HEADLINE130 {
+  width: 29px;
+  top: 261.5px;
+  left: 170.25px;
+}
+
+#HEADLINE131 {
+  width: 29px;
+  top: 261.5px;
+  left: 223px;
+}
+
+#HEADLINE132 {
+  width: 29px;
+  top: 261.5px;
+  left: 275.75px;
+}
+
+#HEADLINE133 {
+  width: 29px;
+  top: 184.5px;
+  left: 328.5px;
+}
+
+#HEADLINE134 {
+  width: 29px;
+  top: 221.5px;
+  left: 12px;
+}
+
+#HEADLINE135 {
+  width: 29px;
+  top: 221.5px;
+  left: 64.75px;
+}
+
+#HEADLINE136 {
+  width: 29px;
+  top: 221.5px;
+  left: 117.5px;
+}
+
+#HEADLINE137 {
+  width: 29px;
+  top: 221.5px;
+  left: 170.25px;
+}
+
+#HEADLINE138 {
+  width: 29px;
+  top: 221.5px;
+  left: 223px;
+}
+
+#HEADLINE139 {
+  width: 29px;
+  top: 221.5px;
+  left: 275.75px;
+}

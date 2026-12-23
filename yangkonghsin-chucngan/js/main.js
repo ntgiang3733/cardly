@@ -11,9 +11,9 @@
 
   /* ---------- Chữ trên giao diện ---------- */
   const UI = {
-    to: "Gửi", tapToOpen: "Chạm vào con dấu để mở thiệp",
+    to: "Thân gửi", tapToOpen: "Chạm vào phong bì để mở thiệp",
     cdD: "Ngày", cdH: "Giờ", cdM: "Phút", cdS: "Giây",
-    groomSide: "NHÀ TRAI", brideSide: "NHÀ GÁI", map: "Chỉ đường", ceremony: "Giờ lễ", party: "Giờ tiệc",
+    groomSide: "NHÀ TRAI", brideSide: "NHÀ GÁI", map: "Chỉ đường", ceremony: "Lễ thành hôn tổ chức lúc",
     groom: "Chú rể", bride: "Cô dâu",
     namePh: "Tên của bạn", msgPh: "Gửi lời nhắn đến dâu rể", yes: "Có, tôi sẽ tham dự", no: "Không, tôi không thể tham dự",
     guestsPh: "Số người tham dự", guestOf: "Khách mời của", submit: "GỬI LỜI NHẮN VÀ XÁC NHẬN",
@@ -24,10 +24,11 @@
   const ui = (k) => UI[k];
 
   /* ---------- Ngày giờ (đọc theo múi giờ event.tz) ---------- */
-  // Giờ mời riêng theo link (?gio=10:00, lấy từ trang get-links/) thay cho giờ tiệc trong config
+  // Giờ mời riêng theo link (?gio=10:00, lấy từ trang get-links/) thay cho giờ lễ trong config
   const gio = params.get("gio")?.trim().match(/^([01]\d|2[0-3]):[0-5]\d$/)?.[0];
-  const partyTime = gio || C.event.partyTime;
-  const when = new Date(`${C.event.date}T${C.event.ceremonyTime || partyTime || "00:00"}:00${C.event.tz}`);
+  const time = gio || C.event.time;
+  const [hh, mm] = time ? time.split(":").map(Number) : [];
+  const when = new Date(`${C.event.date}T${time || "00:00"}:00${C.event.tz}`);
   const tz = C.event.tz.match(/([+-])(\d\d):(\d\d)$/);
   const offset = tz ? (tz[1] === "-" ? -1 : 1) * (+tz[2] * 60 + +tz[3]) : 420;
   const local = new Date(when.getTime() + offset * 60e3);
@@ -46,8 +47,10 @@
     guest: guestParam || C.defaultGuest,
     dateDots: `${pad(D)}.${pad(M + 1)}.${Y}`,
     dateShort: `${pad(D)}.${pad(M + 1)}.${Y}`,
-    ceremonyText: C.event.ceremonyTime && `${ui("ceremony")}: ${C.event.ceremonyTime}`,
-    partyText: partyTime && `${ui("party")}: ${partyTime}`,
+    timeText: time ? `${hh} giờ${mm ? ` ${pad(mm)}` : ""}` : "...",
+    dayText: pad(D),
+    monthText: `Tháng ${M + 1}`,
+    yearText: `Năm ${Y}`,
     weekday: VI_WD[wd],
     lunarText: window.Lunar ? window.Lunar.text(Y, M + 1, D) : "",
     monthName: MONTHS[M],
@@ -75,9 +78,6 @@
   $$("[data-href]").forEach((el) => { el.href = get(C, el.dataset.href) || "#"; });
   if (guestParam) document.title = `${guestParam} — ${document.title}`;
   render();
-  const times = [C.event.ceremonyTime, partyTime].filter(Boolean).length;
-  $(".sec--pass").classList.toggle("no-time", times === 0);
-  $(".sec--pass").classList.toggle("one-time", times === 1);
 
   /* ---------- Khung 380px co giãn theo màn hình ---------- */
   const card = $("#card");
@@ -112,25 +112,60 @@
     "<span></span>".repeat(first) +
     Array.from({ length: days }, (_, i) => `<span class="day${i + 1 === D ? " on" : ""}">${i + 1}</span>`).join("");
 
-  /* ---------- Album 2 cột (cao/thấp xen kẽ) ---------- */
-  const album = $("#album");
-  const cols = [[], []];
-  C.album.forEach((p, i) => cols[i % 2].push({ ...p, i }));
-  album.innerHTML = cols
-    .map((col, c) =>
-      `<div class="album__col">${col
-        .map((p, k) =>
-          `<button class="album__item" type="button" data-i="${p.i}" style="--f:${(k + c) % 2 ? 2 : 3}">` +
-          `<img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${esc(p.pos || "50% 50%")}"></button>`)
-        .join("")}</div>`)
-    .join("");
-  album.style.height = `${Math.ceil(C.album.length / 2) * 192 + 1}px`;
+  /* ---------- Album: slide ngang, lặp vòng ---------- */
+  // Xếp 3 bộ ảnh giống nhau, khách luôn đứng ở bộ giữa: cuộn sang bộ bên cạnh rồi dừng thì
+  // nhảy (không hiệu ứng) về đúng ảnh đó ở bộ giữa, nên vuốt hướng nào cũng không hết ảnh.
+  const album = $("#album"), dots = $("#albumDots");
+  const total = C.album.length, sets = total > 1 ? 3 : 1, home = sets > 1 ? total : 0;
+  album.innerHTML = Array.from({ length: sets * total }, (_, k) => {
+    const i = k % total, p = C.album[i], copy = k < home || k >= home + total;
+    return `<button class="album__item" type="button" data-i="${i}" ${copy ? 'tabindex="-1" aria-hidden="true"' : `aria-label="Xem ảnh ${i + 1}"`}>` +
+      `<img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${esc(p.pos || "50% 50%")}"></button>`;
+  }).join("");
+  dots.innerHTML = C.album.map((_, i) => `<button type="button" data-i="${i}" aria-label="Tới ảnh ${i + 1}"></button>`).join("");
+  // Các ảnh cách đều nhau nên vị trí tính theo tỉ lệ quãng cuộn, không phụ thuộc `zoom` của khung thiệp
+  const lastPos = sets * total - 1;
+  const range = () => album.scrollWidth - album.clientWidth;
+  const posNow = () => (range() > 0 ? Math.round((album.scrollLeft / range()) * lastPos) : 0);
+  const scrollToPos = (k, behavior) => album.scrollTo({ left: (range() * k) / (lastPos || 1), behavior });
+  let pos = home, target = null, idle = 0, touching = false;
+  const markSlide = () => {
+    pos = posNow();
+    $$(".album__item", album).forEach((el) => el.classList.toggle("on", +el.dataset.i === pos % total));
+    $$("button", dots).forEach((el, i) => el.classList.toggle("on", i === pos % total));
+  };
+  const settle = () => {
+    if (touching) return;
+    target = null;
+    const mid = home + (pos % total);
+    if (mid !== pos) scrollToPos(mid, "instant");
+  };
+  const goPos = (k) => {
+    target = Math.min(lastPos, Math.max(0, k));
+    scrollToPos(target, reduced ? "instant" : "smooth");
+  };
+  // Tới ảnh i theo chiều gần nhất
+  const goSlide = (i) => {
+    let d = (i - (pos % total) + total) % total;
+    if (d > total / 2) d -= total;
+    if (d) goPos(pos + d);
+  };
+  const waitSettle = () => { clearTimeout(idle); idle = setTimeout(settle, 140); };
+  album.addEventListener("scroll", () => { markSlide(); waitSettle(); }, { passive: true });
+  album.addEventListener("touchstart", () => { touching = true; target = null; }, { passive: true });
+  ["touchend", "touchcancel"].forEach((e) => album.addEventListener(e, () => { touching = false; waitSettle(); }, { passive: true }));
+  addEventListener("resize", () => scrollToPos(pos, "instant"));
+  scrollToPos(home, "instant");
+  markSlide();
+  $(".album-nav.prev").onclick = () => goPos((target ?? pos) - 1);
+  $(".album-nav.next").onclick = () => goPos((target ?? pos) + 1);
+  dots.addEventListener("click", (e) => { if (e.target.dataset.i) goSlide(+e.target.dataset.i); });
 
   /* ---------- Xem ảnh lớn ---------- */
   const lb = $("#lightbox"), lbImg = $("img", lb);
   let cur = 0;
   const show = (i) => { cur = (i + C.album.length) % C.album.length; lbImg.src = C.album[cur].src; };
-  const closeLb = () => { lb.hidden = true; document.body.classList.remove("locked"); };
+  const closeLb = () => { lb.hidden = true; document.body.classList.remove("locked"); goSlide(cur); };
   album.addEventListener("click", (e) => {
     const b = e.target.closest(".album__item");
     if (!b) return;
@@ -278,8 +313,8 @@
     if (C.music) play();
     const s = $("#openBtn").getBoundingClientRect();
     burstHearts(s.left + s.width / 2, s.top + s.height / 2);
-    hero.classList.add("seal-broken");               // con dấu bật ra
-    await wait(350);
+    hero.classList.add("opening");                   // ẩn chữ trên phong bì
+    await wait(150);
     hero.classList.add("flap-half");                 // nắp bật lên tới giữa chừng
     await wait(350);
     hero.classList.remove("is-closed", "flap-half"); // nắp ra sau, ảnh trượt ra khỏi phong bì

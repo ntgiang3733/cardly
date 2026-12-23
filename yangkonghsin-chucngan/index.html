@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Dương Cung Minh &amp; Lê Thị Chúc Ngân — Wedding Flight SGN ✈ TPE</title>
   <meta name="description" content="Trân trọng kính mời bạn tới dự lễ thành hôn của Dương Cung Minh &amp; Lê Thị Chúc Ngân — 11.02.2027." />
-  <meta name="theme-color" content="#82603f" />
+  <meta name="theme-color" content="#fffcfc" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E" />
   <!-- Xem trước khi gửi link (Facebook, Messenger, Zalo, LINE). Các app này không chạy JS nên ghi thẳng ở đây.
        KHÔNG thêm og:url / canonical: Facebook sẽ bỏ mất ?to=... (tên khách mời). -->
@@ -33,11 +33,11 @@
   <main id="card" class="card">
     <!-- 1. HERO: phong bì đóng → bấm để mở, ảnh bay ra, máy bay cất cánh -->
     <section class="sec sec--hero is-closed" id="hero">
-      <img class="el hero-bg" style="--x:-10px;--w:400px" src="assets/img/hero-bg.webp" alt="" />
-      <img class="el env-back" style="--x:30px;--y:363px;--w:319px;--h:200px" src="assets/img/envelope-back.webp" alt="" />
-      <img class="el env-flap" style="--x:30px;--y:228px;--w:319px;--h:136px" src="assets/img/envelope-flap.webp" alt="" />
-      <img class="el float" style="--x:-1px;--y:501px;--w:93px;--h:162px" src="assets/img/sticker-pin-path.webp" alt="" />
-      <img class="el float" style="--x:284px;--y:95px;--w:96px;--h:167px" src="assets/img/sticker-plane-dash.webp" alt="" />
+      <img class="el tint hero-bg" style="--x:-10px;--w:400px" src="assets/img/hero-bg.webp" alt="" />
+      <img class="el env-back" style="--x:30px;--y:350px;--w:320px;--h:239px" src="assets/img/envelope-back.webp" alt="" />
+      <img class="el env-flap" style="--x:30px;--y:189px;--w:320px;--h:161px" src="assets/img/envelope-flap.webp" alt="" />
+      <img class="el tint float" style="--x:-1px;--y:501px;--w:93px;--h:162px" src="assets/img/sticker-pin-path.webp" alt="" />
+      <img class="el tint float" style="--x:284px;--y:95px;--w:96px;--h:167px" src="assets/img/sticker-plane-dash.webp" alt="" />
 
       <!-- Những thứ nằm trong phong bì -->
       <div class="hero__inside">
@@ -47,24 +47,21 @@
         <img class="el shadow" style="--x:224px;--y:226px;--w:114px;--h:164px;--r:11deg;--d:.4s" src="assets/img/passport.webp" alt="" />
         <img class="el cover" style="--x:49px;--y:228px;--w:121px;--h:155px;--r:-9deg;--d:.1s;object-position:50% 25%" data-src="photos.polaroids.1" alt="" />
         <img class="el shadow" style="--x:54px;--y:335px;--w:266px;--h:121px;--d:.55s" src="assets/img/ticket.webp" alt="" />
-        <p class="el t-serif center up" style="--x:1px;--y:380px;--w:379px;--d:.55s;font-size:14px;line-height:1.3;letter-spacing:1.5px">Save our date</p>
+        <p class="el t-serif center up" style="--x:1px;--y:380px;--w:379px;--d:.55s;font-size:14px;line-height:1.3;letter-spacing:1.5px">Save the date</p>
         <img class="el" style="--x:93px;--y:376px;--w:44px;--h:62px;--r:-5deg;--d:.55s" src="assets/img/sticker-plane-heart.webp" alt="" />
         <p class="el t-serif center up" style="--x:-38px;--y:380px;--w:229px;--r:-90deg;--d:.55s;font-size:10px;line-height:1.3" data-bind="routeText"></p>
         <p class="el t-serif center up" style="--x:1px;--y:395px;--w:379px;--d:.55s;font-size:17px;line-height:1.3;letter-spacing:1.5px" data-bind="dateDots"></p>
-        <p class="el t-script center" style="--x:1px;--y:339px;--w:379px;--d:.55s;font-size:27px;color:#928362">We are getting married!</p>
       </div>
 
-      <img class="el env-front" style="--x:-28px;--y:290px;--w:430px;--h:289px" src="assets/img/envelope.webp" alt="" />
-      <button class="el env-seal" style="--x:161px;--y:458px;--w:57px;--h:55px" type="button" id="openBtn" aria-label="Mở thiệp">
-        <img src="assets/img/seal.webp" alt="" />
-      </button>
-      <div class="el env-hint center" style="--x:0px;--y:250px;--w:380px">
-        <p class="env-hint__label">Wedding Invitation</p>
+      <img class="el env-front" style="--x:30px;--y:350px;--w:320px;--h:239px" src="assets/img/envelope.webp" alt="" />
+      <!-- Nút trong suốt phủ lên phong bì -->
+      <button class="el env-open" style="--x:30px;--y:350px;--w:320px;--h:239px" type="button" id="openBtn" aria-label="Mở thiệp"></button>
+      <div class="el env-hint center" style="--x:0px;--y:256px;--w:380px">
         <p class="env-hint__to"><span data-i18n="to"></span> <b data-bind="guest"></b></p>
       </div>
-      <p class="el env-hint env-hint__tap center" style="--x:0px;--y:596px;--w:380px" data-i18n="tapToOpen"></p>
+      <p class="el env-hint env-hint__tap center" style="--x:0px;--y:602px;--w:380px" data-i18n="tapToOpen"></p>
 
-      <p class="el t-serif center up" style="--x:1px;--y:35px;--w:379px;font-size:22px;line-height:1.3">We will become<br>husband and wife in</p>
+      <p class="el accent t-serif center up" style="--x:1px;--y:35px;--w:379px;font-size:22px;line-height:1.3">Chuyến bay tình yêu<br>sẽ cất cánh sau</p>
       <div class="el countdown" style="--x:48px;--y:102px;--w:283px" id="countdown">
         <span><b data-cd="d">00</b><i data-i18n="cdD"></i></span><em>:</em>
         <span><b data-cd="h">00</b><i data-i18n="cdH"></i></span><em>:</em>
@@ -90,38 +87,44 @@
         <img class="fill cover" style="object-position:50% 0%" data-src="photos.cover" alt="" />
         <div class="fill cover-shade"></div>
       </div>
-      <p class="el t-script center white" style="--x:0px;--y:389px;--w:378px;font-size:48px">The love flight of</p>
-      <p class="el t-serif up white center nowrap" style="--x:0px;--y:472px;--w:380px;font-size:16px">
+      <p class="el t-script center white" style="--x:0px;--y:366px;--w:378px;font-size:34px">Chuyến bay tình yêu của</p>
+      <p class="el t-serif up white center nowrap couple" style="--x:0px;--y:416px;--w:380px;font-size:27px;line-height:1.3">
         <span data-bind="groom.name"></span> <span class="amp">&amp;</span> <span data-bind="bride.name"></span>
       </p>
-      <p class="el t-serif white center route" style="--x:0px;--y:510px;--w:380px" data-bind="routeLong"></p>
+      <p class="el t-serif white center route" style="--x:0px;--y:526px;--w:380px" data-bind="routeLong"></p>
     </section>
 
-    <!-- 3. BOARDING PASS: gia đình, ngày giờ, địa điểm -->
-    <section class="sec sec--pass">
-      <img class="el cover" style="--x:-10px;--y:0px;--w:400px;--h:1165px" src="assets/img/pass-bg.webp" alt="" />
-      <p class="el t-lit center up" style="--x:0px;--y:193px;--w:381px;font-size:16px" data-bind="event.invite" data-html></p>
-      <p class="el below-time t-lit center up" style="--x:0px;--y:968px;--w:381px;font-size:18px" data-bind="event.venue" data-html></p>
-      <p class="el time-row t-lit center nowrap" style="--x:20px;--y:819px;--w:164px;font-size:15px" data-bind="ceremonyText"></p>
-      <p class="el time-row t-lit center nowrap" style="--x:190px;--y:819px;--w:170px;font-size:15px" data-bind="partyText"></p>
-      <p class="el below-time t-lit center up" style="--x:1px;--y:859px;--w:378px;font-size:14px" data-bind="weekday"></p>
-      <p class="el below-time t-lit center" style="--x:1px;--y:875px;--w:378px;font-size:32px" data-bind="dateDots"></p>
-      <p class="el below-time t-lit center" style="--x:3px;--y:923px;--w:378px;font-size:14px;font-style:italic" data-bind="lunarText"></p>
-      <p class="el below-time t-lit center" style="--x:0px;--y:1032px;--w:378px;font-size:14px" data-bind="event.address" data-html></p>
-      <p class="el t-lit bold nowrap" style="--x:20px;--y:100px;font-size:13px" data-i18n="groomSide"></p>
-      <div class="el family" style="--x:20px;--y:124px">
+    <!-- 3. CHÚ RỂ, CÔ DÂU: ảnh, bố mẹ hai bên -->
+    <section class="sec sec--moments">
+      <!-- 2 ảnh kiểu polaroid nghiêng, ảnh chú rể nằm đè lên ảnh cô dâu -->
+      <div class="el polaroid reveal" style="--x:193px;--y:36px;--w:164px;--h:222px;--r:9deg">
+        <img class="cover" style="object-position:50% 12%" data-src="photos.bride" alt="" />
+      </div>
+      <div class="el polaroid reveal" style="--x:24px;--y:66px;--w:182px;--h:241px;--r:-9deg">
+        <img class="cover" style="object-position:50% 12%" data-src="photos.groom" alt="" />
+      </div>
+      <p class="el t-hand center reveal" style="--x:4px;--y:342px;--w:180px;font-size:24px" data-i18n="groom"></p>
+      <p class="el t-hand center reveal" style="--x:194px;--y:342px;--w:180px;font-size:24px" data-i18n="bride"></p>
+      <p class="el accent t-serif center up reveal nowrap" style="--x:4px;--y:375px;--w:180px;font-size:17.5px" data-bind="groom.name"></p>
+      <p class="el accent t-serif center up reveal nowrap" style="--x:194px;--y:375px;--w:180px;font-size:17.5px" data-bind="bride.name"></p>
+      <div class="el family center reveal" style="--x:2px;--y:411px;--w:184px">
+        <p class="t-lit bold" data-i18n="groomSide"></p>
         <p class="t-lit nowrap" data-bind="groom.father"></p>
         <p class="t-lit nowrap" data-bind="groom.mother"></p>
         <p class="t-lit nowrap from" data-bind="groom.from"></p>
       </div>
-      <p class="el t-lit bold nowrap" style="--x:205px;--y:100px;font-size:13px" data-i18n="brideSide"></p>
-      <div class="el family" style="--x:205px;--y:124px">
+      <div class="el family center reveal" style="--x:192px;--y:411px;--w:184px">
+        <p class="t-lit bold" data-i18n="brideSide"></p>
         <p class="t-lit nowrap" data-bind="bride.father"></p>
         <p class="t-lit nowrap" data-bind="bride.mother"></p>
         <p class="t-lit nowrap from" data-bind="bride.from"></p>
       </div>
-      <i class="el line dashed" style="--x:19px;--y:182px;--w:346px"></i>
-      <i class="el line thin" style="--x:15px;--y:807px;--w:346px"></i>
+    </section>
+
+    <!-- 4. CHUYẾN BAY: lời mời, bản đồ 2 nơi, ngày giờ, địa điểm -->
+    <section class="sec sec--pass">
+      <img class="el tint cover" style="--x:-10px;--y:0px;--w:400px;--h:1084px" src="assets/img/pass-bg.webp" alt="" />
+      <p class="el t-lit center up" style="--x:0px;--y:122px;--w:381px;font-size:16px" data-bind="event.invite" data-html></p>
       <svg class="el stamp" style="--x:276px;--y:14px;--w:100px;--h:100px;--r:-12deg" viewBox="0 0 100 100" aria-hidden="true">
         <defs><path id="stampRing" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" /></defs>
         <circle cx="50" cy="50" r="47" /><circle cx="50" cy="50" r="43" /><circle cx="50" cy="50" r="27" />
@@ -131,7 +134,7 @@
       </svg>
       <!-- Hàng 1: bản đồ Việt Nam + cô dâu. Hàng 2: chú rể + bản đồ Đài Loan.
            Máy bay bay chéo giữa 2 bản đồ, lượn hình trái tim ở giữa (main.js) -->
-      <div class="el route-map" style="--x:0px;--y:289px;--w:380px;--h:510px" id="routeMap">
+      <div class="el route-map" style="--x:0px;--y:218px;--w:380px;--h:510px" id="routeMap">
         <img class="el" style="--x:8px;--y:16px;--w:180.7px;--h:236px" src="assets/img/map-vietnam.webp" alt="Bản đồ Việt Nam" />
         <div class="el center route-map__info" style="--x:190px;--y:48px;--w:180px">
           <p class="t-hand" data-i18n="bride"></p>
@@ -154,35 +157,58 @@
           <g class="route-map__plane"><path transform="rotate(90) translate(-12 -12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" /></g>
         </svg>
       </div>
-      <i class="el time-row line thin" style="--x:18px;--y:853px;--w:343px"></i>
-      <i class="el below-time line thin" style="--x:19px;--y:954px;--w:343px"></i>
-      <i class="el time-row line thin vertical" style="--x:189px;--y:807px;--h:46px"></i>
-      <i class="el line dashed" style="--x:19px;--y:289px;--w:346px"></i>
+      <i class="el line dashed" style="--x:19px;--y:218px;--w:346px"></i>
       <i class="el line dashed" style="--x:19px;--y:77px;--w:265px"></i>
-      <a class="el below-time map-btn reveal" style="--x:96px;--y:1101px;--w:205px;--h:38px" data-href="event.mapUrl" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-        <span data-i18n="map"></span>
-      </a>
-      <img class="el" style="--x:2px;--y:12px;--w:68px;--h:81px" src="assets/img/sticker-plane.webp" alt="" />
-      <p class="el t-lit bold nowrap" style="--x:61px;--y:24px;font-size:21px">BOARDING PASS</p>
+      <img class="el tint" style="--x:2px;--y:12px;--w:68px;--h:81px" src="assets/img/sticker-plane.webp" alt="" />
+      <p class="el accent t-lit nowrap" style="--x:61px;--y:24px;font-size:21px">CHUYẾN BAY</p>
       <p class="el t-lit nowrap flight-no" style="--x:62px;--y:53px" data-bind="flightLine"></p>
-      <p class="el t-vibes center guest" style="--x:1px;--y:249px;--w:379px;font-size:23px" data-bind="guest"></p>
+      <p class="el t-vibes center guest" style="--x:1px;--y:178px;--w:379px;font-size:23px" data-bind="guest"></p>
+
+      <!-- Lễ thành hôn: giờ lấy từ link (?gio=...), không có thì hiện "..." -->
+      <div class="el wed" style="--x:15px;--y:744px;--w:350px">
+        <p class="wed__time"><span data-i18n="ceremony"></span> <span data-bind="timeText"></span></p>
+        <p class="wed__weekday" data-bind="weekday"></p>
+        <div class="wed__date">
+          <span data-bind="monthText"></span>
+          <b data-bind="dayText"></b>
+          <span data-bind="yearText"></span>
+        </div>
+        <p class="wed__lunar" data-bind="lunarText"></p>
+        <svg class="wed__rings" viewBox="0 0 64 52" aria-hidden="true">
+          <circle cx="23" cy="32" r="15" /><circle cx="23" cy="32" r="11.5" />
+          <circle cx="42" cy="34" r="14" /><circle cx="42" cy="34" r="10.5" />
+          <path d="M18 7h10l4 4.5-9 9-9-9zM14 11.5h18M20 11.5l3 9 3-9" />
+        </svg>
+        <p class="wed__venue" data-bind="event.venue" data-html></p>
+        <p class="wed__address" data-bind="event.address" data-html></p>
+        <a class="map-btn" data-href="event.mapUrl" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          <span data-i18n="map"></span>
+        </a>
+      </div>
     </section>
 
-    <!-- BẢN ĐỒ -->
+    <!-- 5. BẢN ĐỒ chỉ đường -->
     <section class="sec sec--map">
       <iframe data-src="event.mapEmbed" title="Google Maps" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </section>
 
-    <!-- 4. ẢNH NGANG -->
+    <!-- 6. CHÚNG CON: câu chuyện -->
+    <section class="sec sec--story">
+      <i class="el line thin" style="--x:195px;--y:59px;--w:169px"></i>
+      <p class="el t-hand center nowrap" style="--x:0px;--y:16px;--w:182px;font-size:34px" data-bind="story.title"></p>
+      <p class="el t-crimson story" style="--x:14px;--y:75px;--w:352px;font-size:15px" data-bind="story.text" data-html></p>
+    </section>
+
+    <!-- 7. ẢNH NGANG -->
     <section class="sec sec--wide">
       <img class="el cover" style="--x:-10px;--y:-1px;--w:400px;--h:260px" data-src="photos.wide" alt="" />
     </section>
 
-    <!-- 5. LỊCH -->
+    <!-- 8. LỊCH -->
     <section class="sec sec--calendar">
-      <img class="el" style="--x:-9px;--y:-2px;--w:400px;--h:688px" src="assets/img/map-bg.webp" alt="" />
-      <img class="el reveal" style="--x:-9px;--y:5px;--w:231px;--h:121px" src="assets/img/flight-line.webp" alt="" />
+      <img class="el tint" style="--x:-9px;--y:-2px;--w:400px;--h:688px" src="assets/img/map-bg.webp" alt="" />
+      <img class="el tint reveal" style="--x:-9px;--y:5px;--w:231px;--h:121px" src="assets/img/flight-line.webp" alt="" />
       <img class="el shadow-lg reveal" style="--x:-4px;--y:116px;--w:256px;--h:400px;--r:-9deg" src="assets/img/passport-big.webp" alt="" />
       <div class="el reveal" style="--x:247px;--y:61px;--w:138px;--h:278px">
         <div class="el frame white" style="--x:0px;--y:0px;--w:110px;--h:268px;--r:6deg"></div>
@@ -194,38 +220,19 @@
       <p class="el t-script center nowrap" style="--x:-17px;--y:338px;--w:174px;--r:-90deg;font-size:44px" data-bind="monthName"></p>
     </section>
 
-    <!-- 6. THE MOMENTS: chú rể, cô dâu, câu chuyện -->
-    <section class="sec sec--moments">
-      <p class="el t-script center reveal" style="--x:0px;--y:18px;--w:380px;font-size:66px">The Moments</p>
-      <img class="el cover rounded reveal" style="--x:5px;--y:138px;--w:180px;--h:246px;object-position:50% 15%" data-src="photos.groom" alt="" />
-      <img class="el cover rounded reveal" style="--x:195px;--y:138px;--w:180px;--h:246px;object-position:50% 15%" data-src="photos.bride" alt="" />
-      <p class="el t-hand center reveal" style="--x:4px;--y:396px;--w:180px;font-size:34px" data-i18n="groom"></p>
-      <p class="el t-hand center reveal" style="--x:194px;--y:396px;--w:180px;font-size:34px" data-i18n="bride"></p>
-      <p class="el t-serif center up reveal nowrap" style="--x:4px;--y:450px;--w:180px;font-size:15px" data-bind="groom.name"></p>
-      <p class="el t-serif center up reveal nowrap" style="--x:194px;--y:450px;--w:180px;font-size:15px" data-bind="bride.name"></p>
-      <p class="el t-lit center reveal from" style="--x:4px;--y:477px;--w:180px" data-bind="groom.from"></p>
-      <p class="el t-lit center reveal from" style="--x:194px;--y:477px;--w:180px" data-bind="bride.from"></p>
-      <i class="el line" style="--x:14px;--y:525px;--w:350px"></i>
-      <i class="el line thin" style="--x:195px;--y:730px;--w:169px"></i>
-      <div class="el mono" style="--x:30px;--y:536px;--w:320px;--h:114px">
-        <span data-bind="initials.0"></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" /></svg>
-        <span data-bind="initials.1"></span>
-      </div>
-      <p class="el t-hand center nowrap" style="--x:0px;--y:687px;--w:182px;font-size:42px" data-bind="story.title"></p>
-      <p class="el t-crimson story" style="--x:14px;--y:760px;--w:358px;font-size:16px" data-bind="story.text" data-html></p>
-    </section>
-
-    <!-- 7. ALBUM -->
+    <!-- 9. ALBUM -->
     <section class="sec sec--album">
       <div class="album" id="album"></div>
+      <button class="album-nav prev" type="button" aria-label="Ảnh trước">‹</button>
+      <button class="album-nav next" type="button" aria-label="Ảnh sau">›</button>
+      <div class="album-dots" id="albumDots"></div>
     </section>
 
-    <!-- 8. XÁC NHẬN THAM DỰ -->
+    <!-- 10. XÁC NHẬN THAM DỰ -->
     <section class="sec sec--rsvp">
-      <img class="el" style="--x:-10px;--y:-2px;--w:400px;--h:669px" src="assets/img/rsvp-bg.webp" alt="" />
-      <p class="el t-crimson center" style="--x:1px;--y:30px;--w:377px;font-size:18px;line-height:1.3" data-bind="rsvp.intro" data-html></p>
-      <form class="el rsvp" style="--x:10px;--y:122px;--w:360px" id="rsvp" novalidate>
+      <img class="el tint" style="--x:-10px;--y:-2px;--w:400px;--h:669px" src="assets/img/rsvp-bg.webp" alt="" />
+      <p class="el t-crimson center" style="--x:1px;--y:28px;--w:377px;font-size:17px;line-height:1.3" data-bind="rsvp.intro" data-html></p>
+      <form class="el rsvp" style="--x:32px;--y:112px;--w:316px" id="rsvp" novalidate>
         <input name="name" type="text" data-i18n-ph="namePh" required maxlength="60" autocomplete="name" />
         <textarea name="message" data-i18n-ph="msgPh" maxlength="500"></textarea>
         <div class="rsvp__radios">
@@ -236,17 +243,17 @@
         <select name="guestOf" id="guestOf"></select>
         <button type="submit" data-i18n="submit"></button>
       </form>
-      <img class="el reveal" style="--x:105px;--y:548px;--w:284px;--h:97px" src="assets/img/flight-line-2.webp" alt="" />
+      <img class="el tint reveal" style="--x:105px;--y:448px;--w:284px;--h:97px" src="assets/img/flight-line-2.webp" alt="" />
     </section>
 
-    <!-- 9. CẢM ƠN -->
+    <!-- 11. CẢM ƠN -->
     <section class="sec sec--thanks">
       <div class="el" style="--x:-10px;--y:-2px;--w:400px;--h:309px">
         <img class="fill cover" style="object-position:50% 22%" data-src="photos.thanks" alt="" />
-        <div class="fill" style="background:rgb(0 0 0 / .4)"></div>
+        <div class="fill" style="background:linear-gradient(rgb(0 0 0 / .15) 25%, rgb(0 0 0 / .6) 55%, rgb(0 0 0 / .68))"></div>
       </div>
-      <p class="el t-garamond center white reveal" style="--x:12px;--y:110px;--w:356px;font-size:15px" data-bind="thanks" data-html></p>
-      <p class="el t-hand center white reveal" style="--x:12px;--y:222px;--w:356px;font-size:38px">Thank you!</p>
+      <p class="el t-garamond center white reveal" style="--x:12px;--y:152px;--w:356px;font-size:15px" data-bind="thanks" data-html></p>
+      <p class="el t-hand center white reveal" style="--x:12px;--y:244px;--w:356px;font-size:38px">Thank you!</p>
     </section>
   </main>
 

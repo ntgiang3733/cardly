@@ -22,26 +22,22 @@ window.CARD = {
     mother: "Bà: Nguyễn Thị Nhanh",
   },
 
-  // 2 chữ cái lồng nhau (chú rể, cô dâu) — thay cho logo chữ lồng
-  initials: ["M", "N"],
-
   // Chặng bay: từ quê cô dâu tới quê chú rể
   flight: { from: "SGN", to: "TPE", number: "MN 1102" },
 
   event: {
     date: "2027-02-11", // ngày lễ và tiệc (cùng ngày), dương lịch
     tz: "+07:00", // giờ Việt Nam
-    ceremonyTime: "", // giờ lễ, vd "09:00". Để "" thì không hiện; đếm ngược tính tới giờ tiệc
-    partyTime: "", // giờ tiệc, vd "11:00". Để "" thì không hiện. Link có &gio=... (trang get-links/) thì dùng giờ trong link
+    time: "", // giờ làm lễ, vd "09:00". Link có &gio=... (trang get-links/) thì dùng giờ trong link. Không có thì thiệp hiện "..."
     invite: "Trân trọng kính mời<br>tới dự lễ thành hôn của chúng tôi",
-    venue: "Lễ Thành Hôn<br>cử hành tại Tư Gia",
+    venue: "cử hành tại Tư Gia",
     address: "An Hòa - An Phú Tân - Vĩnh Long",
     mapUrl: "https://www.google.com/maps?cid=12677145198252651608", // nút Chỉ đường
     // Bản đồ nhúng: link trong src="..." của mã iframe Google Maps
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.9033308938415!2d106.0234569!3d9.858477200000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31a0432a4285116f%3A0xafee446433e5f458!2zQ-G7rWEgSMOgbmcgVOG6oXAgSG_DoSBUxrAgTOG6uQ!5e0!3m2!1svi!2s!4v1797952844611!5m2!1svi!2s",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d29504.829405390567!2d106.02413385883426!3d9.858598517525113!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31a0432a4285116f%3A0xafee446433e5f458!2zQ-G7rWEgSMOgbmcgVOG6oXAgSG_DoSBUxrAgTOG6uQ!5e0!3m2!1svi!2sus!4v1798046382265!5m2!1svi!2sus",
   },
 
-  // Dòng chữ đỏ trên Boarding Pass khi link không có ?to=
+  // Dòng chữ đỏ ở phần Chuyến bay khi link không có ?to=
   defaultGuest: "Bạn và người thương",
 
   photos: {
@@ -51,17 +47,16 @@ window.CARD = {
     strip: ["assets/photos/strip-gate.webp", "assets/photos/strip-garden.webp"],
     groom: "assets/photos/groom-arch.webp",
     bride: "assets/photos/bride-garden.webp",
-    thanks: "assets/photos/album-1.webp",
+    thanks: "assets/photos/og-garden.jpg",
   },
 
   story: {
-    title: "“Tụi mình”",
-    text: "Một người ở Sài Gòn, một người ở Đài Bắc. Cách nhau ba tiếng bay, khác nhau một ngôn ngữ, và chẳng nhớ nổi bao nhiêu cuộc gọi video lúc nửa đêm.<br>" +
-      "Anh học nói “anh yêu em”, em học nói “我愛你”. Câu nào cũng còn lơ lớ, nhưng nghe là hiểu.<br>" +
-      "Rồi một ngày tụi mình quyết định: không cần vé khứ hồi nữa.",
+    title: "“Chúng con”",
+    text: "Từ những đồng nghiệp nâng đỡ nhau bằng sự nghiêm túc và chân thành, cả hai trở thành tri kỷ qua từng chuyến tàu tan làm, để rồi một ngày tìm thấy nhau. Bớt đi khoảng cách, thêm thật nhiều thấu hiểu, hành trình ấy khép lại ở hai chữ gia đình. " +
+      "Trân trọng kính mời gia đình, người thân và bạn bè cùng nâng ly rượu mừng, thưởng thức một buổi tiệc thật ngon, thật vui vẻ và chứng kiến khoảnh khắc chúng con về chung một nhà.",
   },
 
-  // Album 2 cột. pos = phần ảnh giữ lại khi cắt (object-position), bỏ trống = giữa.
+  // Album slide ngang, ảnh dọc 2:3. pos = phần ảnh giữ lại khi cắt (object-position), bỏ trống = giữa.
   album: [
     { src: "assets/photos/album-6.webp", pos: "50% 20%" },
     { src: "assets/photos/album-1.webp", pos: "50% 30%" },

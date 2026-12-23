@@ -83,7 +83,7 @@ window.Lunar = (function () {
   /** (y, m, d) dương lịch → chữ âm lịch */
   function text(y, m, d) {
     const l = lunar(new Date(y, m - 1, d));
-    return `(Nhằm ngày ${String(l.day).padStart(2, "0")} tháng ${l.leap ? "nhuận " : ""}${String(l.month).padStart(2, "0")} năm ${CAN[(l.year + 6) % 10]} ${CHI[(l.year + 8) % 12]})`;
+    return `(Tức ngày ${String(l.day).padStart(2, "0")} tháng ${l.leap ? "nhuận " : ""}${String(l.month).padStart(2, "0")} năm ${CAN[(l.year + 6) % 10]} ${CHI[(l.year + 8) % 12]})`;
   }
 
   return { lunar, text };

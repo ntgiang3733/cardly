@@ -1,7 +1,7 @@
-/* timeline: Timeline trong ngày, dresscode (#SECTION12) */
+/* timeline: Timeline trong ngày (#SECTION12) */
 
 #SECTION12 {
-  height: 820.43px;
+  height: 690px;
 }
 
 #IMAGE401 > .ladi-image > .ladi-image-background {
@@ -14,7 +14,7 @@
 
 #IMAGE401 {
   width: 420px;
-  height: 478.47px;
+  height: 348.04px;
   top: 341.96px;
   left: 0.521px;
 }
@@ -34,13 +34,11 @@
   left: 0.181px;
 }
 
-#HEADLINE188 > .ladi-headline:hover,
-#HEADLINE189 > .ladi-headline:hover {
+#HEADLINE188 > .ladi-headline:hover {
   opacity: 1;
 }
 
-#HEADLINE188 > .ladi-headline,
-#HEADLINE189 > .ladi-headline {
+#HEADLINE188 > .ladi-headline {
   font-family: "Mozart Script";
   font-size: 32px;
   line-height: 1.6;
@@ -64,19 +62,6 @@
   left: 92.2495px;
 }
 
-#HEADLINE189.ladi-animation > .ladi-headline {
-  animation-name: fadeInRight;
-  animation-delay: 1s;
-  animation-duration: 1s;
-  animation-iteration-count: 1;
-}
-
-#HEADLINE189 {
-  width: 190px;
-  top: 511.735px;
-  left: 88.748px;
-}
-
 #LINE46 > .ladi-line > .ladi-line-container,
 #LINE45 > .ladi-line > .ladi-line-container {
   border-top: 0px !important;
@@ -97,7 +82,6 @@
   left: -280.01px;
 }
 
-#GROUP186.ladi-animation > .ladi-group,
 #GROUP182.ladi-animation > .ladi-group,
 #GROUP183.ladi-animation > .ladi-group,
 #GROUP184.ladi-animation > .ladi-group {
@@ -107,29 +91,6 @@
   animation-iteration-count: 1;
 }
 
-#GROUP186 {
-  width: 258.5px;
-  height: 57px;
-  top: 582.649px;
-  left: 70.9987px;
-}
-
-#BOX86 {
-  top: 0px;
-  left: 0px;
-  width: 57px;
-  height: 57px;
-}
-
-#BOX86 > .ladi-box {
-  border-radius: 0px;
-  background-color: var(--color-navy);
-}
-
-#BOX86 > .ladi-box:hover,
-#BOX87 > .ladi-box:hover,
-#BOX88 > .ladi-box:hover,
-#BOX89 > .ladi-box:hover,
 #BOX92 > .ladi-box:hover,
 #BOX93 > .ladi-box:hover,
 #BOX94 > .ladi-box:hover,
@@ -137,47 +98,6 @@
 #BOX98 > .ladi-box:hover,
 #BOX99 > .ladi-box:hover {
   opacity: 1;
-}
-
-#BOX87 > .ladi-box {
-  border-radius: 0px;
-  background-color: rgb(76, 117, 140);
-}
-
-#BOX87 {
-  width: 57px;
-  height: 57px;
-  top: 0px;
-  left: 67.1673px;
-}
-
-#BOX88 {
-  width: 57px;
-  height: 57px;
-  top: 0px;
-  left: 134.333px;
-}
-
-#BOX88 > .ladi-box {
-  border-width: 1px;
-  border-radius: 0px;
-  border-color: rgb(0, 0, 0);
-  background-color: rgb(150, 186, 205);
-}
-
-#BOX89 > .ladi-box {
-  background-color: var(--color-navy);
-  border-width: 1px;
-  border-radius: 0px;
-  border-style: solid;
-  border-color: rgb(0, 0, 0);
-}
-
-#BOX89 {
-  width: 57px;
-  height: 57px;
-  top: 0px;
-  left: 201.5px;
 }
 
 #GROUP181.ladi-animation > .ladi-group {
@@ -200,14 +120,12 @@
   width: 92px;
 }
 
-#LINE41 > .ladi-line,
-#LINE42 > .ladi-line {
+#LINE41 > .ladi-line {
   width: 100%;
   padding: 8px 0px;
 }
 
-#LINE41 > .ladi-line > .ladi-line-container,
-#LINE42 > .ladi-line > .ladi-line-container {
+#LINE41 > .ladi-line > .ladi-line-container {
   border-top: 1px solid var(--color-navy);
   border-right: 1px solid var(--color-navy);
   border-bottom: 1px solid var(--color-navy);
@@ -215,7 +133,6 @@
 }
 
 #SHAPE35 svg:last-child,
-#SHAPE36 svg:last-child,
 #SHAPE42 svg:last-child {
   fill: var(--color-navy);
 }
@@ -227,39 +144,11 @@
   left: 85.7157px;
 }
 
-#SHAPE35.ladi-animation > .ladi-shape,
-#SHAPE36.ladi-animation > .ladi-shape {
+#SHAPE35.ladi-animation > .ladi-shape {
   animation-name: pulse;
   animation-delay: 0s;
   animation-duration: 1s;
   animation-iteration-count: infinite;
-}
-
-#GROUP175.ladi-animation > .ladi-group {
-  animation-name: fadeInRight;
-  animation-delay: 1s;
-  animation-duration: 1s;
-  animation-iteration-count: 1;
-}
-
-#GROUP175 {
-  width: 124px;
-  height: 17px;
-  top: 528.735px;
-  left: 296px;
-}
-
-#LINE42 {
-  top: 0px;
-  left: 0px;
-  width: 124px;
-}
-
-#SHAPE36 {
-  width: 8.28427px;
-  height: 8.7654px;
-  top: 3.117px;
-  left: 0px;
 }
 
 #HEADLINE14 {
@@ -359,7 +248,7 @@
 }
 
 #IMAGE361 {
-  top: 0px;
+  top: 8px;
   left: 0px;
   width: 63.117px;
   height: 42.407px;
@@ -392,7 +281,7 @@
 #BOX95 {
   width: 6.806px;
   height: 6.806px;
-  top: 22.099px;
+  top: 26px;
   left: 78.5501px;
 }
 
@@ -450,13 +339,13 @@
 
 #GROUP185 {
   width: 17px;
-  height: 335.927px;
+  height: 456.927px;
   top: 113.683px;
   left: 202.021px;
 }
 
 #LINE45 {
-  height: 329px;
+  height: 450px;
   top: 6.927px;
   left: 0px;
 }
@@ -470,8 +359,8 @@
 
 #GROUP183 {
   width: 314.129px;
-  height: 44.772px;
-  top: 261.605px;
+  height: 59px;
+  top: 248px;
   left: -16.6551px;
 }
 
@@ -486,14 +375,14 @@
 #IMAGE360 {
   width: 69.5579px;
   height: 44.772px;
-  top: 0px;
+  top: 7px;
   left: 244.571px;
 }
 
 #BOX98 {
   width: 6.806px;
   height: 6.806px;
-  top: 18.731px;
+  top: 26px;
   left: 224.433px;
 }
 
@@ -515,7 +404,7 @@
 #GROUP184 {
   width: 312.109px;
   height: 60.791px;
-  top: 351.038px;
+  top: 354px;
   left: 124.807px;
 }
 
@@ -537,13 +426,13 @@
 #BOX99 {
   width: 6.806px;
   height: 6.806px;
-  top: 32.298px;
+  top: 26px;
   left: 82.9706px;
 }
 
 #HEADLINE209 {
   width: 209px;
-  top: 10.895px;
+  top: 0px;
   left: 103.109px;
 }
 
@@ -565,6 +454,62 @@
 #IMAGE414 {
   width: 79px;
   height: 79px;
-  top: 693.762px;
+  top: 590px;
   left: 170.681px;
+}
+
+#GROUP215 {
+  width: 314.129px;
+  height: 59px;
+  top: 460px;
+  left: -16.6551px;
+}
+
+#GROUP215.ladi-animation > .ladi-group {
+  animation-name: fadeInUp;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#SHAPE52 {
+  width: 52px;
+  height: 52px;
+  top: 3px;
+  left: 253px;
+  color: var(--color-navy);
+}
+
+#BOX100 {
+  width: 6.806px;
+  height: 6.806px;
+  top: 26px;
+  left: 224.433px;
+}
+
+#BOX100 > .ladi-box {
+  background-color: var(--color-navy);
+  border-radius: 100px;
+}
+
+#HEADLINE314 {
+  top: 0px;
+  left: 0px;
+  width: 209px;
+}
+
+#HEADLINE314 > .ladi-headline {
+  font-family: "Roboto Slab", serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-navy);
+  text-transform: uppercase;
+  text-align: right;
+}
+
+#HEADLINE314.ladi-animation > .ladi-headline {
+  animation-name: fadeInLeft;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
 }

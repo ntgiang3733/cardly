@@ -1,7 +1,7 @@
 /* events: Lễ thành hôn, bản đồ, các nút điều hướng (#SECTION17) */
 
 #SECTION17 {
-  height: 556.046px;
+  height: 606px;
 }
 
 #IMAGE430 > .ladi-image > .ladi-image-background,
@@ -22,7 +22,7 @@
 
 #IMAGE431 {
   width: 420px;
-  height: 161.262px;
+  height: 210px;
   top: 396.01px;
   left: 0px;
 }
@@ -275,11 +275,11 @@
 
 #BUTTON13 > .ladi-button > .ladi-button-background,
 #BUTTON17 > .ladi-button > .ladi-button-background,
-#BUTTON18 > .ladi-button > .ladi-button-background,
 #BUTTON19 > .ladi-button > .ladi-button-background,
 #BUTTON20 > .ladi-button > .ladi-button-background,
 #BUTTON21 > .ladi-button > .ladi-button-background,
-#BUTTON23 > .ladi-button > .ladi-button-background {
+#BUTTON23 > .ladi-button > .ladi-button-background,
+#BUTTON24 > .ladi-button > .ladi-button-background {
   background-color: var(--color-navy);
 }
 
@@ -714,7 +714,7 @@
 
 #HEADLINE303 > .ladi-headline {
   font-family: "Lora";
-  font-size: 26px;
+  font-size: 23px;
   line-height: 1.6;
   color: var(--color-navy);
   text-transform: uppercase;
@@ -739,76 +739,83 @@
 }
 
 #BUTTON17 {
-  width: 217px;
-  height: 40px;
-  top: 222px;
-  left: 101.5px;
+  width: 236px;
+  height: 50px;
+  top: 214px;
+  left: 92px;
 }
 
 #BUTTON17 > .ladi-button,
-#BUTTON18 > .ladi-button,
 #BUTTON19 > .ladi-button,
 #BUTTON20 > .ladi-button,
 #BUTTON21 > .ladi-button,
-#BUTTON23 > .ladi-button {
+#BUTTON23 > .ladi-button,
+#BUTTON24 > .ladi-button {
   border-radius: 100px;
 }
 
 #BUTTON_TEXT17,
-#BUTTON_TEXT18,
 #BUTTON_TEXT19,
 #BUTTON_TEXT20,
 #BUTTON_TEXT21,
-#BUTTON_TEXT23 {
-  top: 9px;
+#BUTTON_TEXT23,
+#BUTTON_TEXT24 {
+  top: 7px;
   left: 0px;
-  width: 217px;
+  width: 236px;
 }
 
 #BUTTON_TEXT17 > .ladi-headline,
-#BUTTON_TEXT18 > .ladi-headline,
 #BUTTON_TEXT19 > .ladi-headline,
 #BUTTON_TEXT20 > .ladi-headline,
 #BUTTON_TEXT21 > .ladi-headline,
-#BUTTON_TEXT23 > .ladi-headline {
+#BUTTON_TEXT23 > .ladi-headline,
+#BUTTON_TEXT24 > .ladi-headline {
   font-family: "Lora";
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.3;
   color: rgb(255, 255, 255);
   text-align: center;
 }
 
-#BUTTON18 {
-  width: 217px;
-  height: 40px;
-  top: 275.5px;
-  left: 101.5px;
-}
-
 #BUTTON19 {
-  width: 217px;
-  height: 40px;
-  top: 329px;
-  left: 101.5px;
+  width: 236px;
+  height: 50px;
+  top: 276px;
+  left: 92px;
 }
 
 #BUTTON20 {
-  width: 217px;
-  height: 40px;
-  top: 380.5px;
-  left: 102.102px;
+  width: 236px;
+  height: 50px;
+  top: 400px;
+  left: 92px;
 }
 
 #BUTTON21 {
-  width: 217px;
-  height: 40px;
-  top: 433px;
-  left: 102.102px;
+  width: 236px;
+  height: 50px;
+  top: 462px;
+  left: 92px;
 }
 
 #BUTTON23 {
-  width: 217px;
-  height: 40px;
-  top: 485.5px;
-  left: 102.102px;
+  width: 236px;
+  height: 50px;
+  top: 524px;
+  left: 92px;
+}
+
+#BUTTON24 {
+  width: 236px;
+  height: 50px;
+  top: 338px;
+  left: 92px;
+}
+
+/* Dòng tiếng Việt trong nút */
+.btn-vi {
+  display: block;
+  font-size: 11.5px;
+  opacity: 0.85;
 }

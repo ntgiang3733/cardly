@@ -10,6 +10,7 @@
   const toggleButton = document.getElementById("music-toggle");
   let trackIndex = 0;
   let isPlaying = false;
+  let resumeOnReturn = false;
 
   const audio = new Audio(PLAYLIST[trackIndex]);
   audio.preload = "auto";
@@ -48,6 +49,17 @@
     play();
   }
 
+  // Rời tab / thu nhỏ trình duyệt / khóa màn hình thì tắt nhạc, quay lại thì phát tiếp.
+  function handleVisibilityChange() {
+    if (document.hidden) {
+      resumeOnReturn = isPlaying;
+      if (isPlaying) pause();
+    } else if (resumeOnReturn) {
+      resumeOnReturn = false;
+      play();
+    }
+  }
+
   function handleFirstGesture(event) {
     // Chạm vào nút nhạc thì để sự kiện click của nút xử lý.
     if (!toggleButton.contains(event.target)) play();
@@ -66,6 +78,7 @@
   }
 
   audio.addEventListener("ended", playNextTrack);
+  document.addEventListener("visibilitychange", handleVisibilityChange);
 
   toggleButton.addEventListener("click", (event) => {
     event.preventDefault();

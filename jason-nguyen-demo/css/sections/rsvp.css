@@ -1,7 +1,7 @@
 /* rsvp: Form xác nhận tham dự (#SECTION9) */
 
 #SECTION9 {
-  height: 555.393px;
+  height: 609.393px;
 }
 
 #IMAGE387 > .ladi-image > .ladi-image-background,
@@ -15,7 +15,7 @@
 
 #IMAGE387 {
   width: 420px;
-  height: 231px;
+  height: 286px;
   top: 324.393px;
   left: 0px;
 }
@@ -29,7 +29,7 @@
 
 #GROUP87 {
   width: 390px;
-  height: 420.66px;
+  height: 474.66px;
   top: 46.5575px;
   left: 21.73px;
 }
@@ -115,7 +115,7 @@
 #FORM2 {
   width: 357.25px;
   height: 332px;
-  top: 88.66px;
+  top: 142.66px;
   left: 16.375px;
 }
 
@@ -309,4 +309,11 @@
   height: 35px;
   top: 245px;
   left: 0px;
+}
+
+.rsvp-en {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-style: italic;
 }

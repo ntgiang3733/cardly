@@ -166,15 +166,17 @@ img.el { height: var(--h, auto); }
 .env-flap {
   z-index: 2;
   transform-origin: 50% 100%;
-  transform: perspective(900px) rotateX(0deg);
+  transform: scaleY(1);
   transition: transform .5s cubic-bezier(.2, .7, .3, 1);
 }
-.is-closed .env-flap { z-index: 8; transform: perspective(900px) rotateX(180deg); filter: drop-shadow(0 -3px 3px rgb(70 40 40 / .3)); } /* nắp xoay 180 độ nên bóng âm sẽ đổ xuống dưới */
-.is-closed.flap-half .env-flap { transform: perspective(900px) rotateX(90deg); transition: transform .35s ease-in; }
+/* Lật nắp bằng scaleY (2D), không dùng rotateX: có iPhone không vẽ nắp khi xoay 3D kèm filter */
+.is-closed .env-flap { z-index: 8; transform: scaleY(-1); filter: drop-shadow(0 -3px 3px rgb(70 40 40 / .3)); } /* nắp lật ngược nên bóng âm sẽ đổ xuống dưới */
+.is-closed.flap-half .env-flap { transform: scaleY(0); transition: transform .35s ease-in; }
 .env-front { z-index: 6; filter: drop-shadow(0 1px 4px rgb(70 40 40 / .28)); }
 .hero__inside { position: absolute; left: 0; top: var(--dy); width: 380px; height: 688px; z-index: 4; clip-path: inset(0 0 126px 0); }
 .hero__inside > * { transition: translate 1.1s cubic-bezier(.2, .8, .2, 1) var(--d, 0s); }
 .is-closed .hero__inside > * { translate: 0 190px; transition: none; }
+.is-closed:not(.flap-half) .hero__inside { visibility: hidden; } /* chưa mở thì giấu hẳn ảnh, lỡ nắp không hiện cũng không lộ */
 .sec--hero .countdown, .sec--hero > p { z-index: 5; }
 
 /* Con dấu sáp đỏ, mờ đi khi mở thiệp */

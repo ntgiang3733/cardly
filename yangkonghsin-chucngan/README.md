@@ -46,7 +46,7 @@ Những chỗ **không** đọc từ config.js, phải sửa thẳng:
 
 ## Gửi cho từng khách
 
-Mở trang [get-links/](get-links/index.html), nhập tên khách, chọn giờ mời rồi bấm **Lấy link và sao chép**. Giờ mời (`&gio=10:00`) hiện ở dòng **Lễ thành hôn tổ chức lúc** trên thiệp.
+Mở trang [get-links/](get-links/index.html), nhập tên khách, chọn giờ mời rồi bấm **Lấy link và sao chép**. Các link đã lấy được giữ ở danh sách bên dưới (lưu trên trình duyệt đang dùng), mỗi link có nút Sao chép, Truy cập, Xoá. Giờ mời (`&gio=10:00`) hiện ở dòng **Lễ thành hôn tổ chức lúc** trên thiệp.
 
 Thêm `?to=Tên` vào link: `…/yangkonghsin-chucngan/?to=Anh%20Minh`. Tên hiện trên phong bì, ở dòng chữ đỏ ở phần Chuyến bay và tự điền vào ô tên của form xác nhận.
 

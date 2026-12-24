@@ -62,7 +62,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sec--story    { height: 238px; }
 .sec--album    { padding: 16px 0 14px; }
 .sec--rsvp     { height: 562px; }
-.sec--thanks   { height: 309px; }
+.sec--thanks   { height: 470px; }
 
 /* Phần tử định vị tuyệt đối */
 .el {
@@ -177,6 +177,16 @@ img.el { height: var(--h, auto); }
 .is-closed .hero__inside > * { translate: 0 190px; transition: none; }
 .sec--hero .countdown, .sec--hero > p { z-index: 5; }
 
+/* Con dấu sáp đỏ, mờ đi khi mở thiệp */
+.env-seal { z-index: 9; pointer-events: none; transition: opacity .25s ease; }
+.env-seal::before { content: ""; position: absolute; inset: 8% 4% -3%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgb(90 40 50 / .5), rgb(90 40 50 / .22) 70%, transparent); }
+.env-seal img { width: 100%; height: 100%; }
+.env-seal span {
+  position: absolute; left: 0; right: 0; top: 68%; translate: 0 -50%;
+  text-align: center; font: 13px/1 var(--f-serif); letter-spacing: .5px;
+  color: #f3c9cc; text-shadow: .5px .8px 1px rgb(40 0 4 / .7);
+}
+.opening .env-seal, .sec--hero:not(.is-closed) .env-seal { opacity: 0; }
 .env-open { z-index: 9; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
 .sec--hero:not(.is-closed) .env-open { display: none; }
 

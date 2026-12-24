@@ -79,7 +79,9 @@ window.CARD = {
     endpoint: "https://script.google.com/macros/s/AKfycbxcGa9b6ViSoAKdkhQnRjwqDwJv_IpyEe7EvvqYVX5De-DK5ETyW3dirqFGHy3s3GI/exec",
   },
 
-  thanks: "Cảm ơn Quý khách đã dành tình cảm cho chúng tôi!<br>Dù đến từ Việt Nam hay Đài Loan,<br>sự hiện diện của Quý khách<br>chính là món quà ý nghĩa nhất trong ngày trọng đại này.",
+  thanks: "Với tất cả niềm vui và sự háo hức, mọi người trong gia đình cùng cô dâu, chú rể đang mong chờ được chào đón Quý khách tại bữa tiệc đặc biệt của chúng tôi.<br><br>" +
+    "Hãy đến để cùng nâng ly, thưởng thức những món ngon, hòa mình vào âm nhạc, cười thật nhiều và lưu giữ những khoảnh khắc đáng nhớ bên nhau.<br><br>" +
+    "Chúng tôi đã sẵn sàng cho một ngày thật hạnh phúc, chỉ còn chờ sự hiện diện của bạn!",
 
   // Nhạc nền: phát khi khách mở phong bì, tự tắt khi rời tab và phát lại khi quay lại. Để trống = không có nhạc.
   music: "assets/music/Beautiful In White.mp3",

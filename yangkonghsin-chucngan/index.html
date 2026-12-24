@@ -54,6 +54,11 @@
       </div>
 
       <img class="el env-front" style="--x:30px;--y:350px;--w:320px;--h:239px" src="assets/img/envelope.webp" alt="" />
+      <!-- Con dấu sáp ở mũi nắp + chữ cái đầu tên hai bạn -->
+      <div class="el env-seal" style="--x:152px;--y:457px;--w:76px;--h:88px" aria-hidden="true">
+        <img src="assets/img/seal-red.webp" alt="" />
+        <span data-bind="sealText"></span>
+      </div>
       <!-- Nút trong suốt phủ lên phong bì -->
       <button class="el env-open" style="--x:30px;--y:350px;--w:320px;--h:239px" type="button" id="openBtn" aria-label="Mở thiệp"></button>
       <div class="el env-hint center" style="--x:0px;--y:256px;--w:380px">
@@ -248,12 +253,12 @@
 
     <!-- 11. CẢM ƠN -->
     <section class="sec sec--thanks">
-      <div class="el" style="--x:-10px;--y:-2px;--w:400px;--h:309px">
+      <div class="el" style="--x:-10px;--y:-2px;--w:400px;--h:472px">
         <img class="fill cover" style="object-position:50% 22%" data-src="photos.thanks" alt="" />
-        <div class="fill" style="background:linear-gradient(rgb(0 0 0 / .15) 25%, rgb(0 0 0 / .6) 55%, rgb(0 0 0 / .68))"></div>
+        <div class="fill" style="background:linear-gradient(rgb(0 0 0 / .15) 25%, rgb(0 0 0 / .6) 48%, rgb(0 0 0 / .7))"></div>
       </div>
-      <p class="el t-garamond center white reveal" style="--x:12px;--y:152px;--w:356px;font-size:15px" data-bind="thanks" data-html></p>
-      <p class="el t-hand center white reveal" style="--x:12px;--y:244px;--w:356px;font-size:38px">Thank you!</p>
+      <p class="el t-garamond center white reveal" style="--x:22px;--y:192px;--w:336px;font-size:15px;line-height:1.35;text-wrap:pretty" data-bind="thanks" data-html></p>
+      <p class="el t-hand center white reveal" style="--x:12px;--y:408px;--w:356px;font-size:38px">Thank you!</p>
     </section>
   </main>
 

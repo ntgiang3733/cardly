@@ -11,7 +11,7 @@
 
   /* ---------- Chữ trên giao diện ---------- */
   const UI = {
-    to: "Thân gửi", tapToOpen: "Chạm vào phong bì để mở thiệp",
+    to: "Kính gửi", tapToOpen: "Chạm vào phong bì để mở thiệp",
     cdD: "Ngày", cdH: "Giờ", cdM: "Phút", cdS: "Giây",
     groomSide: "NHÀ TRAI", brideSide: "NHÀ GÁI", map: "Chỉ đường", ceremony: "Lễ thành hôn tổ chức lúc",
     groom: "Chú rể", bride: "Cô dâu",
@@ -45,6 +45,7 @@
     groom: withSub(C.groom),
     bride: withSub(C.bride),
     guest: guestParam || C.defaultGuest,
+    sealText: [C.groom, C.bride].map((p) => p.name.trim().split(/\s+/).pop()[0]).join("&"),
     dateDots: `${pad(D)}.${pad(M + 1)}.${Y}`,
     dateShort: `${pad(D)}.${pad(M + 1)}.${Y}`,
     timeText: time ? `${hh} giờ${mm ? ` ${pad(mm)}` : ""}` : "...",

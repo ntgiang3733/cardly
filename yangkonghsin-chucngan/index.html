@@ -129,7 +129,12 @@
     <!-- 4. CHUYẾN BAY: lời mời, bản đồ 2 nơi, ngày giờ, địa điểm -->
     <section class="sec sec--pass">
       <img class="el tint cover" style="--x:-10px;--y:0px;--w:400px;--h:1084px" src="assets/img/pass-bg.webp" alt="" />
-      <p class="el t-lit center up" style="--x:0px;--y:122px;--w:381px;font-size:16px" data-bind="event.invite" data-html></p>
+      <!-- Lời mời: tên khách nằm giữa 2 dòng -->
+      <div class="el t-lit center invite" style="--x:10px;--y:112px;--w:360px;--h:102px">
+        <p class="up" data-bind="event.invite"></p>
+        <p class="t-vibes guest" data-bind="guest"></p>
+        <p class="up" data-bind="event.inviteTo"></p>
+      </div>
       <svg class="el stamp" style="--x:276px;--y:14px;--w:100px;--h:100px;--r:-12deg" viewBox="0 0 100 100" aria-hidden="true">
         <defs><path id="stampRing" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" /></defs>
         <circle cx="50" cy="50" r="47" /><circle cx="50" cy="50" r="43" /><circle cx="50" cy="50" r="27" />
@@ -167,7 +172,6 @@
       <img class="el" style="--x:2px;--y:12px;--w:68px;--h:81px" src="assets/img/sticker-plane.webp" alt="" />
       <p class="el accent t-lit nowrap" style="--x:61px;--y:24px;font-size:21px">CHUYẾN BAY</p>
       <p class="el t-lit nowrap flight-no" style="--x:62px;--y:53px" data-bind="flightLine"></p>
-      <p class="el t-vibes center guest" style="--x:1px;--y:178px;--w:379px;font-size:23px" data-bind="guest"></p>
 
       <!-- Lễ thành hôn: giờ lấy từ link (?gio=...), không có thì hiện "..." -->
       <div class="el wed" style="--x:15px;--y:744px;--w:350px">

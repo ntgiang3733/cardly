@@ -29,7 +29,8 @@ window.CARD = {
     date: "2027-02-11", // ngày lễ và tiệc (cùng ngày), dương lịch
     tz: "+07:00", // giờ Việt Nam
     time: "", // giờ làm lễ, vd "09:00". Link có &gio=... (trang get-links/) thì dùng giờ trong link. Không có thì thiệp hiện "..."
-    invite: "Trân trọng kính mời<br>tới dự lễ thành hôn của chúng tôi",
+    invite: "Trân trọng kính mời",                       // tên khách mời hiện ngay dưới dòng này
+    inviteTo: "tới dự lễ thành hôn của chúng tôi",
     venue: "cử hành tại Tư Gia",
     address: "An Hòa - An Phú Tân - Vĩnh Long",
     mapUrl: "https://www.google.com/maps?cid=12677145198252651608", // nút Chỉ đường

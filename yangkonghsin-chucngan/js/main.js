@@ -69,6 +69,7 @@
       if (el.hasAttribute("data-html")) el.innerHTML = v;
       else el.textContent = v;
     });
+    $(".invite .guest").classList.toggle("is-long", d.guest.length > 26); // tên dài: chữ nhỏ lại
     $$("[data-i18n]").forEach((el) => { el.textContent = ui(el.dataset.i18n); });
     $$("[data-i18n-ph]").forEach((el) => { el.placeholder = ui(el.dataset.i18nPh); });
     $("#guestOf").innerHTML = `<option value="">${esc(ui("guestOf"))}</option>` +

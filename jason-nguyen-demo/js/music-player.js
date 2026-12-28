@@ -5,7 +5,7 @@
   ];
   const VOLUME = 0.65;
   // Trình duyệt chặn tự phát nhạc nên phải chờ một trong các tương tác này.
-  const AUTOPLAY_EVENTS = ["wheel", "scroll", "mousemove", "touchstart", "touchmove"];
+  const AUTOPLAY_EVENTS = ["click", "wheel", "scroll", "mousemove", "touchstart", "touchmove"];
 
   const toggleButton = document.getElementById("music-toggle");
   let trackIndex = 0;

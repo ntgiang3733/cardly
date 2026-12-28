@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="cover-closed">
 <head>
   <meta charset="UTF-8">
   <title>Jason - Nguyen</title>
@@ -45,8 +45,32 @@
   <link rel="stylesheet" href="css/sections/popups.css">
   <link rel="stylesheet" href="css/music-toggle.css">
   <link rel="stylesheet" href="css/copy-protection.css">
+  <link rel="stylesheet" href="css/cover.css">
 </head>
 <body>
+  <!-- ===== Màn hình mở thiệp (css/cover.css, js/cover.js). Tên khách: thêm ?to=Tên vào link ===== -->
+  <div id="cover">
+    <div class="cover__door cover__door--left">
+      <div class="cover__top">
+        <div class="cover__monogram" aria-hidden="true"><span>J</span><span>N</span></div>
+        <p class="cover__names">Jason &amp; Nguyên</p>
+        <p class="cover__date">26.09.2027</p>
+      </div>
+      <div class="cover__bottom">
+        <p class="cover__invite">Thân mời</p>
+        <p id="cover-guest" class="cover__guest">Bạn và Gia đình</p>
+      </div>
+    </div>
+    <div class="cover__door cover__door--right"></div>
+    <svg class="cover__strings cover__strings--left" viewBox="0 0 210 120" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#b8892b" stroke-width="2.6"><path d="M0 2L210 50"/><path d="M0 58L210 60"/><path d="M0 104L210 68"/></g><g fill="none" stroke="#f3d98a" stroke-width="0.9"><path d="M0 2L210 50"/><path d="M0 58L210 60"/><path d="M0 104L210 68"/></g></svg>
+    <svg class="cover__strings cover__strings--right" viewBox="0 0 210 120" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#b8892b" stroke-width="2.6"><path d="M210 10L0 50"/><path d="M210 60L0 60"/><path d="M210 96L0 68"/></g><g fill="none" stroke="#f3d98a" stroke-width="0.9"><path d="M210 10L0 50"/><path d="M210 60L0 60"/><path d="M210 96L0 68"/></g></svg>
+    <div class="cover__tag" aria-hidden="true">Wedding of</div>
+    <button class="cover__seal" type="button" aria-label="Chạm để mở thiệp">
+      <img src="img/seal.webp" alt="" draggable="false">
+      <svg class="cover__hand" viewBox="0 0 24 24" fill="rgba(20,35,70,.35)" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12M11 11.500v-2a1.500 1.500 0 0 1 3 0V12M14 10.500a1.500 1.500 0 0 1 3 0V12M17 11.500a1.500 1.500 0 0 1 3 0V16a6 6 0 0 1-6 6h-2c-2.100 0-3.300-.8-4.500-2.500L4.300 15a1.500 1.500 0 0 1 2.500-1.700L8 15"/></svg>
+    </button>
+  </div>
+
   <button id="music-toggle" type="button" aria-label="Bật nhạc" title="Bật nhạc" aria-pressed="false">
     <svg id="music-icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
       <path d="M42 9.5c1.2-.35 2.4.55 2.4 1.8v27.15c0 5.15-4.35 9.35-9.7 9.35-4.65 0-8.4-3.1-8.4-6.95s3.75-6.95 8.4-6.95c1.75 0 3.4.45 4.75 1.25V21.2l-18.9 5.35v19.1c0 5.15-4.35 9.35-9.7 9.35-4.65 0-8.4-3.1-8.4-6.95s3.75-6.95 8.4-6.95c1.75 0 3.4.45 4.75 1.25V20.3c0-1.05.7-2 1.7-2.3L42 9.5Z"></path>
@@ -815,6 +839,7 @@
   <div id="backdrop-dropbox" class="backdrop-dropbox"></div>
   <div id="lightbox-screen" class="lightbox-screen"></div>
 
+  <script src="js/cover.js"></script>
   <script src="js/music-player.js"></script>
   <script src="js/copy-protection.js"></script>
 

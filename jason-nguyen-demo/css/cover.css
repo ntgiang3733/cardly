@@ -1,0 +1,342 @@
+/* Màn hình mở thiệp (js/cover.js) */
+
+#cover {
+  --seal-size: 104px;
+  --open-duration: 1.5s;
+  position: fixed;
+  inset: 0;
+  z-index: 100000; /* nằm trên cả nút nhạc */
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  perspective: 1500px;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Máy tính: thiệp rộng bằng trang (420px), nằm giữa */
+@media (min-width: 500px) {
+  #cover {
+    max-width: 420px;
+  }
+
+  /* Chừa sẵn chỗ thanh cuộn để trang không bị xê dịch khi mở */
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+/* Khóa cuộn trang và giữ animation của trang bìa cho tới khi mở thiệp */
+html.cover-closed,
+html.cover-closed body {
+  overflow: hidden;
+}
+
+html.cover-closed .ladi-animation > * {
+  animation-play-state: paused !important;
+}
+
+/* ----- Hai cánh thiệp ----- */
+
+.cover__door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  backface-visibility: hidden;
+  transition: transform var(--open-duration) cubic-bezier(0.65, 0, 0.25, 1) 0.5s;
+}
+
+.cover__door--left {
+  left: 0;
+  transform-origin: left center;
+  background: rgb(17, 38, 73) url("../img/navy-paper.webp") 0 0 / 220px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+  z-index: 1;
+  color: #fff;
+  text-align: center;
+}
+
+.cover__door--right {
+  right: 0;
+  transform-origin: right center;
+  background: rgb(90, 45, 40)
+    url("https://w.ladicdn.com/s900x1400/691804d3a89f3900120ca482/113-20260922155839-hbkqu.jpg")
+    74% center / cover no-repeat;
+}
+
+.cover__top,
+.cover__bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0 10px;
+}
+
+.cover__top {
+  top: 8%;
+}
+
+.cover__bottom {
+  top: 69%;
+}
+
+.cover__monogram {
+  position: relative;
+  width: 100px;
+  height: 104px;
+  margin: 0 auto 22px;
+  font: 400 76px/1 "Noto Serif Display", serif;
+}
+
+.cover__monogram span {
+  position: absolute;
+}
+
+.cover__monogram span:first-child {
+  top: 0;
+  left: 14px;
+}
+
+.cover__monogram span:last-child {
+  top: 24px;
+  left: 34px;
+}
+
+.cover__names,
+.cover__date,
+.cover__invite,
+.cover__guest {
+  margin: 0;
+}
+
+.cover__names {
+  font: 400 19px/1.4 "Noto Serif Display", serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cover__date {
+  margin-top: 4px;
+  font: 400 14px/1.4 "Noto Serif Display", serif;
+  letter-spacing: 1px;
+}
+
+.cover__invite {
+  font: 400 21px/1.4 "Noto Serif Display", serif;
+  text-transform: uppercase;
+}
+
+.cover__guest {
+  margin-top: 12px;
+  font: 400 28px/1.25 "Pinyon Script", cursive;
+  overflow-wrap: anywhere;
+}
+
+/* ----- Dây vàng, thẻ giấy, con dấu ----- */
+
+.cover__strings {
+  position: absolute;
+  top: calc(50% - 60px);
+  width: 50%;
+  height: 120px;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
+  transition: transform 0.55s ease-in 0.25s, opacity 0.2s linear 0.6s;
+}
+
+.cover__strings--left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.cover__strings--right {
+  right: 0;
+  transform-origin: right center;
+}
+
+.cover__tag {
+  position: absolute;
+  top: calc(50% + 6px);
+  left: calc(50% + 26px);
+  z-index: 3;
+  width: 118px;
+  padding: 9px 12px 9px 18px;
+  box-sizing: border-box;
+  background: linear-gradient(100deg, #e4dfd6, #fbf9f5 45%, #f1ede6);
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.4);
+  color: #2b2b2b;
+  font: 400 21px/1 "Pinyon Script", cursive;
+  text-align: center;
+  white-space: nowrap;
+  transform: rotate(15deg);
+  transform-origin: left top;
+  transition: transform 0.7s ease-in 0.3s, opacity 0.5s linear 0.45s;
+}
+
+.cover__seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  width: var(--seal-size);
+  height: var(--seal-size);
+  margin: calc(var(--seal-size) / -2) 0 0 calc(var(--seal-size) / -2);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.3s linear 0.45s;
+}
+
+.cover__seal:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.cover__seal img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.5));
+  animation: coverSealPress 2.4s ease-in-out infinite;
+}
+
+/* Vòng sáng lan ra mỗi lần bàn tay "chạm" */
+.cover__seal::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2px solid rgba(255, 226, 150, 0.9);
+  border-radius: 50%;
+  animation: coverRipple 2.4s ease-out infinite;
+}
+
+.cover__hand {
+  position: absolute;
+  top: 60%;
+  left: 54%;
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  transform-origin: 30% 10%;
+  animation: coverHandTap 2.4s ease-in-out infinite;
+}
+
+/* ----- Trạng thái đang mở ----- */
+
+#cover.is-opening {
+  pointer-events: none;
+}
+
+.is-opening .cover__door--left {
+  transform: rotateY(-110deg);
+}
+
+.is-opening .cover__door--right {
+  transform: rotateY(110deg);
+}
+
+.is-opening .cover__strings {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.is-opening .cover__tag {
+  transform: translateY(90px) rotate(50deg);
+  opacity: 0;
+}
+
+.is-opening .cover__seal {
+  opacity: 0;
+}
+
+.is-opening .cover__seal img {
+  animation: coverSealBreak 0.75s ease-in forwards;
+}
+
+.is-opening .cover__seal::before,
+.is-opening .cover__hand {
+  display: none;
+}
+
+/* ----- Keyframes: chạm ở mốc 40% ----- */
+
+@keyframes coverHandTap {
+  0%, 20%, 65%, 100% {
+    transform: translate(7px, 9px);
+  }
+
+  40% {
+    transform: translate(0, 0) scale(0.88);
+  }
+}
+
+@keyframes coverSealPress {
+  0%, 30%, 60%, 100% {
+    transform: scale(1);
+  }
+
+  42% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes coverRipple {
+  0%, 40% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes coverSealBreak {
+  0% {
+    transform: scale(1);
+  }
+
+  30% {
+    transform: scale(0.86);
+  }
+
+  100% {
+    transform: scale(1.5) rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cover {
+    transition: opacity 0.5s linear;
+  }
+
+  #cover *,
+  #cover *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cover__seal::before {
+    display: none;
+  }
+
+  #cover.is-opening {
+    opacity: 0;
+  }
+
+  #cover.is-opening * {
+    transform: none;
+  }
+}

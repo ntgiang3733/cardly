@@ -95,13 +95,13 @@
   font-size: 32px;
   line-height: 1.6;
   color: var(--color-navy);
-  text-align: center;
+  text-align: left;
 }
 
 #HEADLINE212 {
-  width: 170px;
+  width: 270px;
   top: 425.018px;
-  left: 68.509px;
+  left: 82px;
 }
 
 #HEADLINE213 {

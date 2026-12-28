@@ -1,4 +1,4 @@
-/* popups: POPUP3: cảm ơn sau khi gửi form | POPUP4: thông tin mừng cưới | POPUP5: chi tiết Ceremony & Reception | POPUP6: Registry (#SECTION_POPUP) */
+/* popups: POPUP3: cảm ơn sau khi gửi form | POPUP4: thông tin mừng cưới | POPUP5: Reception | POPUP6: Registry | POPUP7: Travel & Accommodations | POPUP8: Dress Code (#SECTION_POPUP) */
 
 #SECTION_POPUP {
   height: 0px;
@@ -8,7 +8,7 @@
   top: 0px;
   left: 0px;
   width: 420px;
-  height: 431px;
+  height: 480px;
   right: 0px;
   bottom: 0px;
   margin: auto;
@@ -24,7 +24,7 @@
 
 #HEADLINE68 {
   width: 392px;
-  top: 306.5px;
+  top: 300px;
   left: 14px;
 }
 
@@ -38,7 +38,7 @@
 
 #HEADLINE69 {
   width: 267px;
-  top: 379.5px;
+  top: 410px;
   left: 69px;
 }
 
@@ -181,196 +181,125 @@
   background-image: url("https://w.ladicdn.com/s750x600/691804d3a89f3900120ca482/167-20260922155911-5hwb2.jpg");
 }
 
-#POPUP5 {
+/* Popup nội dung (POPUP5-8): cao theo nội dung, LadiPage tự thêm cuộn khi vượt 80vh */
+.popup-info {
   top: 0px;
   left: 0px;
   right: 0px;
   bottom: 0px;
   margin: auto;
-  width: 420px;
-  height: 1494px;
+  width: 400px;
+  height: fit-content;
 }
 
-#POPUP5 > .ladi-popup > .ladi-popup-background {
-  background-color: rgb(255, 255, 255);
+.popup-info > .ladi-popup {
+  position: relative;
+  height: auto;
 }
 
-#GROUP214 {
-  width: 392px;
-  height: 152.119px;
-  top: 20.9379px;
-  left: 14px;
-}
-
-#HEADLINE310 > .ladi-headline:hover,
-#HEADLINE311 > .ladi-headline:hover,
-#HEADLINE312 > .ladi-headline:hover,
-#HEADLINE313 > .ladi-headline:hover {
-  opacity: 1;
-}
-
-#HEADLINE310.ladi-animation > .ladi-headline {
-  animation-name: fadeInUp;
-  animation-delay: 1.5s;
-  animation-duration: 1s;
-  animation-iteration-count: 1;
-}
-
-#HEADLINE310 {
-  width: 367px;
-  top: 0px;
-  left: 12.5px;
-}
-
-#HEADLINE310 > .ladi-headline {
-  font-family: "Pinyon Script";
-  font-size: 50px;
-  line-height: 1.6;
-  color: var(--color-navy);
-  text-align: center;
-}
-
-#HEADLINE311.ladi-animation > .ladi-headline,
-#HEADLINE312.ladi-animation > .ladi-headline,
-#HEADLINE313.ladi-animation > .ladi-headline {
-  animation-name: fadeInLeft;
-  animation-delay: 1s;
-  animation-duration: 1s;
-  animation-iteration-count: 1;
-}
-
-#HEADLINE311 {
-  width: 392px;
-  top: 83.119px;
-  left: 0px;
-}
-
-#HEADLINE311 > .ladi-headline {
-  font-family: "Lora";
-  font-size: 26px;
-  line-height: 1.6;
-  color: var(--color-navy);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  text-align: center;
-}
-
-#HEADLINE312 {
-  width: 392px;
-  top: 125.119px;
-  left: 0px;
-}
-
-#HEADLINE312 > .ladi-headline {
-  font-family: "Lora";
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--color-navy);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  text-align: center;
-}
-
-#HEADLINE313 {
-  width: 392px;
-  top: 198.057px;
-  left: 14px;
-}
-
-#HEADLINE313 > .ladi-headline {
-  font-family: "Lora";
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--color-navy);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  text-align: left;
-}
-
-#POPUP6 {
-  top: 0px;
-  left: 0px;
-  right: 0px;
-  bottom: 0px;
-  margin: auto;
-  width: 380px;
-  height: 330px;
-}
-
-#POPUP6 > .ladi-popup > .ladi-popup-background {
-  background-color: rgb(255, 255, 255);
-}
-
-.registry {
+.popup-info > .ladi-popup > .ladi-popup-background {
   position: absolute;
   inset: 0;
-  padding: 24px 32px;
+  background-color: rgb(255, 255, 255);
+}
+
+.info {
+  position: relative;
+  padding: 28px 28px 32px;
   color: var(--color-navy);
   font-family: "Lora", serif;
-  text-align: center;
-}
-
-.registry__title {
-  font-family: "Pinyon Script", cursive;
-  font-size: 46px;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.registry__intro {
-  margin: 4px 0 20px;
   font-size: 14px;
   line-height: 1.6;
 }
 
-.registry__options {
-  display: flex;
-  justify-content: space-between;
+.info p {
+  margin: 0 0 6px;
 }
 
-/* Thêm .registry để thắng rule màu link của ladipage.css */
-.registry .registry-link {
-  width: 96px;
-  color: var(--color-navy);
-  text-decoration: none;
+.info .info__vi {
+  font-style: italic;
+  opacity: 0.8;
 }
 
-.registry-link__logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 10px;
-  border-radius: 50%;
+.info a {
+  color: var(--color-gold);
+  text-decoration: underline;
 }
 
-.registry-link__logo svg {
-  width: 38px;
-  height: 38px;
-  fill: rgb(255, 255, 255);
+.info__title {
+  font-family: "Pinyon Script", cursive;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
 }
 
-/* Logo Venmo là dạng chữ nên cần rộng hơn */
-.registry-link--venmo svg {
-  width: 60px;
-  height: 60px;
+.info .info__title-vi {
+  margin: 4px 0 18px;
+  font-size: 16px;
+  text-align: center;
 }
 
-.registry-link--venmo .registry-link__logo {
-  background-color: rgb(0, 116, 222);
+.info .info__names {
+  margin: 0;
+  font-size: 20px;
+  text-align: center;
+  text-transform: uppercase;
 }
 
-.registry-link--zelle .registry-link__logo {
-  background-color: rgb(109, 30, 212);
+.info .info__date {
+  margin: 0 0 18px;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
 }
 
-.registry-link--amazon .registry-link__logo {
-  background-color: rgb(35, 47, 62);
+.info__section {
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-navy);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
 }
 
-.registry-link__name {
+.info__section span {
   display: block;
-  font-size: 15px;
-  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.info__row {
+  margin-top: 16px;
+}
+
+.info__label {
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.info__label span {
+  font-weight: 400;
+}
+
+.info__gifts {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.info__qr {
+  width: 136px;
+  height: 136px;
+  margin-bottom: 8px;
+  border: 1px dashed var(--color-navy);
+}
+
+.info__qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }

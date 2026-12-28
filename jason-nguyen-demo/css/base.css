@@ -54,3 +54,17 @@ body {
   width: 420px;
   margin: 0 auto;
 }
+
+/* Dòng tiếng Việt đi kèm tiêu đề tiếng Anh. Dùng Lora vì font tiêu đề không chắc đủ dấu. */
+.sub-vi {
+  display: block;
+  font-family: "Lora", serif;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.sub-inline {
+  font-family: "Lora", serif;
+  font-size: 15px;
+}

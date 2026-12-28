@@ -1,0 +1,275 @@
+/* couple: Giới thiệu cô dâu chú rể (#SECTION16) */
+
+#SECTION16 {
+  height: 559.233px;
+}
+
+#SECTION16 > .ladi-section-background {
+  filter: blur(81px);
+}
+
+#IMAGE427 {
+  top: 0px;
+  left: 0px;
+  width: 420px;
+  height: 559.466px;
+}
+
+#IMAGE427 > .ladi-image > .ladi-image-background {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../../img/photos/couple-bg.webp") center / cover no-repeat;
+}
+
+#IMAGE427 > .ladi-image {
+  filter: brightness(64%) blur(2px);
+}
+
+#IMAGE428:hover > .ladi-image,
+#IMAGE429:hover > .ladi-image {
+  opacity: 1;
+}
+
+#IMAGE428 {
+  width: 170.136px;
+  height: 252.572px;
+  top: 100.816px;
+  left: 202.845px;
+}
+
+#IMAGE428 > .ladi-image > .ladi-image-background {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../../img/photos/bride.webp") center / cover no-repeat;
+}
+
+#IMAGE428.ladi-animation > .ladi-image {
+  animation-name: fadeInRight;
+  animation-delay: 1.5s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#IMAGE429 {
+  width: 170.136px;
+  height: 252.572px;
+  top: 193.768px;
+  left: 47.0185px;
+}
+
+#IMAGE429 > .ladi-image > .ladi-image-background {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../../img/photos/groom.webp") center / cover no-repeat;
+}
+
+#IMAGE429.ladi-animation > .ladi-image {
+  animation-name: fadeInLeft;
+  animation-delay: 1.5s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#PARAGRAPH61 > .ladi-paragraph:hover,
+#PARAGRAPH62 > .ladi-paragraph:hover {
+  opacity: 1;
+}
+
+#PARAGRAPH61.ladi-animation > .ladi-paragraph,
+#PARAGRAPH62.ladi-animation > .ladi-paragraph {
+  animation-name: fadeInUp;
+  animation-delay: 1.5s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#PARAGRAPH61 {
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  width: 171px;
+  top: 54.816px;
+  left: 202.845px;
+}
+
+#PARAGRAPH61 > .ladi-paragraph {
+  font-family: "Noto Serif Display";
+  font-size: 28px;
+  line-height: 1;
+  color: rgb(255, 255, 255);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+#PARAGRAPH62 {
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  width: 193px;
+  top: 496.817px;
+  left: 40.3964px;
+}
+
+#PARAGRAPH62 > .ladi-paragraph {
+  font-family: "Noto Serif Display";
+  font-size: 28px;
+  line-height: 1;
+  color: rgb(255, 255, 255);
+  text-transform: uppercase;
+  text-align: left;
+}
+
+#HEADLINE252 > .ladi-headline:hover,
+#HEADLINE253 > .ladi-headline:hover,
+#HEADLINE254 > .ladi-headline:hover,
+#HEADLINE255 > .ladi-headline:hover {
+  opacity: 1;
+}
+
+#HEADLINE252.ladi-animation > .ladi-headline,
+#HEADLINE253.ladi-animation > .ladi-headline,
+#HEADLINE254.ladi-animation > .ladi-headline,
+#HEADLINE255.ladi-animation > .ladi-headline {
+  animation-name: fadeInUp;
+  animation-delay: 1.5s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE252 {
+  width: 200px;
+  top: 17.816px;
+  left: 202.845px;
+}
+
+#HEADLINE252 > .ladi-headline {
+  font-family: "Pinyon Script";
+  font-size: 27px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: left;
+}
+
+#HEADLINE253 {
+  width: 220px;
+  top: 460.317px;
+  left: 40.3964px;
+}
+
+#HEADLINE253 > .ladi-headline {
+  font-family: "Pinyon Script";
+  font-size: 26px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: left;
+}
+
+#GROUP191.ladi-animation > .ladi-group {
+  animation-name: fadeInLeft;
+  animation-delay: 1.5s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#GROUP191 {
+  width: 182.405px;
+  height: 17px;
+  top: 59.816px;
+  left: 0px;
+}
+
+#LINE49 {
+  top: 0px;
+  left: 0px;
+  width: 178px;
+}
+
+#LINE49 > .ladi-line > .ladi-line-container,
+#LINE50 > .ladi-line > .ladi-line-container {
+  border-top: 1px solid rgb(255, 255, 255);
+  border-right: 1px solid rgb(255, 255, 255);
+  border-bottom: 1px solid rgb(255, 255, 255);
+  border-left: 0px !important;
+}
+
+#LINE49 > .ladi-line,
+#LINE50 > .ladi-line {
+  width: 100%;
+  padding: 8px 0px;
+}
+
+#SHAPE44 {
+  width: 8.28427px;
+  height: 8.7654px;
+  top: 3px;
+  left: 174.121px;
+}
+
+#SHAPE44.ladi-animation > .ladi-shape,
+#SHAPE46.ladi-animation > .ladi-shape {
+  animation-name: pulse;
+  animation-delay: 0s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+#SHAPE44 svg:last-child,
+#SHAPE46 svg:last-child {
+  fill: rgb(255, 255, 255);
+}
+
+#GROUP192.ladi-animation > .ladi-group {
+  animation-name: fadeInRight;
+  animation-delay: 1.5s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#GROUP192 {
+  width: 177.879px;
+  height: 17px;
+  top: 502.317px;
+  left: 241.684px;
+}
+
+#LINE50 {
+  width: 173px;
+  top: 0px;
+  left: 4.879px;
+}
+
+#SHAPE46 {
+  width: 8.28427px;
+  height: 8.7654px;
+  top: 3.117px;
+  left: 0px;
+}
+
+#HEADLINE254 {
+  width: 139px;
+  top: 112.243px;
+  left: 47.0185px;
+}
+
+#HEADLINE254 > .ladi-headline {
+  font-family: "Roboto Slab", serif;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: left;
+}
+
+#HEADLINE255 {
+  width: 139px;
+  top: 379.581px;
+  left: 234.5px;
+}
+
+#HEADLINE255 > .ladi-headline {
+  font-family: "Roboto Slab", serif;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgb(255, 255, 255);
+  text-align: right;
+}

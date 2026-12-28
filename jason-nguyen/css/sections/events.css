@@ -1,0 +1,193 @@
+/* events: Lễ thành hôn, bản đồ, các nút điều hướng (#SECTION17) */
+
+#SECTION17 {
+  height: 606px;
+}
+
+#IMAGE431 > .ladi-image > .ladi-image-background {
+  top: 0px;
+  left: 0px;
+  background-image: url("https://w.ladicdn.com/s750x750/691804d3a89f3900120ca482/bg-20260630071016-unvf4.png");
+  width: 420px;
+  height: 425px;
+}
+
+#IMAGE431 {
+  width: 420px;
+  height: 210px;
+  top: 396.01px;
+  left: 0px;
+}
+
+#IMAGE433 > .ladi-image > .ladi-image-background {
+  top: 0px;
+  left: 0px;
+  width: 420px;
+  height: 421px;
+  background-image: url("https://w.ladicdn.com/s750x750/691804d3a89f3900120ca482/bg-20260630071016-unvf4.png");
+}
+
+#IMAGE433 {
+  top: 0px;
+  left: 0px;
+  width: 420px;
+  height: 410px;
+}
+
+#HEADLINE302 > .ladi-headline:hover,
+#HEADLINE303 > .ladi-headline:hover,
+#HEADLINE304 > .ladi-headline:hover {
+  opacity: 1;
+}
+
+#BUTTON17 > .ladi-button > .ladi-button-background,
+#BUTTON19 > .ladi-button > .ladi-button-background,
+#BUTTON20 > .ladi-button > .ladi-button-background,
+#BUTTON21 > .ladi-button > .ladi-button-background,
+#BUTTON23 > .ladi-button > .ladi-button-background,
+#BUTTON24 > .ladi-button > .ladi-button-background {
+  background-color: var(--color-navy);
+}
+
+#HEADLINE302.ladi-animation > .ladi-headline {
+  animation-name: fadeInUp;
+  animation-delay: 1.5s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#GROUP213 {
+  width: 392px;
+  height: 152.119px;
+  top: 28.965px;
+  left: 14px;
+}
+
+#HEADLINE302 {
+  width: 367px;
+  top: 0px;
+  left: 12.5px;
+}
+
+#HEADLINE302 > .ladi-headline {
+  font-family: "Pinyon Script";
+  font-size: 50px;
+  line-height: 1.6;
+  color: var(--color-navy);
+  text-align: center;
+}
+
+#HEADLINE303.ladi-animation > .ladi-headline,
+#HEADLINE304.ladi-animation > .ladi-headline {
+  animation-name: fadeInLeft;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE303 {
+  width: 392px;
+  top: 83.119px;
+  left: 0px;
+}
+
+#HEADLINE303 > .ladi-headline {
+  font-family: "Lora";
+  font-size: 23px;
+  line-height: 1.6;
+  color: var(--color-navy);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#HEADLINE304 {
+  width: 392px;
+  top: 125.119px;
+  left: 0px;
+}
+
+#HEADLINE304 > .ladi-headline {
+  font-family: "Lora";
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-navy);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#BUTTON17 {
+  width: 236px;
+  height: 50px;
+  top: 214px;
+  left: 92px;
+}
+
+#BUTTON17 > .ladi-button,
+#BUTTON19 > .ladi-button,
+#BUTTON20 > .ladi-button,
+#BUTTON21 > .ladi-button,
+#BUTTON23 > .ladi-button,
+#BUTTON24 > .ladi-button {
+  border-radius: 100px;
+}
+
+#BUTTON_TEXT17,
+#BUTTON_TEXT19,
+#BUTTON_TEXT20,
+#BUTTON_TEXT21,
+#BUTTON_TEXT23,
+#BUTTON_TEXT24 {
+  top: 16px;
+  left: 0px;
+  width: 236px;
+}
+
+#BUTTON_TEXT17 > .ladi-headline,
+#BUTTON_TEXT19 > .ladi-headline,
+#BUTTON_TEXT20 > .ladi-headline,
+#BUTTON_TEXT21 > .ladi-headline,
+#BUTTON_TEXT23 > .ladi-headline,
+#BUTTON_TEXT24 > .ladi-headline {
+  font-family: "Lora";
+  font-size: 14px;
+  line-height: 1.3;
+  color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+#BUTTON19 {
+  width: 236px;
+  height: 50px;
+  top: 276px;
+  left: 92px;
+}
+
+#BUTTON20 {
+  width: 236px;
+  height: 50px;
+  top: 400px;
+  left: 92px;
+}
+
+#BUTTON21 {
+  width: 236px;
+  height: 50px;
+  top: 462px;
+  left: 92px;
+}
+
+#BUTTON23 {
+  width: 236px;
+  height: 50px;
+  top: 524px;
+  left: 92px;
+}
+
+#BUTTON24 {
+  width: 236px;
+  height: 50px;
+  top: 338px;
+  left: 92px;
+}

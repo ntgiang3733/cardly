@@ -1,6 +1,0 @@
-/* Chặn bôi đen nội dung (đi kèm js/copy-protection.js) */
-
-body {
-  -webkit-user-select: none;
-  user-select: none;
-}

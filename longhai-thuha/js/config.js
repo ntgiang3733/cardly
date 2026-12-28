@@ -146,7 +146,10 @@ export const config = {
   venue: {
     title: { vi: 'Tiệc cưới sẽ tổ chức tại' },
     address: VENUE_ADDRESS,
-    mapQuery: 'Nhà văn hoá thôn 2 Kim Lan, Bát Tràng, Hà Nội',
+    mapQuery: 'Nhà văn hóa thôn 3 Kim Lan xã Bát Tràng, Đoàn Kết, Bát Tràng, Hà Nội',
+    /** Link cho nút "Chỉ đường" — ftid ghim đúng địa điểm trên Google Maps. */
+    mapLink:
+      'https://www.google.com/maps?q=XW54%2BW7G+Nh%C3%A0+v%C4%83n+h%C3%B3a+th%C3%B4n+3+Kim+Lan+x%C3%A3+B%C3%A1t+Tr%C3%A0ng,+%C4%90o%C3%A0n+K%E1%BA%BFt,+B%C3%A1t+Tr%C3%A0ng,+H%C3%A0+N%E1%BB%99i&ftid=0x3135af0050350d67:0x270847af9d54f686',
     /** Link embed Google Maps (lấy từ "Chia sẻ → Nhúng bản đồ"). */
     mapEmbed:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.818391191593!2d105.90570629999999!3d20.959807100000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135af0050350d67%3A0x270847af9d54f686!2zTmjDoCB2xINuIGjDs2EgdGjDtG4gMyBLaW0gTGFuIHjDoyBCw6F0IFRyw6BuZw!5e0!3m2!1svi!2s!4v1797517410815!5m2!1svi!2s',

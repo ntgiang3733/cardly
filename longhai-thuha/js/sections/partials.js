@@ -51,11 +51,11 @@ export async function withBusyButton(button, task, ctx) {
   }
 }
 
-/** Địa chỉ + bản đồ Google Maps + nút Chỉ đường. mapEmbed: link "Nhúng bản đồ"; thiếu thì tạo từ mapQuery. */
-export function mapBlock({ address, mapQuery, mapEmbed }) {
+/** Địa chỉ + bản đồ Google Maps + nút Chỉ đường. mapEmbed: link "Nhúng bản đồ"; thiếu thì tạo từ mapQuery. mapLink: link riêng cho nút Chỉ đường (tuỳ chọn). */
+export function mapBlock({ address, mapQuery, mapEmbed, mapLink }) {
   const q = encodeURIComponent(mapQuery);
   const embedUrl = mapEmbed || `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+  const directionsUrl = mapLink || `https://www.google.com/maps/dir/?api=1&destination=${q}`;
   return html`
     <p class="venue__address">${address}</p>
     <iframe class="venue__map" src="${embedUrl}" title="Bản đồ" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

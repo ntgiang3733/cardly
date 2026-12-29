@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#3e171a">
+  <meta name="format-detection" content="telephone=no">
+  <title>Thiệp mời Lễ Tốt Nghiệp — Linh Phan</title>
+
+  <!-- Xem trước khi gửi link (Zalo / Messenger / Facebook). Bot không chạy JS nên phải sửa tay ở đây. -->
+  <meta name="description" content="Trân trọng mời bạn đến chung vui cùng Linh Phan, 8h00 – 11h00 Chủ nhật 31.01.2027 tại Trường THPT Nguyễn Văn Trỗi, 32 Hàn Thuyên.">
+  <link rel="canonical" href="https://cardly-gray.vercel.app/linhphan/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Thiệp tốt nghiệp">
+  <meta property="og:url" content="https://cardly-gray.vercel.app/linhphan/">
+  <meta property="og:title" content="Thiệp mời Lễ Tốt Nghiệp — Linh Phan">
+  <meta property="og:description" content="Trân trọng mời bạn đến chung vui cùng Linh Phan, 8h00 – 11h00 Chủ nhật 31.01.2027 tại Trường THPT Nguyễn Văn Trỗi, 32 Hàn Thuyên.">
+  <!-- Phải là URL tuyệt đối; đổi ảnh thì tăng ?v= để Zalo/Facebook không dùng ảnh cũ -->
+  <meta property="og:image" content="https://cardly-gray.vercel.app/linhphan/assets/images/og-image.jpg?v=20261230">
+  <meta property="og:image:secure_url" content="https://cardly-gray.vercel.app/linhphan/assets/images/og-image.jpg?v=20261230">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Thiệp mời Lễ Tốt Nghiệp — Linh Phan">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thiệp mời Lễ Tốt Nghiệp — Linh Phan">
+  <meta name="twitter:description" content="Trân trọng mời bạn đến chung vui cùng Linh Phan, 8h00 – 11h00 Chủ nhật 31.01.2027 tại Trường THPT Nguyễn Văn Trỗi, 32 Hàn Thuyên.">
+  <meta name="twitter:image" content="https://cardly-gray.vercel.app/linhphan/assets/images/og-image.jpg?v=20261230">
+
+  <link rel="icon" type="image/png" href="assets/images/icon.png">
+  <link rel="apple-touch-icon" href="assets/images/icon.png">
+  <link rel="preload" as="image" href="assets/images/envelope-body.webp">
+  <link rel="preload" as="image" href="assets/images/envelope-flap.webp">
+  <link rel="preload" as="image" href="assets/images/envelope-seal.webp">
+  <link rel="preload" as="image" href="assets/images/hero-curtain.webp">
+  <link rel="preload" as="image" href="assets/images/hero-medallion.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Imperial+Script&family=Playfair+Display:wght@400;600&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/rsvp.css">
+</head>
+<body>
+  <!-- Phong bì mở thiệp + nút nhạc (js/intro.js) -->
+  <div class="intro" id="intro"></div>
+  <button class="music" id="music" type="button" aria-label="Tạm dừng nhạc" hidden></button>
+
+  <!-- Thứ tự thẻ = thứ tự hiển thị. Nội dung lấy từ js/config.js, HTML dựng trong js/sections.js. -->
+  <main>
+    <section class="hero" data-section="hero"></section>
+    <section class="invitation" data-section="invitation" data-tone="cream"></section>
+    <section class="countdown" data-section="countdown" data-tone="plum"></section>
+    <section class="schedule" data-section="schedule" data-tone="taupe"></section>
+    <section class="location" data-section="location" data-tone="cream"></section>
+    <section class="dresscode" data-section="dresscode" data-tone="plum"></section>
+    <section class="album" data-section="album" data-tone="cream"></section>
+    <section class="attendance" data-section="attendance" data-tone="cream"></section>
+    <section class="thanks" data-section="thanks" data-tone="cream"></section>
+    <section class="closing" data-section="closing" data-tone="cream"></section>
+  </main>
+
+  <!-- Form xác nhận tham dự (js/rsvp.js) -->
+  <dialog class="rsvp" id="rsvp" aria-labelledby="rsvp-title"></dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/sections.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/rsvp.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

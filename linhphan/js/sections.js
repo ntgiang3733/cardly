@@ -47,8 +47,9 @@ window.Sections = (function () {
       <p class="medallion__date" ${reveal("up", 1000)}>${shortDate}</p>
       <p class="medallion__time" ${reveal("up", 1100)}>${weekday}, ${start.clock} – ${end.clock}</p>
       <p class="medallion__place" ${reveal("up", 1200)}>${lines(cfg.hero.place)}</p>
-      <img class="medallion__flower medallion__flower--top" src="${IMG}/hero-flower-top.webp" alt="" ${reveal("from-left", 600)}>
-      <img class="medallion__flower medallion__flower--bottom" src="${IMG}/hero-flower-bottom.webp" alt="" ${reveal("from-right", 600)}>
+      ${cfg.hero.phone ? `<a class="medallion__phone" href="tel:${esc(cfg.hero.phone)}" ${reveal("up", 1300)}>Tel: ${esc(cfg.hero.phone)}</a>` : ""}
+      <img class="medallion__flower medallion__flower--top" src="${IMG}/hero-butterfly.webp" alt="" ${reveal("from-left", 600)}>
+      <img class="medallion__flower medallion__flower--bottom" src="${IMG}/hero-butterfly.webp" alt="" ${reveal("from-right", 600)}>
     </div>`;
 
   const invitation = () => `
@@ -122,7 +123,7 @@ window.Sections = (function () {
     ${decor("flowers-details-left.webp", "dresscode__flowers dresscode__flowers--left", reveal("from-left"))}`;
 
   const print = (photo, kind) => `
-    <div class="print" ${reveal(kind)}>
+    <div class="print ${photo.full ? "print--full" : ""}" ${reveal(kind)}>
       <img src="${esc(photo.src)}" alt="${esc(cfg.name)}" loading="lazy" ${photo.focus ? `style="object-position: ${esc(photo.focus)}"` : ""}>
     </div>`;
 

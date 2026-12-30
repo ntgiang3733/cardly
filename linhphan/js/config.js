@@ -23,6 +23,7 @@ window.CARD_CONFIG = {
   hero: {
     title: "The Final Chapter of Youth",
     place: "Trường THPT Nguyễn Văn Trỗi\n32 Hàn Thuyên",
+    phone: "0703365744", // chạm vào là gọi; để trống thì không hiện
   },
 
   invitation: {
@@ -62,17 +63,17 @@ window.CARD_CONFIG = {
     ],
   },
 
-  // focus: phần ảnh được giữ lại khi cắt khung (object-position)
+  // focus: phần ảnh được giữ lại khi cắt khung (object-position); full: true = hiện nguyên ảnh, không cắt
   album: {
     heading: "Tuổi học trò",
     lead: { src: "assets/images/photo-portrait.webp", focus: "50% 20%" }, // ảnh chính, khung lớn
     photos: [
       { src: "assets/images/album-3.webp" },
-      { src: "assets/images/album-2.webp" },
-      { src: "assets/images/album-1.webp", focus: "50% 90%" },
       { src: "assets/images/album-4.webp", focus: "50% 100%" },
+      { src: "assets/images/album-1.webp", focus: "50% 90%" },
+      { src: "assets/images/album-2.webp" },
       { src: "assets/images/album-5.webp", focus: "50% 100%" },
-      { src: "assets/images/photo-school.webp", focus: "50% 0" },
+      { src: "assets/images/photo-school.webp", full: true },
     ],
   },
 

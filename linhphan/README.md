@@ -19,6 +19,7 @@ linhphan/
 │   ├── rsvp.js        # Form xác nhận tham dự
 │   ├── intro.js       # Mở phong bì, nhạc nền
 │   └── main.js        # Khởi động
+├── google-sheet/      # Script ghi phản hồi vào Google Sheet
 └── assets/
     ├── images/        # Ảnh dùng trên thiệp
     └── music/         # Nhạc nền
@@ -26,8 +27,7 @@ linhphan/
 
 ## Cần làm trước khi gửi thiệp
 
-- **RSVP**: `rsvp.endpoint` đang trống nên phản hồi không gửi về đâu. Endpoint nhận POST JSON với các khoá
-  trong `rsvp.fields` và phải trả về `{"ok": true}`.
+- **RSVP**: `rsvp.endpoint` đang trống nên phản hồi không gửi về đâu. Làm theo `google-sheet/README.md` để ghi vào Google Sheet.
 - **Chia sẻ link**: tên, ngày và ảnh trong các thẻ `<title>`, `og:` của `index.html` phải sửa tay;
   `og-image.jpg` cũng có sẵn tên và ngày trong ảnh.
 

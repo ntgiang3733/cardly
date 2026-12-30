@@ -84,9 +84,9 @@ window.CARD_CONFIG = {
   },
 
   rsvp: {
-    // Link nhận phản hồi (POST JSON), vd Google Apps Script ".../exec".
+    // Link Google Apps Script ".../exec" ghi phản hồi vào Google Sheet — cách tạo: google-sheet/README.md.
     // Để trống thì phản hồi KHÔNG được gửi đi đâu, chỉ lưu trên máy khách.
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbwqnh7Gq3txp8W6C6oSWTFXjwSXywCfQ8ipetJjPuqQkF6y0OVadHJrQUM5Mj4_3YdR2Q/exec",
     heading: "Xác nhận tham dự",
     deadline: "", // vd "Vui lòng phản hồi trước ngày 24/01" — để trống thì không hiện
     fields: [

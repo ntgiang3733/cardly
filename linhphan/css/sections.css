@@ -47,10 +47,10 @@
 /* Mép giấy xé đè lên chân rèm */
 .invitation { min-height: 507px; margin-top: -30px; padding: 65px 0 100px; background: linear-gradient(transparent 60px, var(--plum) 60px); }
 
-.invitation__cap { width: 92px; margin-bottom: 20px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.invitation__cap { display: block; width: 92px; margin: 0 auto 6px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .invitation__verse { color: var(--heading); font-family: var(--font-script); font-size: min(41px, 10.5vw); line-height: 1.05; }
 .invitation__message { max-width: min(340px, 86vw); font-size: 19px; line-height: 1.4; }
-.invitation__verse + .invitation__message { margin-top: 40px; }
+.invitation__verse + .invitation__message { margin-top: 58px; } /* bắt đầu dưới đuôi băng */
 .invitation__message + .invitation__message { margin-top: 16px; }
 
 /* Hai băng tên trường treo trên thanh vàng ở hai bên lời mời */
@@ -111,9 +111,9 @@
 .schedule__paper--bottom { bottom: -10px; height: 259px; }
 
 .schedule__title { position: relative; }
-.schedule__ornament { position: absolute; top: 11px; width: 78px; }
-.schedule__ornament--left { right: calc(50% + 115px); }
-.schedule__ornament--right { left: calc(50% + 117px); }
+.schedule__ornament { position: absolute; top: 4px; width: 108px; }
+.schedule__ornament--left { right: calc(50% + 72px); }
+.schedule__ornament--right { left: calc(50% + 72px); }
 
 .schedule__month { margin-top: 10px; font-family: var(--font-display); font-size: 20px; font-variant-numeric: lining-nums; }
 
@@ -251,7 +251,7 @@
 /* ---------- Điện thoại rất hẹp: thu nhỏ để không bị cắt ---------- */
 @media (max-width: 379px) {
   .timer { zoom: 0.84; }
-  .schedule__ornament { top: 20px; width: 50px; }
-  .schedule__ornament--left { right: calc(50% + 106px); }
-  .schedule__ornament--right { left: calc(50% + 106px); }
+  .schedule__ornament { top: 9px; width: 84px; }
+  .schedule__ornament--left { right: calc(50% + 66px); }
+  .schedule__ornament--right { left: calc(50% + 66px); }
 }

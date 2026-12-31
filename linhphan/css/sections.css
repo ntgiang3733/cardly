@@ -50,14 +50,14 @@
 .invitation__cap { display: block; width: 92px; margin: 0 auto 6px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .invitation__verse { color: var(--heading); font-family: var(--font-script); font-size: min(41px, 10.5vw); line-height: 1.05; }
 .invitation__message { max-width: min(340px, 86vw); font-size: 19px; line-height: 1.4; }
-.invitation__verse + .invitation__message { margin-top: 58px; } /* bắt đầu dưới đuôi băng */
+.invitation__verse + .invitation__message { margin-top: clamp(46px, 42vw - 88px, 92px); } /* bắt đầu dưới đuôi băng */
 .invitation__message + .invitation__message { margin-top: 16px; }
 
 /* Hai băng tên trường treo trên thanh vàng ở hai bên lời mời */
 .banner { position: absolute; top: 62px; width: clamp(40px, 12.5vw, 54px); filter: drop-shadow(0 4px 6px rgba(62, 23, 26, 0.35)); }
 .banner--left { right: calc(50% + min(34vw, 160px)); }
 .banner--right { left: calc(50% + min(34vw, 160px)); }
-.banner img { width: 100%; aspect-ratio: 210 / 1112; }
+.banner img { width: 100%; aspect-ratio: 210 / 1280; } /* ảnh gốc 210 / 1112, kéo dài thêm 15% */
 .banner::before {
   content: "";
   position: absolute;

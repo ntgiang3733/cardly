@@ -58,12 +58,12 @@
     audio.addEventListener("pause", () => setPlaying(false));
     const play = () => audio.play().catch(() => {});
 
-    // Trình duyệt chặn tự phát nhạc: phát ở lần chạm đầu tiên (thử lại tới khi phát được).
-    const GESTURES = ["pointerup", "touchend", "click", "keydown"];
+    // Trình duyệt chặn tự phát nhạc: thử phát ở mọi thao tác đầu tiên, kể cả cuộn, tới khi phát được.
+    const GESTURES = ["touchstart", "touchmove", "touchend", "pointerdown", "pointerup", "mousedown", "click", "wheel", "scroll", "keydown"];
     const onGesture = (e) => {
       if (!musicBtn.contains(e.target)) play(); // nút nhạc tự xử lý bên dưới
     };
-    GESTURES.forEach((ev) => document.addEventListener(ev, onGesture));
+    GESTURES.forEach((ev) => document.addEventListener(ev, onGesture, { passive: true }));
     audio.addEventListener(
       "playing",
       () => GESTURES.forEach((ev) => document.removeEventListener(ev, onGesture)),

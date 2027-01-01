@@ -15,7 +15,8 @@ $$('[data-map-embed]').forEach((frame) => {
 if (WEDDING.musicUrl) {
   const audio = new Audio();
   const button = $('[data-music]');
-  const gestures = ['click', 'touchend', 'keydown'];
+  // Every kind of first move counts, scrolling included: which ones unlock sound is up to the browser.
+  const gestures = ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'mousedown', 'click', 'wheel', 'scroll', 'keydown'];
   let resumeOnReturn = false;
 
   audio.preload = 'auto'; // buffered right away, so the first touch plays at once
@@ -28,7 +29,7 @@ if (WEDDING.musicUrl) {
   function startOnGesture(event) {
     if (!button.contains(event.target)) play();
   }
-  gestures.forEach((name) => document.addEventListener(name, startOnGesture));
+  gestures.forEach((name) => document.addEventListener(name, startOnGesture, { passive: true }));
 
   if (!document.hidden) play(); // some in-app browsers allow sound without a touch
 

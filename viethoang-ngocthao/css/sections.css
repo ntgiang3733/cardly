@@ -30,15 +30,38 @@
   background: linear-gradient(transparent 45%, rgba(50, 25, 10, .6)); /* keeps the white title readable */
 }
 
-/* The video has a black background; "screen" leaves only the snowflakes. */
+/* Snow, see js/snow.js. Each flake is a strip as tall as the photo with the dot at its top end. */
 .hero__snow {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  mix-blend-mode: screen;
+  overflow: hidden;
   pointer-events: none;
+}
+
+.hero__snow i {
+  position: absolute;
+  top: -8px;
+  width: var(--size);
+  height: calc(100% + 8px);
+  animation: snowfall linear infinite;
+}
+
+.hero__snow i::before {
+  content: '';
+  display: block;
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+}
+
+@keyframes snowfall {
+  to { transform: translate(var(--drift), 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__snow {
+    display: none;
+  }
 }
 
 .hero__title {

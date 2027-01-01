@@ -13,15 +13,13 @@ $$('[data-map-embed]').forEach((frame) => {
 
 // Background music: starts at the guest's first touch and stops while the tab is in the background.
 if (WEDDING.musicUrl) {
-  const audio = new Audio();
+  const audio = $('[data-audio]');
   const button = $('[data-music]');
   // Every kind of first move counts, scrolling included: which ones unlock sound is up to the browser.
   const gestures = ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'mousedown', 'click', 'wheel', 'scroll', 'keydown'];
   let resumeOnReturn = false;
 
-  audio.preload = 'auto'; // buffered right away, so the first touch plays at once
   audio.src = WEDDING.musicUrl;
-  audio.loop = true;
   button.hidden = false;
 
   const play = () => audio.play().catch(() => {}); // browsers refuse until the guest has tapped

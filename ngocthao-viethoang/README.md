@@ -35,4 +35,4 @@ Set it up with `google-sheet/README.md`, then fill in `sheetEndpoint` in `js/con
 
 ## Loaded from the internet
 
-Web fonts, the Google Maps embeds and the snow video (still hosted by theirmood.com).
+Web fonts and the Google Maps embeds.

@@ -70,6 +70,8 @@
       { once: true }
     );
 
+    if (!document.hidden) play(); // một số trình duyệt trong app cho phát luôn, không cần chạm
+
     musicBtn.addEventListener("click", () => (audio.paused ? play() : audio.pause()));
 
     // Rời tab / thu nhỏ / khoá màn hình thì tắt nhạc; quay lại thì phát tiếp nếu trước đó đang phát.

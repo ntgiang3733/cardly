@@ -6,11 +6,9 @@ window.WEDDING = {
   // Start of the groom's party, Vietnam time. Drives the calendar and the countdown.
   ceremonyAt: '2027-01-17T16:00:00+07:00',
 
-  // Public holidays (day of month) in the ceremony month, shown in red.
-  holidays: [1],
-
-  // Path or URL of an audio file. The music button stays hidden while this is empty.
-  musicUrl: 'assets/music/You And I.mp3',
+  // Path or URL of an audio file; without an embedded cover picture it starts sooner.
+  // The music button stays hidden while this is empty.
+  musicUrl: 'assets/music/you-and-i.mp3',
 
   // URL (.../exec) of the Google Apps Script behind the RSVP form and the guestbook, see google-sheet/README.md.
   // TODO: both forms fail until this is filled in.
@@ -19,7 +17,6 @@ window.WEDDING = {
   // Google Maps searches, used by [data-map-link] and [data-map-embed].
   // A "latitude,longitude" pair also works and is more exact.
   places: {
-    hotel: 'Khách sạn DIC Star Vĩnh Phúc, Vĩnh Yên',
     groomHome: 'Xuân Lạn, Tự Lạn, Bắc Ninh',
   },
 

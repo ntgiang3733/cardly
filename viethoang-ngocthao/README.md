@@ -10,11 +10,10 @@ Static wedding invitation. No build step and no dependencies: open `index.html` 
 | Ceremony time, map places, gallery, Google Sheet URL, music | `js/config.js` |
 | Colours, fonts, card width | variables at the top of `css/base.css` |
 | Buttons, forms, carousel, section titles | `css/components.css` |
-| Opening screen | text in `index.html`, gradient in `css/base.css`, timing in `js/opening.js` |
 | The look of one section | its block in `css/sections.css` |
 
-When the date changes, update `ceremonyAt` and `holidays` in `js/config.js`, and the written dates in
-`index.html` (search for `2027`, `17TH`, `17th`, `10:30`, `16:30` and `Bính Ngọ`). When a venue changes, also
+When the date changes, update `ceremonyAt` in `js/config.js`, and the written dates in
+`index.html` (search for `2027`, `17` and `giờ`). When a venue changes, also
 update `places` in `js/config.js`, which drives the maps.
 
 Entries marked `TODO` in `js/config.js` are still placeholders.

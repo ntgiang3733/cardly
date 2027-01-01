@@ -7,14 +7,12 @@
   const firstWeekday = new Date(year, month - 1, 1).getDay();
   const daysInMonth = new Date(year, month, 0).getDate();
 
-  const weekdayCells = WEEKDAYS.map((name, weekday) =>
-    createElement('span', { className: `calendar__weekday ${weekday === 0 ? 'is-holiday' : ''}` }, name));
+  const weekdayCells = WEEKDAYS.map((name) =>
+    createElement('span', { className: 'calendar__weekday' }, name));
 
   const dayCells = Array.from({ length: daysInMonth }, (_, index) => {
     const day = index + 1;
-    const isSunday = (firstWeekday + index) % 7 === 0;
     const cell = createElement('span', { className: 'calendar__day' }, String(day));
-    cell.classList.toggle('is-holiday', isSunday || WEDDING.holidays.includes(day));
     cell.classList.toggle('is-wedding-day', day === weddingDay);
     return cell;
   });

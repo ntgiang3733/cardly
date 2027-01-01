@@ -1,4 +1,4 @@
-/** Attendance form. Place and number of guests are asked only when the guest is coming. */
+/** Attendance form. The number of guests is asked only when the guest is coming. */
 {
   const form = $('[data-rsvp-form]');
   const details = $('[data-rsvp-details]');

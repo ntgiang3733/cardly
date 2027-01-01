@@ -106,6 +106,7 @@ window.WEDDING_CONFIG = {
    *  Cách tạo: google-sheet/README.md. Để trống thì khách KHÔNG gửi được. */
   sheetEndpoint: "https://script.google.com/macros/s/AKfycbwGnAl0eM0miHOLW8wK8o7dzoOrok_kbduZ24mmrOY3PTUvFGhQMqz062-RdlkDtoGiiQ/exec",
 
-  /** Nhạc nền: đặt file mp3 vào assets/music/ rồi ghi đường dẫn. Để "" nếu không dùng. */
-  music: "assets/music/Lễ Đường.mp3",
+  /** Nhạc nền: đặt file mp3 vào assets/music/ rồi ghi đường dẫn. Để "" nếu không dùng.
+   *  Nên dùng file không kèm ảnh bìa album để nhạc phát nhanh hơn. */
+  music: "assets/music/le-duong.mp3",
 };

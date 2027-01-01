@@ -18,7 +18,7 @@ if (WEDDING.musicUrl) {
   const gestures = ['click', 'touchend', 'keydown'];
   let resumeOnReturn = false;
 
-  audio.preload = 'none'; // the photos load first
+  audio.preload = 'auto'; // buffered right away, so the first touch plays at once
   audio.src = WEDDING.musicUrl;
   audio.loop = true;
   button.hidden = false;
@@ -29,6 +29,8 @@ if (WEDDING.musicUrl) {
     if (!button.contains(event.target)) play();
   }
   gestures.forEach((name) => document.addEventListener(name, startOnGesture));
+
+  if (!document.hidden) play(); // some in-app browsers allow sound without a touch
 
   button.addEventListener('click', () => (audio.paused ? play() : audio.pause()));
   audio.addEventListener('playing', () => {

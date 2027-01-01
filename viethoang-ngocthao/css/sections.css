@@ -1,86 +1,5 @@
 /* One block per section, in page order. */
 
-/* Opening screen: covers the card until the message has been typed. */
-.opening {
-  display: none; /* without JavaScript nothing could close it */
-  position: fixed;
-  top: 0;
-  left: 50%;
-  z-index: 40;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  width: min(100%, var(--card-width));
-  height: 100vh;
-  height: 100dvh;
-  background: linear-gradient(var(--opening-top), var(--opening-middle) 50%, var(--opening-bottom));
-  color: #fff;
-  text-align: center;
-  transform: translateX(-50%);
-  transition: opacity .8s, visibility .8s;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-.js .opening {
-  display: flex;
-}
-
-.opening.is-closed {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.is-opening {
-  overflow: hidden;
-}
-
-.opening__skip {
-  position: absolute;
-  top: 16px;
-  right: 10px;
-  padding: 2px 12px;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, .4);
-}
-
-.opening__heart {
-  width: 48px;
-  fill: rgba(255, 255, 255, .85);
-  animation: heartbeat 1.6s ease-in-out infinite;
-}
-
-.opening__message {
-  font-size: 1.8rem;
-  line-height: 3rem;
-  white-space: pre-line;
-  text-shadow: 0 1px 6px rgba(20, 70, 80, .5);
-}
-
-.opening__typed {
-  border-right: 1px solid;
-}
-
-.opening__rest {
-  visibility: hidden;
-}
-
-.opening__details {
-  position: absolute;
-  bottom: 32px;
-}
-
-@keyframes heartbeat {
-  50% { transform: scale(1.12); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .opening__heart {
-    animation: none;
-  }
-}
-
 /* Hero: the photo stays pinned while the invitation slides over it. */
 .hero {
   position: relative;
@@ -137,12 +56,15 @@
 }
 
 /* Invitation */
-.intro {
-  position: relative; /* paints above the pinned hero photo */
+/* Every section paints above the pinned hero photo, which reaches one hero height below the hero. */
+.hero ~ section {
+  position: relative;
   background: var(--color-page);
 }
 
 .guest-name {
+  color: var(--color-guest-name);
+  font-family: var(--font-guest-name);
   font-size: 2.2rem;
   font-weight: 500;
   line-height: 3.2rem;
@@ -153,7 +75,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
+  gap: 20px;
 }
 
 .intro__divider {
@@ -167,20 +89,8 @@
 .couple {
   display: grid;
   justify-items: center;
-  font-size: 2.2rem;
-  line-height: 3.2rem;
-}
-
-.families {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  text-align: center;
-}
-
-.families span {
-  display: block;
-  color: var(--color-text-muted);
+  font-size: 4rem;
+  line-height: 1.35;
 }
 
 /* Portraits */
@@ -205,7 +115,7 @@
 }
 
 .calendar__title {
-  margin-bottom: 32px;
+  margin-bottom: 20px;
   text-align: center;
 }
 
@@ -217,7 +127,7 @@
 }
 
 .calendar__time {
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   line-height: 2.2rem;
 }
 
@@ -239,11 +149,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  color: var(--color-text-secondary);
-}
-
-.calendar__grid .is-holiday {
-  color: var(--color-sunday);
+  color: var(--color-text);
 }
 
 .calendar__grid .is-wedding-day {
@@ -257,7 +163,7 @@
   display: flex;
   justify-content: center;
   margin-bottom: 10px;
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   font: 2.4rem/3.2rem var(--font-accent);
   text-align: center;
 }
@@ -281,7 +187,7 @@
 
 .countdown__unit small {
   display: block;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   font-size: 1.2rem;
   line-height: 1.5rem;
 }
@@ -312,12 +218,12 @@
 }
 
 .timeline dd {
-  color: var(--color-text-secondary);
+  color: var(--color-text);
 }
 
 .timeline small {
   display: block;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   font-size: 1.2rem;
   line-height: 1.8rem;
 }
@@ -347,18 +253,13 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   line-height: 2.2rem;
   text-align: center;
 }
 
-.venue + .venue {
-  padding-top: 32px;
-  border-top: 1px solid var(--color-border);
-}
-
 .venue__side {
-  color: var(--color-text-muted);
+  color: var(--color-text);
 }
 
 .venue__name {
@@ -463,37 +364,23 @@
 }
 
 .guestbook__entry time {
-  color: var(--color-text-muted);
+  color: var(--color-text);
   font-size: 1.2rem;
 }
 
 .guestbook__entry p {
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   white-space: pre-line;
 }
 
 .guestbook__status {
-  color: var(--color-text-muted);
+  color: var(--color-text);
   text-align: center;
 }
 
 /* Banner: join us */
 .banner-join {
-  padding: 40px 16px;
-}
-
-.banner-join__text {
-  display: grid;
-  gap: 8px;
-  padding: 0 16px;
-  margin-bottom: 24px;
-  color: #831017;
-  font: 500 12px/22px var(--font-sans);
-}
-
-.banner-join__text p {
-  display: flex;
-  justify-content: space-between;
+  padding: 28px 16px;
 }
 
 .banner-join img {
@@ -502,81 +389,8 @@
   object-fit: cover;
 }
 
-/* Banner: wedding invitation */
-.banner-invitation {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 40px;
-  padding: 40px 0;
-  font: 500 14px/24px var(--font-sans);
-  text-align: center;
-}
-
-.banner-invitation img {
-  width: 260px;
-  height: 58px;
-}
-
-.banner-invitation__names {
-  display: flex;
-  gap: 12px;
-}
-
-/* Banner: couple photo */
-.banner-photo {
-  padding: 40px 0;
-}
-
-.banner-photo img {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-}
-
-/* Banner: closing line */
-.banner-forever {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding: 40px 20px;
-}
-
-.banner-forever__message {
-  font: 14px/22px Alike, serif;
-}
-
-.banner-forever__message::before {
-  content: '';
-  display: block;
-  width: 40px;
-  height: 1.5px;
-  margin-bottom: 28px;
-  background: var(--color-text);
-}
-
-.banner-forever__date {
-  font: 500 16px/24px var(--font-sans);
-}
-
 /* Ending */
-.ending {
-  position: relative;
-}
-
 .ending img {
   width: 100%;
   aspect-ratio: 2 / 3;
-}
-
-.ending__message {
-  position: absolute;
-  inset: 0;
-  padding: 42% 30px 0;
-  display: flex;
-  justify-content: center;
-  background: rgba(26, 26, 26, .35);
-  color: #fff;
-  font-size: 1.5rem;
-  line-height: 1.7;
-  letter-spacing: .2rem;
 }

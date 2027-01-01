@@ -23,7 +23,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alike&family=Crimson+Pro&family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;500&family=Noto+Serif:wght@700&family=Noto+Serif+KR:wght@200&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Noto+Serif:wght@700&family=Tinos&display=swap">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -33,15 +33,6 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <!-- Opening screen: js/opening.js -->
-  <div class="opening" data-opening>
-    <button class="opening__skip" type="button" data-opening-skip>BỎ QUA <span aria-hidden="true">→</span></button>
-    <svg class="opening__heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 22 2 12A6.2 6.2 0 0 1 12 3a6.2 6.2 0 0 1 10 9Z"/></svg>
-    <p class="opening__message" data-opening-message>Hai chúng mình đã tìm thấy nhau,
-và từ nay sẽ cùng nhau đi trọn đời.</p>
-    <p class="opening__details">10:30, Chủ Nhật, 17.01.2027<br>Khách sạn DIC Star Vĩnh Phúc</p>
-  </div>
-
   <main class="card">
 
     <!-- Hero -->
@@ -52,30 +43,22 @@ và từ nay sẽ cùng nhau đi trọn đời.</p>
       <div class="hero__content">
         <video class="hero__snow" src="https://theirmood.com/src/wdd/particle/snow.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
         <img class="hero__title" src="assets/images/hero-title.svg" alt="Getting Married">
-        <p class="hero__date"><span>17TH</span><span>JAN</span><span>2027</span></p>
+        <p class="hero__date"><span>17</span><span>01</span><span>2027</span></p>
       </div>
     </section>
 
     <!-- Invitation -->
     <section class="section intro" id="intro">
       <header class="section-title" data-reveal>
-        <p class="section-title__en">INVITATION</p>
-        <h2 class="section-title__ko">Trân trọng kính mời</h2>
+        <h2 class="section-title__text">Trân trọng kính mời</h2>
         <p class="guest-name" data-guest-name hidden></p>
       </header>
       <p class="body-text" data-reveal>Tới dự bữa tiệc thân mật
 mừng lễ thành hôn
-cùng gia đình chúng tôi.
-
-Sự hiện diện của Quý vị
-là niềm vinh hạnh cho gia đình chúng tôi!</p>
+cùng gia đình chúng tôi.</p>
       <div class="intro__footer" data-reveal>
         <hr class="intro__divider">
-        <p class="couple"><span>Kim Ngọc Thảo</span><span>&amp;</span><span>Ngô Việt Hoàng</span></p>
-        <div class="families">
-          <p><span>Nhà gái</span>Ông Kim Anh Toàn<br>Bà Nguyễn Thị Tân</p>
-          <p><span>Nhà trai</span>Ông Ngô Đăng Tình<br>Bà Phan Thị Liên</p>
-        </div>
+        <p class="couple gold-script"><span>Kim Ngọc Thảo</span><span>&amp;</span><span>Ngô Việt Hoàng</span></p>
       </div>
     </section>
 
@@ -98,10 +81,10 @@ là niềm vinh hạnh cho gia đình chúng tôi!</p>
       </div>
       <div class="countdown" data-reveal>
         <div class="countdown__clock">
-          <p class="countdown__unit"><small>DAYS</small><span data-countdown="days">0</span></p>
-          <p class="countdown__unit"><small>HOUR</small><span data-countdown="hours">00</span></p>
-          <p class="countdown__unit"><small>MIN</small><span data-countdown="minutes">00</span></p>
-          <p class="countdown__unit"><small>SEC</small><span data-countdown="seconds">00</span></p>
+          <p class="countdown__unit"><small>NGÀY</small><span data-countdown="days">0</span></p>
+          <p class="countdown__unit"><small>GIỜ</small><span data-countdown="hours">00</span></p>
+          <p class="countdown__unit"><small>PHÚT</small><span data-countdown="minutes">00</span></p>
+          <p class="countdown__unit"><small>GIÂY</small><span data-countdown="seconds">00</span></p>
         </div>
         <p class="body-text" data-countdown="message">Còn <b data-countdown="days-left"></b> ngày nữa đến lễ cưới của<br>Ngọc Thảo &amp; Việt Hoàng.</p>
       </div>
@@ -110,8 +93,7 @@ là niềm vinh hạnh cho gia đình chúng tôi!</p>
     <!-- Timeline of the hotel party and dress code -->
     <section class="section" id="timeline">
       <header class="section-title" data-reveal>
-        <p class="section-title__en">TIMELINE</p>
-        <h2 class="section-title__ko">Chương trình tiệc cưới</h2>
+        <h2 class="section-title__text">Chương trình tiệc cưới</h2>
       </header>
       <p class="body-text" data-reveal>Tại khách sạn DIC Star Vĩnh Phúc</p>
       <dl class="timeline" data-reveal>
@@ -133,8 +115,7 @@ là niềm vinh hạnh cho gia đình chúng tôi!</p>
     <!-- Location: map queries are in js/config.js -->
     <section class="section" id="location">
       <header class="section-title" data-reveal>
-        <p class="section-title__en">LOCATION</p>
-        <h2 class="section-title__ko">Địa điểm tổ chức</h2>
+        <h2 class="section-title__text">Địa điểm tổ chức</h2>
       </header>
       <article class="venue" data-reveal>
         <p class="venue__side">Tiệc cưới tại khách sạn</p>
@@ -146,23 +127,14 @@ là niềm vinh hạnh cho gia đình chúng tôi!</p>
           <img class="button__icon" src="assets/icons/sketch-map.svg" alt="">Chỉ đường bằng Google Maps
         </a>
       </article>
-      <article class="venue" data-reveal>
-        <p class="venue__side">Lễ thành hôn tại nhà trai</p>
-        <h3 class="venue__name">Tư gia nhà trai</h3>
-        <p class="venue__time">16 giờ 30 phút<br>Chủ Nhật, ngày 17 tháng 01 năm 2027<br>(Tức ngày 10 tháng 12 năm Bính Ngọ)</p>
-        <p class="venue__address">Tổ dân phố Xuân Lạn, phường Tự Lạn,<br>thành phố Bắc Ninh</p>
-        <iframe class="venue__map" data-map-embed="groomHome" title="Bản đồ Tư gia nhà trai" loading="lazy"></iframe>
-        <a class="button" data-map-link="groomHome" target="_blank" rel="noreferrer">
-          <img class="button__icon" src="assets/icons/sketch-map.svg" alt="">Chỉ đường bằng Google Maps
-        </a>
-      </article>
+      <p class="body-text" data-reveal>Sự hiện diện của Quý vị
+là niềm vinh hạnh cho gia đình chúng tôi!</p>
     </section>
 
     <!-- Gallery: js/gallery.js -->
     <section class="section" id="gallery">
       <header class="section-title" data-reveal>
-        <p class="section-title__en">GALLERY</p>
-        <h2 class="section-title__ko">Album ảnh cưới</h2>
+        <h2 class="section-title__text">Album ảnh cưới</h2>
       </header>
       <div class="gallery">
         <div class="gallery__viewer">
@@ -177,8 +149,7 @@ là niềm vinh hạnh cho gia đình chúng tôi!</p>
     <!-- Guestbook: js/guestbook.js -->
     <section class="section" id="guestbook">
       <header class="section-title" data-reveal>
-        <p class="section-title__en">GUESTBOOK</p>
-        <h2 class="section-title__ko">Sổ lưu bút</h2>
+        <h2 class="section-title__text">Sổ lưu bút</h2>
       </header>
       <div class="guestbook" data-reveal>
         <form class="form" data-wish-form>
@@ -191,28 +162,15 @@ là niềm vinh hạnh cho gia đình chúng tôi!</p>
       </div>
     </section>
 
-    <!-- Banner: join us -->
+    <!-- Banner: sofa photo -->
     <section class="banner-join" data-reveal>
-      <div class="banner-join__text">
-        <p><span>JOIN US</span><span>AS</span><span>WE</span><span>BECOME ONE</span></p>
-        <p><span>17</span><span>JANUARY</span><span>2027</span></p>
-        <p><span>SUNDAY</span><span>AM 10:30</span></p>
-      </div>
       <img loading="lazy" src="assets/images/banner-join-us.webp" alt="">
-    </section>
-
-    <!-- Banner: wedding invitation -->
-    <section class="banner-invitation" data-reveal>
-      <p>17th January<br>Sunday AM 10:30<br>2027</p>
-      <img loading="lazy" src="assets/images/wedding-invitation.svg" alt="Wedding invitation">
-      <p class="banner-invitation__names"><span>Ngọc Thảo</span><span>/</span><span>Việt Hoàng</span></p>
     </section>
 
     <!-- RSVP: js/rsvp.js -->
     <section class="section" id="rsvp">
       <header class="section-title" data-reveal>
-        <p class="section-title__en">R.S.V.P.</p>
-        <h2 class="section-title__ko">Xác nhận tham dự</h2>
+        <h2 class="section-title__text">Xác nhận tham dự</h2>
       </header>
       <p class="body-text" data-reveal>Quý khách vui lòng xác nhận tham dự
 để gia đình đón tiếp được chu đáo.</p>
@@ -229,35 +187,16 @@ là niềm vinh hạnh cho gia đình chúng tôi!</p>
           <label><input type="radio" name="attend" value="no">Không thể tham dự</label>
         </fieldset>
         <fieldset class="form__details" data-rsvp-details>
-          <label>Địa điểm
-            <select name="place" required>
-              <option value="">Chọn nơi tham dự</option>
-              <option value="hotel">Khách sạn DIC Star (10:30)</option>
-              <option value="groomHome">Tư gia nhà trai (16:30)</option>
-              <option value="both">Cả hai nơi</option>
-            </select>
-          </label>
+          <input type="hidden" name="place" value="hotel">
           <label>Số người<input name="guests" type="number" inputmode="numeric" min="1" max="20" value="1" required></label>
         </fieldset>
         <button class="button" type="submit">Gửi xác nhận</button>
       </form>
     </section>
 
-    <!-- Banner: couple photo -->
-    <section class="banner-photo" data-reveal>
-      <img loading="lazy" class="fade-edges" src="assets/images/banner-couple.webp" alt="">
-    </section>
-
-    <!-- Banner: closing line -->
-    <section class="banner-forever" data-reveal>
-      <p class="banner-forever__message">Be our witness<br>as we start forever.</p>
-      <p class="banner-forever__date">17 JAN 2027</p>
-    </section>
-
     <!-- Ending -->
     <section class="ending fade-edges">
       <img loading="lazy" src="assets/images/ending.webp" alt="">
-      <p class="ending__message">Chúng mình sẽ thật hạnh phúc!</p>
     </section>
 
     <!-- Music: js/actions.js -->
@@ -270,7 +209,6 @@ là niềm vinh hạnh cho gia đình chúng tôi!</p>
   <script src="js/config.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/guest.js"></script>
-  <script src="js/opening.js"></script>
   <script src="js/carousel.js"></script>
   <script src="js/calendar.js"></script>
   <script src="js/countdown.js"></script>

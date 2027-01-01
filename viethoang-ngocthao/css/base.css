@@ -3,23 +3,17 @@
 :root {
   --card-width: 425px;
 
-  --color-text: #1a1a1a;
-  --color-text-secondary: #4d4c4c;
-  --color-text-muted: #999;
+  --color-text: #180034;
+  --color-guest-name: #001f5b;
   --color-page: #fafafa;
   --color-surface: #fff;
   --color-border: rgba(64, 64, 64, .16);
-  --color-sunday: #b27085;
   --color-wedding-day: #f79e9e;
-
-  /* Opening screen gradient, top to bottom. Partly transparent so the photo shows through. */
-  --opening-top: rgba(226, 244, 222, .8);
-  --opening-middle: rgba(126, 190, 178, .8);
-  --opening-bottom: rgba(47, 125, 140, .95);
 
   --font-body: Montserrat, sans-serif;
   --font-accent: 'Crimson Pro', serif;
-  --font-sans: Inter, sans-serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-guest-name: 'Times New Roman', Tinos, serif; /* Tinos: same shapes, for phones without Times */
 }
 
 * {

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#fafafa" />
+  <title>Lấy link thiệp - Ngọc Thảo &amp; Việt Hoàng</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" />
+  <style>
+    :root { --ink: #1a1a1a; --paper: #fff; --muted: #737373; --line: rgb(64 64 64 / 0.2); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body { min-height: 100vh; padding: 32px 16px 88px; background: #fafafa; color: var(--ink); font: 16px/1.5 Montserrat, sans-serif; }
+    main { max-width: 460px; margin: 0 auto; }
+    h1 { font-size: 24px; font-weight: 600; text-align: center; }
+    .names { color: var(--muted); text-align: center; }
+    .card { margin-top: 20px; padding: 20px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 8px; background: #fff; font: inherit; }
+    button, .open { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid rgb(26 26 26 / 0.35); outline-offset: 1px; }
+    .submit { width: 100%; height: 48px; margin-top: 12px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; }
+
+    h2 { font-size: 17px; }
+    .empty { margin-top: 8px; color: var(--muted); }
+    ul { list-style: none; }
+    li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    li:last-child { padding-bottom: 0; border: 0; }
+    .name { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+    .url { overflow: hidden; color: var(--muted); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; user-select: all; }
+    .actions { display: flex; gap: 8px; margin-top: 8px; }
+    .actions > * {
+      flex: 1; height: 40px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 8px;
+      background: none; color: var(--ink); font-size: 14px; text-decoration: none;
+    }
+    .actions .copy { flex: 1.6; background: var(--ink); color: #fff; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px);
+      display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 10px;
+      background: var(--ink); color: #fff; font-size: 14px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.4);
+    }
+    .toast span { min-width: 0; overflow-wrap: anywhere; }
+    .toast button { flex: none; border: 0; background: none; color: #f9b9b9; font-weight: 600; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Lấy link thiệp nhà gái</h1>
+    <p class="names">Ngọc Thảo &amp; Việt Hoàng</p>
+
+    <form class="card" id="form" autocomplete="off">
+      <label for="guest">Tên khách mời</label>
+      <input id="guest" maxlength="60" placeholder="Ví dụ: Anh Minh và gia đình" enterkeyhint="done" required />
+      <button class="submit" type="submit">Tạo link và sao chép</button>
+    </form>
+
+    <section class="card">
+      <h2>Link đã tạo (<span id="count">0</span>)</h2>
+      <p class="empty" id="empty">Chưa có link nào. Nhập tên khách mời ở trên để tạo.</p>
+      <ul id="list"></ul>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden><span></span><button type="button" hidden>Hoàn tác</button></div>
+
+  <script>
+    (() => {
+      const KEY = "ngocthao-viethoang.guests";
+      const $ = (id) => document.getElementById(id);
+      const guest = $("guest"), list = $("list"), toast = $("toast");
+
+      // Thiệp là index.html ở thư mục cha (mở bằng file:// thì phải trỏ thẳng tới file).
+      const card = new URL(location.protocol === "file:" ? "../index.html" : "../", location.href);
+      card.search = card.hash = "";
+      // Mã hoá cả ' ( ) ! * để Zalo/Messenger không cắt cụt link.
+      const linkOf = (name) =>
+        `${card.href}?to=${encodeURIComponent(name).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase())}`;
+
+      /* Chỉ lưu tên khách (mới nhất đứng đầu); link luôn được dựng lại từ tên. */
+      function load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY));
+          return Array.isArray(saved) ? saved.filter((n) => typeof n === "string") : [];
+        } catch { return []; }
+      }
+      let names = load();
+
+      /** Trả false nếu trình duyệt không cho lưu. */
+      function save(next) {
+        names = next;
+        render();
+        try { localStorage.setItem(KEY, JSON.stringify(names)); return true; } catch { return false; }
+      }
+
+      function el(tag, className, text, props = {}) {
+        return Object.assign(document.createElement(tag), { className, textContent: text }, props);
+      }
+
+      function render() {
+        $("count").textContent = names.length;
+        $("empty").hidden = names.length > 0;
+        list.replaceChildren(
+          ...names.map((name) => {
+            const url = linkOf(name);
+            const copyBtn = el("button", "copy", "Sao chép", { type: "button", onclick: () => copyLink(name) });
+            const openLink = el("a", "open", "Xem", { href: url, target: "_blank", rel: "noopener" });
+            const delBtn = el("button", "delete", "Xóa", { type: "button", onclick: () => remove(name) });
+            copyBtn.ariaLabel = `Sao chép link của ${name}`;
+            openLink.ariaLabel = `Xem thiệp của ${name}`;
+            delBtn.ariaLabel = `Xóa link của ${name}`;
+            const actions = el("div", "actions", "");
+            actions.append(copyBtn, openLink, delBtn);
+            const item = el("li", "", "");
+            item.append(el("p", "name", name), el("p", "url", url), actions);
+            return item;
+          })
+        );
+      }
+
+      let timer;
+      function notify(text, undo) {
+        const [span, btn] = toast.children;
+        span.textContent = text;
+        btn.hidden = !undo;
+        btn.onclick = () => { toast.hidden = true; undo(); };
+        toast.hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(() => (toast.hidden = true), undo ? 6000 : 2500);
+      }
+
+      async function copy(text) {
+        try { await navigator.clipboard.writeText(text); return true; } catch { /* thử cách cũ bên dưới */ }
+        const ta = Object.assign(document.createElement("textarea"), { value: text, readOnly: true });
+        ta.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px";
+        document.body.append(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch { /* trình duyệt chặn */ }
+        ta.remove();
+        return ok;
+      }
+
+      async function copyLink(name, saved = true) {
+        const copied = await copy(linkOf(name));
+        notify(
+          (copied ? `Đã sao chép link mời ${name}` : "Chưa sao chép được, bạn nhấn giữ link để sao chép nhé") +
+            (saved ? "" : ". Trình duyệt không cho lưu danh sách, tải lại trang sẽ mất")
+        );
+      }
+
+      function remove(name) {
+        const index = names.indexOf(name);
+        save(names.filter((n) => n !== name));
+        notify(`Đã xóa ${name}`, () => save(names.includes(name) ? names : [...names.slice(0, index), name, ...names.slice(index)]));
+      }
+
+      $("form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = guest.value.trim().replace(/\s+/g, " ").normalize("NFC");
+        guest.value = "";
+        if (!name) return guest.reportValidity();
+        const saved = save([name, ...names.filter((n) => n !== name)]); // tên trùng: đưa lên đầu, không tạo thêm
+        copyLink(name, saved);
+      });
+
+      // Mở trang ở hai tab: cập nhật để tab này không ghi đè danh sách của tab kia.
+      window.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { names = load(); render(); } });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

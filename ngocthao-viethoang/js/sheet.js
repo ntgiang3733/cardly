@@ -3,7 +3,7 @@ const sheet = {
   async request(options) {
     if (!WEDDING.sheetEndpoint) throw new Error('sheetEndpoint is empty in js/config.js');
 
-    const response = await fetch(WEDDING.sheetEndpoint, { ...options, signal: AbortSignal.timeout(20000) });
+    const response = await fetch(WEDDING.sheetEndpoint, { ...options, signal: AbortSignal.timeout?.(20000) });
     const data = await response.json();
     if (!data.ok) throw new Error(data.error);
     return data;

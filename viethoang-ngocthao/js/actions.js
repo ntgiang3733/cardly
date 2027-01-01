@@ -12,6 +12,7 @@ $$('[data-map-embed]').forEach((frame) => {
 });
 
 // Background music: starts at the guest's first touch and stops while the tab is in the background.
+// Functions in this block are arrow functions: Safari on iOS 16 loses the block's constants inside function declarations.
 if (WEDDING.musicUrl) {
   const audio = $('[data-audio]');
   const button = $('[data-music]');
@@ -24,9 +25,9 @@ if (WEDDING.musicUrl) {
 
   const play = () => audio.play().catch(() => {}); // browsers refuse until the guest has tapped
 
-  function startOnGesture(event) {
+  const startOnGesture = (event) => {
     if (!button.contains(event.target)) play();
-  }
+  };
   gestures.forEach((name) => document.addEventListener(name, startOnGesture, { passive: true }));
 
   if (!document.hidden) play(); // some in-app browsers allow sound without a touch
@@ -38,11 +39,11 @@ if (WEDDING.musicUrl) {
   audio.addEventListener('play', () => button.classList.add('is-playing'));
   audio.addEventListener('pause', () => button.classList.remove('is-playing'));
 
-  function pauseInBackground() {
+  const pauseInBackground = () => {
     if (audio.paused) return;
     resumeOnReturn = true;
     audio.pause();
-  }
+  };
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {

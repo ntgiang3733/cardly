@@ -1,4 +1,5 @@
 /** Guestbook: lists the wishes from the Google Sheet and sends new ones. */
+// Functions in this block are arrow functions: Safari on iOS 16 loses the block's constants inside function declarations.
 {
   const list = $('[data-guestbook]');
   const status = $('[data-guestbook-status]');
@@ -10,10 +11,10 @@
         createElement('time', {}, date)),
       createElement('p', {}, message));
 
-  function showStatus(text) {
+  const showStatus = (text) => {
     status.textContent = text;
     status.hidden = !text;
-  }
+  };
 
   sheet.wishes()
     .then((wishes) => {

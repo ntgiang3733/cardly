@@ -29,14 +29,24 @@
   word-break: keep-all;
 }
 
-/* Couple's names in metallic gold */
+/* Couple's names in gold glitter; a band of light sweeps across them */
 .gold-script {
   padding: .1em .2em; /* room for the swashes, which the background would clip */
-  background: linear-gradient(100deg, #80591a, #b98a2f 22%, #dcb653 38%, #a87a25 54%, #cfa544 74%, #80591a) text;
+  background:
+    linear-gradient(105deg, transparent 42%, rgba(255, 240, 180, .8) 50%, transparent 58%) 130% 0 / 250% 100% no-repeat,
+    url('../assets/images/gold-glitter.webp') 0 0 / 160px,
+    #b07a22;
+  -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
   font-family: var(--font-script);
   word-spacing: .15em;
   -webkit-text-stroke: 0;
+  animation: gold-shine 4.5s ease-in-out infinite;
+}
+
+@keyframes gold-shine {
+  60%, 100% { background-position: -30% 0, 0 0; }
 }
 
 /* Button */
@@ -210,6 +220,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gold-script {
+    animation: none;
+  }
+
   .js [data-reveal] {
     transition: none;
   }

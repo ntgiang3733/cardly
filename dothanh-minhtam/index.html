@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Thiệp cưới Đỗ Thành &amp; Minh Tâm</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến dự lễ thành hôn của chúng mình. Tiệc nhà gái: 16h ngày 08.01.2027 tại Bắc Ninh. Tiệc nhà trai: 11h ngày 09.01.2027 tại Ninh Bình." />
+  <meta name="theme-color" content="#752323" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E" />
+
+  <!-- Xem trước khi gửi link qua Zalo / Messenger. Đổi ảnh thì tăng số ?v= để không bị lấy ảnh cũ.
+       KHÔNG thêm og:url / canonical: Messenger sẽ lấy đó làm link gốc và bỏ mất ?to=... (tên khách mời). -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="Thiệp cưới" />
+  <meta property="og:title" content="Thiệp cưới Đỗ Thành &amp; Minh Tâm" />
+  <meta property="og:description" content="Trân trọng kính mời bạn đến dự lễ thành hôn của chúng mình. Tiệc nhà gái: 16h ngày 08.01.2027 tại Bắc Ninh. Tiệc nhà trai: 11h ngày 09.01.2027 tại Ninh Bình." />
+  <meta property="og:image" content="https://cardly-gray.vercel.app/dothanh-minhtam/assets/photos/og-image.jpg?v=20270101" />
+  <meta property="og:image:secure_url" content="https://cardly-gray.vercel.app/dothanh-minhtam/assets/photos/og-image.jpg?v=20270101" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Đỗ Thành và Minh Tâm" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Lora:wght@400;500;700&family=Great+Vibes&family=Dancing+Script:wght@500;700&display=swap&subset=vietnamese" />
+  <link rel="stylesheet" href="css/masks.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Nút điều khiển nổi -->
+  <button class="fab fab--scroll" id="btn-autoscroll" title="Tự động cuộn" aria-label="Tự động cuộn">
+    <svg viewBox="0 0 24 24"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+  <button class="fab fab--music" id="btn-music" title="Nhạc nền" aria-label="Nhạc nền" hidden>
+    <img src="assets/decor/icon-music.png" alt="" />
+  </button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <main class="card">
+
+    <!-- 1. Happy Wedding: tên gọi + ảnh cưới + con dấu Hỷ -->
+    <section class="hero">
+      <!-- 2 cụm chữ: lời chào so le trái/phải · câu báo tin + tên + ngày cưới -->
+      <div class="hero__welcome">
+        <p data-anim="left">WELCOME to</p>
+        <p data-anim="right">OUR WEDDING</p>
+      </div>
+      <div class="hero__couple" data-anim="up">
+        <p class="hero__note">Chúng mình kết hôn rồi!</p>
+        <h1 class="hero__names"><span data-bind="groomFull"></span> <span class="hero__bride"><i>&amp;</i> <span data-bind="brideFull"></span></span></h1>
+        <p class="hero__date" data-bind="ceremonyDots"></p>
+      </div>
+      <div class="hero__stage">
+        <img class="hero__photo" data-src="hero" alt="Ảnh cưới" data-anim="fade" />
+        <img class="seal seal--hero" src="assets/decor/stamp-hy.png" alt="" data-anim="right" />
+      </div>
+    </section>
+
+    <!-- 2. Giấy mời: gia đình, cô dâu chú rể, đếm ngược, lịch, địa điểm, xác nhận -->
+    <section class="paper invitation">
+      <h2 class="title" data-anim="up">Wedding Invitation</h2>
+
+      <div class="families" id="families"><!-- render từ config.families --></div>
+
+      <div class="portraits">
+        <figure class="portrait" data-anim="left">
+          <img class="portrait__photo zoomable" data-src="groom" alt="Chú rể" />
+          <figcaption data-bind="groomFull"></figcaption>
+        </figure>
+        <span class="portraits__amp" data-anim="up">&amp;</span>
+        <figure class="portrait" data-anim="right">
+          <img class="portrait__photo zoomable" data-src="bride" alt="Cô dâu" />
+          <figcaption data-bind="brideFull"></figcaption>
+        </figure>
+      </div>
+
+      <div class="countdown" id="countdown" data-anim="fade">
+        <div class="countdown__box"><b data-unit="days">00</b><small>ngày</small></div>
+        <div class="countdown__box"><b data-unit="hours">00</b><small>giờ</small></div>
+        <div class="countdown__box"><b data-unit="minutes">00</b><small>phút</small></div>
+        <div class="countdown__box"><b data-unit="seconds">00</b><small>giây</small></div>
+      </div>
+
+      <div class="notch" data-anim="up"></div>
+
+      <h2 class="title" data-anim="up">Trân Trọng Kính Mời</h2>
+      <p class="guest" id="guest-name" data-anim="up"></p>
+
+      <div class="trio" id="trio"><!-- render từ config.photos.invite --></div>
+
+      <p class="invite-line" data-anim="up">Tham dự tiệc mừng lễ thành hôn</p>
+      <p class="invite-date" data-anim="up" data-bind="ceremonySlashes"></p>
+      <p class="party__lunar" data-anim="up" data-bind="ceremonyLunar"></p>
+
+      <div id="parties"><!-- mỗi tiệc một phần riêng: giờ + địa chỉ + bản đồ, render từ config.parties --></div>
+
+      <div class="notch" data-anim="up"></div>
+
+      <div class="calendar" id="calendar" data-anim="up">
+        <div class="calendar__head" data-bind="ceremonyMonthYear"></div>
+        <div class="calendar__body">
+          <span class="calendar__year" data-bind="ceremonyYear" aria-hidden="true"></span>
+          <div class="calendar__grid" id="calendar-grid"><!-- render theo ceremony & parties --></div>
+        </div>
+      </div>
+
+      <div class="notch" data-anim="up"></div>
+
+      <h2 class="title title--script" data-anim="up">Xác nhận tham dự</h2>
+      <img class="seal seal--small" src="assets/decor/stamp-double-happiness.png" alt="" data-anim="up" />
+      <form class="rsvp" id="rsvp-form" data-anim="up">
+        <h3>Xác nhận tham dự</h3>
+        <label>Họ và tên
+          <input name="name" placeholder="Nhập tên của bạn" maxlength="40" required />
+        </label>
+        <fieldset>
+          <legend>Bạn sẽ tham dự chứ?</legend>
+          <label class="radio"><input type="radio" name="attend" value="yes" checked /> Có, tôi sẽ tham dự</label>
+          <label class="radio"><input type="radio" name="attend" value="no" /> Tôi bận, rất tiếc không thể tham dự</label>
+        </fieldset>
+        <label>Số lượng người tham dự
+          <select name="count">
+            <option value="">Chọn số người tham dự</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+          </select>
+        </label>
+        <button type="submit" class="btn">Gửi xác nhận</button>
+        <p class="rsvp__done" id="rsvp-done" hidden></p>
+      </form>
+    </section>
+
+    <!-- 3. Khoảng nghỉ: hình minh hoạ váy cưới + câu trích dẫn -->
+    <section class="interlude">
+      <div class="interlude__art">
+        <img class="deco deco--cert" src="assets/decor/marriage-cert.png" alt="" data-anim="left" />
+        <img class="deco deco--ring" src="assets/decor/ring-box.png" alt="" data-anim="right" />
+        <img class="deco deco--dress" src="assets/decor/dress.png" alt="" data-anim="up" />
+        <img class="deco deco--veil" src="assets/decor/veil.png" alt="" data-anim="up" />
+        <img class="deco deco--bouquet" src="assets/decor/bouquet.png" alt="" data-anim="right" />
+        <img class="deco deco--shoes" src="assets/decor/shoes.png" alt="" data-anim="left" />
+      </div>
+      <p class="interlude__quote" data-anim="up" data-bind="quoteInterlude"></p>
+    </section>
+
+    <!-- 4. Tên cô dâu chú rể + ảnh dọc -->
+    <section class="paper story">
+      <div class="story__names" data-anim="left">
+        <span data-bind="groomShort"></span>
+        <span class="story__amp">&amp;</span>
+        <span data-bind="brideShort"></span>
+      </div>
+      <img class="story__photo zoomable" data-src="story" alt="Ảnh cưới" data-anim="right" />
+    </section>
+
+    <!-- 5. Album: câu trích dẫn + ảnh -->
+    <section class="paper album">
+      <p class="album__quote" data-anim="up" data-bind="quoteStory"></p>
+      <div class="album__pair" id="album-pair"></div>
+      <h2 class="album__chapter" data-anim="right" data-bind="chapterTitle"></h2>
+      <p class="album__chapter-quote" data-anim="up" data-bind="quoteChapter"></p>
+      <div class="album__pair album__pair--lead" id="album-chapter"></div>
+    </section>
+
+    <!-- 6. Mừng cưới: mã QR chú rể / cô dâu -->
+    <section class="paper gift-section" id="gift">
+      <h2 class="title" data-anim="up">Mừng Cưới</h2>
+      <p class="gift-section__note" data-anim="up">Cảm ơn tình cảm của bạn dành cho chúng mình</p>
+      <div class="gifts" id="gifts"><!-- render từ config.gifts --></div>
+    </section>
+
+    <!-- 7. Cảm ơn -->
+    <section class="thanks">
+      <img class="thanks__photo" data-src="footer" alt="Ảnh cưới" />
+      <div class="thanks__band" data-anim="up"><p>Thank You !</p></div>
+    </section>
+  </main>
+
+  <!-- Lời chúc + bắn tim: luôn nằm ở chân màn hình -->
+  <div class="dock">
+    <div class="wishes" id="wishes" aria-label="Lời chúc"></div>
+    <p class="dock__status" id="wish-status" role="status"></p>
+    <div class="dock__bar">
+      <form class="wish-form" id="wish-form">
+        <input name="name" placeholder="Tên bạn" aria-label="Tên bạn" maxlength="30" autocomplete="name" required />
+        <input name="text" placeholder="Gửi lời chúc..." aria-label="Lời chúc" maxlength="200" autocomplete="off" required />
+        <button type="submit" aria-label="Gửi lời chúc">➤</button>
+      </form>
+      <button class="heart-btn" id="btn-heart" aria-label="Bắn tim"><img src="assets/decor/icon-hearts.png" alt="" /><span id="heart-count">0</span></button>
+    </div>
+  </div>
+
+  <!-- Cánh hoa, lá, trái tim bay (dựng trong js/petals.js) -->
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <!-- Xem ảnh phóng to -->
+  <div class="lightbox" id="lightbox" hidden><img alt="" /></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/sheet.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/petals.js"></script>
+</body>
+</html>

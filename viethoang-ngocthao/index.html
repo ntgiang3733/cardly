@@ -6,6 +6,9 @@
   <title>Thiệp cưới Việt Hoàng &amp; Ngọc Thảo | 17.01.2027</title>
   <meta name="description" content="Trân trọng kính mời Quý khách tới dự tiệc cưới của Việt Hoàng &amp; Ngọc Thảo: 16:00 Chủ Nhật, ngày 17.01.2027 tại tư gia nhà trai, phường Tự Lạn, Bắc Ninh.">
   <meta name="theme-color" content="#fafafa">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
   <!-- Link preview. Raise ?v= when the picture changes, or chat apps keep showing the old one.
        No og:url or canonical link: chat apps would drop ?to=... (the guest's name). -->
@@ -23,7 +26,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro&family=Montserrat:wght@400;500;600;700&family=Tinos&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Tinos&display=swap">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -57,7 +60,7 @@ mừng lễ thành hôn
 cùng gia đình chúng tôi.</p>
       <div class="intro__footer" data-reveal>
         <hr class="intro__divider">
-        <img class="couple" src="assets/images/couple-names.svg" alt="Ngô Việt Hoàng &amp; Kim Ngọc Thảo">
+        <img class="couple" src="assets/images/couple-names.svg?v=2" alt="Ngô Việt Hoàng &amp; Kim Ngọc Thảo">
       </div>
     </section>
 
@@ -69,7 +72,7 @@ cùng gia đình chúng tôi.</p>
       </div>
     </section>
 
-    <!-- Calendar and countdown: js/calendar.js, js/countdown.js -->
+    <!-- Calendar: js/calendar.js -->
     <section class="section" id="calendar">
       <div class="calendar" data-reveal>
         <header class="calendar__title">
@@ -77,14 +80,6 @@ cùng gia đình chúng tôi.</p>
           <p class="calendar__time">(Tức ngày 10 tháng 12 năm Bính Ngọ)</p>
         </header>
         <div class="calendar__grid" data-calendar></div>
-      </div>
-      <div class="countdown" data-reveal>
-        <div class="countdown__clock">
-          <p class="countdown__unit"><small>NGÀY</small><span data-countdown="days">0</span></p>
-          <p class="countdown__unit"><small>GIỜ</small><span data-countdown="hours">00</span></p>
-          <p class="countdown__unit"><small>PHÚT</small><span data-countdown="minutes">00</span></p>
-          <p class="countdown__unit"><small>GIÂY</small><span data-countdown="seconds">00</span></p>
-        </div>
       </div>
     </section>
 
@@ -126,6 +121,19 @@ cùng gia đình chúng tôi.</p>
           <button class="gallery__arrow gallery__arrow--next" type="button" data-gallery-step="1" aria-label="Ảnh tiếp theo"></button>
         </div>
         <div class="gallery__thumbnails" data-gallery-thumbnails></div>
+      </div>
+    </section>
+
+    <!-- Countdown: js/countdown.js -->
+    <section class="section" id="countdown">
+      <h2 class="countdown__title" data-reveal>Countdown</h2>
+      <div class="countdown" data-reveal>
+        <div class="countdown__clock">
+          <p class="countdown__unit"><small>NGÀY</small><span data-countdown="days">0</span></p>
+          <p class="countdown__unit"><small>GIỜ</small><span data-countdown="hours">00</span></p>
+          <p class="countdown__unit"><small>PHÚT</small><span data-countdown="minutes">00</span></p>
+          <p class="countdown__unit"><small>GIÂY</small><span data-countdown="seconds">00</span></p>
+        </div>
       </div>
     </section>
 

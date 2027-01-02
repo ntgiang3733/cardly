@@ -1,7 +1,7 @@
 /* invitation: Thư mời, ngày giờ, địa điểm (#SECTION3) */
 
 #SECTION3 {
-  height: 2790px;
+  height: 2759px;
 }
 
 #GROUP5 {
@@ -360,20 +360,21 @@
   line-height: 1.5;
   color: var(--color-blue);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   text-align: center;
+  white-space: nowrap;
 }
 
 #HEADLINE59 {
   width: 356px;
-  top: 1741.66px;
+  top: 1710.66px;
   left: 35px;
 }
 
 #GROUP10 {
   width: 159px;
   height: 29px;
-  top: 1780px;
+  top: 1749px;
   left: 134px;
 }
 
@@ -540,7 +541,7 @@
 
 .venue-photo {
   position: absolute;
-  top: 2270px;
+  top: 2239px;
   left: 0;
   width: 420px;
   height: 520px;
@@ -550,7 +551,7 @@
 /* Timeline: icon, giờ, nội dung; hoa trang trí ở góc phải */
 .schedule {
   position: absolute;
-  top: 1840px;
+  top: 1809px;
   left: 0;
   width: 420px;
   color: var(--color-blue);

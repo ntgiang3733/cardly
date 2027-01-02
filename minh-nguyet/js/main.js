@@ -208,10 +208,12 @@
       : `<video controls playsinline webkit-playsinline preload="metadata"${V.poster ? ` poster="${esc(V.poster)}"` : ""}><source src="${esc(V.src)}" type="video/mp4"></video>`;
   }
 
+  // Dải phim dùng ảnh nhỏ trong photos/thumb/ (cùng tên) cho nhẹ máy; bấm vào mới mở ảnh to
+  const thumb = (src) => src.replace(/([^/]+)$/, "thumb/$1");
   const reel = (list) => {
     const items = [];
     list.forEach((src, i) => {
-      items.push(`<div class="tile">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="tile__label">Picture</span>`}</div>`);
+      items.push(`<div class="tile">${src ? `<img src="${esc(thumb(src))}" data-full="${esc(src)}" alt="" decoding="async">` : `<span class="tile__label">Picture</span>`}</div>`);
     });
     const html = items.join("");
     return `<div class="strip__track" style="--dur:${items.length * 6}s">${html}${html}</div>`;
@@ -232,11 +234,20 @@
     <div class="strip strip--top">${reel(C.filmTop)}</div>
     <div class="strip strip--bottom">${reel(C.filmBottom)}</div>
 `;
-  // Ô phim rộng theo tỉ lệ thật của ảnh để ảnh dọc/ngang đều hiện trọn, không bị cắt
-  document.querySelectorAll(".tile img").forEach((img) => {
-    const fit = () => img.naturalWidth && img.parentElement.style.setProperty("--ar", `${img.naturalWidth} / ${img.naturalHeight}`);
-    if (img.complete) fit();
-    img.addEventListener("load", fit);
+  // Ô phim rộng theo tỉ lệ thật của ảnh (không bị cắt). Dải chỉ bắt đầu chạy khi ảnh đã tải xong
+  // (chờ tối đa 6 giây) để kích thước không đổi giữa lúc đang chạy.
+  $$(".strip__track").forEach((track) => {
+    const waits = $$(".tile img", track).map((img) => new Promise((ok) => {
+      const check = () => {
+        if (img.naturalWidth) { img.parentElement.style.setProperty("--ar", img.naturalWidth / img.naturalHeight); ok(); }
+        else if (img.getAttribute("src") !== img.dataset.full) img.src = img.dataset.full; // chưa có thumb → dùng ảnh gốc
+        else ok();
+      };
+      img.addEventListener("load", check);
+      img.addEventListener("error", check);
+      if (img.complete) check();
+    }));
+    Promise.race([Promise.all(waits), new Promise((ok) => setTimeout(ok, 6000))]).then(() => track.classList.add("run"));
   });
 
   /* ================= 6. Xác nhận tham dự + lưu bút ================= */
@@ -549,7 +560,7 @@
   const lb = $("#lightbox");
   function openLightbox(src) { $("img", lb).src = src; lb.hidden = false; }
   lb.addEventListener("click", () => (lb.hidden = true));
-  $$(".tile img").forEach((img) => img.addEventListener("click", () => openLightbox(img.src)));
+  $$(".tile img").forEach((img) => img.addEventListener("click", () => openLightbox(img.dataset.full)));
 
   /* ================= Sticker (emoji) ================= */
   const E = C.emoji || { tray: [], deco: [] };
@@ -563,7 +574,7 @@
     const sec = document.getElementById(id);
     if (!sec) return;
     sec.insertAdjacentHTML("afterend", `<div class="deco-row" aria-hidden="true">${list.map((d, i) =>
-      `<img class="deco" src="${eSrc(d.img)}" alt="" loading="lazy" draggable="false" style="${d.left ? `left:${esc(d.left)}` : `right:${esc(d.right || "3%")}`};--r:${+d.rot || 0}deg;--s:${+d.size || 1};${d.y ? `--y:${esc(d.y)};` : ""}animation-delay:${-i * 1.3}s">`).join("")}</div>`);
+      `<span class="deco${d.rot < 0 ? " deco--l" : ""}" style="${d.left ? `left:${esc(d.left)}` : `right:${esc(d.right || "3%")}`};--r:${+d.rot || 0}deg;--s:${+d.size || 1};${d.y ? `--y:${esc(d.y)};` : ""}"><img src="${eSrc(d.img)}" alt="" draggable="false" style="animation-delay:${-i * 1.3}s"></span>`).join("")}</div>`);
   });
   $$(".deco").forEach((el) => el.addEventListener("click", () => {
     el.classList.remove("boing"); void el.offsetWidth; el.classList.add("boing");

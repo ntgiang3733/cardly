@@ -806,12 +806,15 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 .strip::after { bottom: 8px; }
 .strip--top { background: var(--wine); --dash: #ffc727; --tile: #ffc727; --label: #ff9a3c; }
 .strip--bottom { background: var(--amber); --dash: var(--wine); --tile: var(--wine); --label: var(--wine); }
-.strip__track { display: flex; gap: 14px; width: max-content; animation: marquee var(--dur, 40s) linear infinite; }
+.strip__track { display: flex; width: max-content; }
+.strip__track.run { animation: marquee var(--dur, 40s) linear infinite; }
 .strip--bottom .strip__track { animation-direction: reverse; }
-.strip:hover .strip__track { animation-play-state: paused; }
+/* chỉ dừng khi rê chuột: trên điện thoại :hover bị "dính" sau khi chạm */
+@media (hover: hover) { .strip:hover .strip__track { animation-play-state: paused; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 /* Các ô cao bằng nhau, rộng theo đúng tỉ lệ ảnh (--ar do main.js gán khi ảnh tải xong) → ảnh dọc không bị cắt */
-.tile { flex: none; box-sizing: content-box; height: clamp(112px, 16.8vw, 192px); aspect-ratio: var(--ar, 3 / 2); border: 4px solid var(--tile); display: grid; place-items: center; overflow: hidden; background: rgba(0, 0, 0, .08); }
+.strip { --h: clamp(112px, 16.8vw, 192px); }
+.tile { flex: none; box-sizing: content-box; margin-right: 14px; height: var(--h); width: calc(var(--h) * var(--ar, 1.5)); border: 4px solid var(--tile); display: grid; place-items: center; overflow: hidden; background: rgba(0, 0, 0, .08); }
 .tile img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
 .tile__label { font: 700 1.7rem var(--f-script); color: var(--label); }
 .tile--quote { width: clamp(200px, 30vw, 330px); padding: 16px 20px; background: #fffaf0; border-style: double; border-width: 6px; }
@@ -949,7 +952,7 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
    STICKER (EMOJI): trang trí + kho sticker
    ========================================================= */
 #book { position: relative; }
-.sticker-img, .deco, .stuck img, .invite__peek, .tray__item img, .fab--tray img {
+.sticker-img, .deco img, .stuck img, .invite__peek, .tray__item img, .fab--tray img {
   filter: drop-shadow(0 3px 4px rgba(60, 40, 40, .22));
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
@@ -965,12 +968,18 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   position: absolute; top: 0;
   width: calc(clamp(64px, 15vw, 128px) * var(--s, 1));
   transform: translateY(var(--y, -50%)) rotate(var(--r));
-  animation: decoBob 4.5s ease-in-out infinite;
   cursor: pointer;
 }
-@keyframes decoBob { 0%, 100% { transform: translateY(var(--y, -50%)) rotate(var(--r)); } 50% { transform: translateY(calc(var(--y, -50%) - 6px)) rotate(calc(var(--r) * -.4)); } }
-.deco.boing { animation: boing .6s cubic-bezier(.3, 1.6, .5, 1), decoBob 4.5s ease-in-out .6s infinite; }
-@keyframes boing { 0% { transform: translateY(var(--y, -50%)) rotate(var(--r)) scale(1); } 35% { transform: translateY(calc(var(--y, -50%) - 25%)) rotate(calc(var(--r) * -1)) scale(1.18, .9); } 100% { transform: translateY(var(--y, -50%)) rotate(var(--r)) scale(1); } }
+/* Khung .deco đứng yên giữ vị trí, chỉ ảnh bên trong lắc, keyframes dùng số cố định
+   (tránh calc()/%/biến CSS trong keyframes lặp vô hạn, dễ giật trên Safari/iPhone). */
+.deco img { width: 100%; animation: decoBob 4.5s ease-in-out infinite; }
+.deco--l img { animation-name: decoBobL; }
+@keyframes decoBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(-10deg); } }
+@keyframes decoBobL { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(10deg); } }
+.deco.boing { animation: boing .6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes boing { 35% { transform: translateY(var(--y, -50%)) translateY(-22px) rotate(calc(var(--r) * -1)) scale(1.18, .9); } }
+/* điện thoại: bỏ bóng đổ ở sticker đang lắc cho đỡ nặng máy */
+@media (pointer: coarse) { .deco img, .invite__peek { filter: none; } }
 
 /* nút mở kho: nằm trên nút 💌 */
 .fab--tray { background: #fff4c7; padding: 4px; display: grid; place-items: center; animation-delay: -1.5s; }

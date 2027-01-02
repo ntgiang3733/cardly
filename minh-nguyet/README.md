@@ -43,6 +43,7 @@ Mọi ô ảnh đang là khung giữ chỗ (viền nét đứt). Bỏ ảnh vào
 
 - Ô **cutout** (`scrapbook.*Photo`, `video.sidePhoto`…): dùng **PNG đã tách nền** (remove.bg…), trang tự thêm viền trắng kiểu sticker.
 - `journey.polaroids`, `journey.moonPhoto`, `filmTop`, `filmBottom`: ảnh thường (jpg), nên nén còn ~200–400 KB/ảnh.
+- Dải phim: thêm bản nhỏ cùng tên (cao ~420px) vào `assets/photos/thumb/` cho nhẹ máy; không có thì trang tự dùng ảnh gốc.
 - `video.src`: link YouTube hoặc file mp4.
 
 ## Sticker (emoji)

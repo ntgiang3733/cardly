@@ -232,6 +232,12 @@
     <div class="strip strip--top">${reel(C.filmTop)}</div>
     <div class="strip strip--bottom">${reel(C.filmBottom)}</div>
 `;
+  // Ô phim rộng theo tỉ lệ thật của ảnh để ảnh dọc/ngang đều hiện trọn, không bị cắt
+  document.querySelectorAll(".tile img").forEach((img) => {
+    const fit = () => img.naturalWidth && img.parentElement.style.setProperty("--ar", `${img.naturalWidth} / ${img.naturalHeight}`);
+    if (img.complete) fit();
+    img.addEventListener("load", fit);
+  });
 
   /* ================= 6. Xác nhận tham dự + lưu bút ================= */
   const R = C.rsvp || {};

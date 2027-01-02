@@ -102,22 +102,30 @@ window.YB_CONFIG = {
   /* Ảnh cho 2 dải phim (chỉ hiện ảnh). Để "" thì hiện ô "Picture". */
   filmTop: [
     "assets/photos/film-01.webp",
+    "assets/photos/film-16.webp",
     "assets/photos/film-12.webp",
     "assets/photos/film-02.webp",
+    "assets/photos/film-17.webp",
     "assets/photos/film-03.webp",
     "assets/photos/film-13.webp",
+    "assets/photos/film-18.webp",
     "assets/photos/film-04.webp",
     "assets/photos/film-05.webp",
+    "assets/photos/film-19.webp",
     "assets/photos/film-06.webp",
   ],
   filmBottom: [
     "assets/photos/film-07.webp",
+    "assets/photos/film-20.webp",
     "assets/photos/film-14.webp",
     "assets/photos/film-08.webp",
+    "assets/photos/film-21.webp",
     "assets/photos/film-09.webp",
     "assets/photos/film-15.webp",
+    "assets/photos/film-22.webp",
     "assets/photos/film-10.webp",
     "assets/photos/film-11.webp",
+    "assets/photos/film-23.webp",
   ],
   /* ---------- Xác nhận tham dự & lưu bút → Google Sheet ----------
    * endpoint: link Web app (…/exec) của Google Apps Script — cách tạo xem google-sheet/README.md.

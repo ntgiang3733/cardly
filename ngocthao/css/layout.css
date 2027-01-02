@@ -1,0 +1,181 @@
+/* Reset và khung chung cho các khối .ladi-* (vị trí từng khối nằm trong css/sections/) */
+
+a, abbr, acronym, address, applet, article, aside, audio, b, big, blockquote, body, button, canvas,
+caption, center, cite, code, dd, del, details, dfn, div, dl, dt, em, embed, fieldset,
+figcaption, figure, footer, form, h1, h2, h3, h4, h5, h6, header, hgroup, html, i,
+iframe, img, input, ins, kbd, label, legend, li, mark, menu, nav, object, ol, output,
+p, pre, q, ruby, s, samp, section, select, small, span, strike, strong, sub, summary,
+sup, table, tbody, td, textarea, tfoot, th, thead, time, tr, tt, u, ul, var,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-sizing: border-box;
+  font: inherit;
+  vertical-align: baseline;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-size: 12px;
+  line-height: 1;
+  background-color: #fff;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ladi-wraper {
+  min-height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.ladi-section {
+  position: relative;
+  margin: 0 auto;
+}
+
+.ladi-container {
+  position: relative;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.ladi-element {
+  position: absolute;
+}
+
+.ladi-section-background,
+.ladi-form-item-background,
+.ladi-countdown-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ladi-group,
+.ladi-box,
+.ladi-image,
+.ladi-popup,
+.ladi-countdown,
+.ladi-form,
+.ladi-form-item,
+.ladi-form-item-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.ladi-section-background,
+.ladi-box,
+.ladi-image {
+  overflow: hidden;
+}
+
+.ladi-popup-background {
+  width: 100%;
+  height: 100%;
+}
+
+.ladi-transition {
+  transition: all 150ms linear;
+}
+
+.ladi-image-background {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: cover;
+  pointer-events: none;
+}
+
+/* Ảnh cưới đặt trong khung .ladi-box */
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ladi-headline {
+  display: inline-block;
+  width: 100%;
+  word-break: break-word;
+}
+
+.ladi-line {
+  position: relative;
+}
+
+.ladi-line-container {
+  width: 100%;
+  height: 100%;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+}
+
+.ladi-countdown {
+  display: flex;
+}
+
+.ladi-countdown > .ladi-element {
+  position: relative;
+}
+
+.ladi-countdown > .ladi-element:last-child {
+  margin-right: 0 !important;
+}
+
+.ladi-countdown-text {
+  display: table;
+}
+
+.ladi-countdown-text span {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.ladi-form-control {
+  width: 100%;
+  height: 100%;
+  padding: 0 5px;
+  border: none;
+  background-color: transparent;
+  color: inherit;
+}
+
+textarea.ladi-form-control {
+  padding: 5px;
+  resize: none;
+}
+
+.ladi-form-control-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 24px;
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 9px 6px;
+}
+
+.ladi-form-control-select option {
+  color: initial;
+}
+
+[role="button"] {
+  cursor: pointer;
+}

@@ -29,16 +29,6 @@
   word-break: keep-all;
 }
 
-/* Couple's names in metallic gold */
-.gold-script {
-  padding: .1em .2em; /* room for the swashes, which the background would clip */
-  background: linear-gradient(100deg, #80591a, #b98a2f 22%, #dcb653 38%, #a87a25 54%, #cfa544 74%, #80591a) text;
-  color: transparent;
-  font-family: var(--font-script);
-  word-spacing: .15em;
-  -webkit-text-stroke: 0;
-}
-
 /* Button */
 .button {
   display: flex;

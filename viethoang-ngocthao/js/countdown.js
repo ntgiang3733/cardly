@@ -17,12 +17,8 @@
     field('hours').textContent = twoDigits(Math.floor((remaining % DAY) / HOUR));
     field('minutes').textContent = twoDigits(Math.floor((remaining % HOUR) / MINUTE));
     field('seconds').textContent = twoDigits(Math.floor((remaining % MINUTE) / SECOND));
-    field('days-left').textContent = Math.ceil(remaining / DAY);
 
-    if (remaining === 0) {
-      field('message').hidden = true;
-      clearInterval(timer);
-    }
+    if (remaining === 0) clearInterval(timer);
   };
 
   const timer = setInterval(update, SECOND);

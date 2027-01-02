@@ -7,13 +7,14 @@ Static wedding invitation. No build step and no dependencies: open `index.html` 
 | To change | Edit |
 | --- | --- |
 | Headings, invitation text, timeline, addresses | `index.html` |
+| The couple's names in gold | `assets/images/couple-names.svg` (a drawing, not text) |
 | Ceremony time, map places, gallery, Google Sheet URL, music | `js/config.js` |
 | Colours, fonts, card width | variables at the top of `css/base.css` |
 | Buttons, forms, carousel, section titles | `css/components.css` |
 | The look of one section | its block in `css/sections.css` |
 
 When the date changes, update `ceremonyAt` in `js/config.js`, and the written dates in
-`index.html` (search for `2027`, `17` and `giờ`). When a venue changes, also
+`index.html` (search for `2027` and `17`). When a venue changes, also
 update `places` in `js/config.js`, which drives the maps.
 
 Entries marked `TODO` in `js/config.js` are still placeholders.

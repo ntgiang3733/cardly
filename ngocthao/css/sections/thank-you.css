@@ -1,0 +1,48 @@
+/* thank-you: Lời cảm ơn cuối trang (#SECTION8) */
+
+#SECTION8 {
+  height: 420px;
+}
+
+#BOX26 {
+  width: 420px;
+  height: 420px;
+  top: 0px;
+  left: 0px;
+}
+
+/* Lớp phủ tối dần phía dưới để đọc được chữ */
+#BOX26 > .ladi-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.7) 70%);
+}
+
+#GROUP47 {
+  width: 361px;
+  height: 62px;
+  top: 325px;
+  left: 29.5px;
+}
+
+#HEADLINE87 {
+  width: 361px;
+  top: 0px;
+  left: 0px;
+}
+
+#HEADLINE87.ladi-animation > .ladi-headline {
+  animation-name: fadeInUp;
+  animation-delay: 0.2s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+}
+
+#HEADLINE87 > .ladi-headline {
+  font-family: "EB Garamond";
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgb(255, 255, 255);
+  text-align: center;
+}

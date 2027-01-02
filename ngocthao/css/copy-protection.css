@@ -1,0 +1,6 @@
+/* Chặn bôi đen nội dung */
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}

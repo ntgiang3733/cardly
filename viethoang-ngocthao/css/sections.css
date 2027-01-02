@@ -69,15 +69,6 @@
   padding: 9px 12px 9px 0;
 }
 
-.hero__date {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 20px;
-  color: #fff;
-  font: 700 15px/25px 'Noto Serif', serif;
-  letter-spacing: 1px;
-}
-
 /* Invitation */
 /* Every section paints above the pinned hero photo, which reaches one hero height below the hero. */
 .hero ~ section {
@@ -109,11 +100,10 @@
   background: var(--color-border);
 }
 
+/* A drawing, not text: the lettering (Snell Roundhand) is not available as a free web font */
 .couple {
-  display: grid;
-  justify-items: center;
-  font-size: 4rem;
-  line-height: 1.35;
+  width: 29rem;
+  max-width: 100%;
 }
 
 /* Portraits */
@@ -139,18 +129,19 @@
 }
 
 .calendar__title {
-  margin-bottom: 20px;
+  margin: 0 -2rem 20px; /* room for the date on one line */
   text-align: center;
 }
 
 .calendar__date {
   margin-bottom: 8px;
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   line-height: 2.8rem;
-  letter-spacing: .03rem;
+  white-space: nowrap;
 }
 
 .calendar__time {
+  font-style: italic;
   color: var(--color-text);
   line-height: 2.2rem;
 }
@@ -216,12 +207,7 @@
   line-height: 1.5rem;
 }
 
-.countdown b {
-  color: var(--color-text);
-  font-weight: 400;
-}
-
-/* Timeline and dress code */
+/* Timeline */
 .timeline {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -252,24 +238,6 @@
   line-height: 1.8rem;
 }
 
-.dresscode {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.dresscode__colors {
-  display: flex;
-  gap: 12px;
-}
-
-.dresscode__colors li {
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-}
-
 /* Location: one block per venue */
 .venue {
   display: flex;
@@ -280,10 +248,6 @@
   color: var(--color-text);
   line-height: 2.2rem;
   text-align: center;
-}
-
-.venue__side {
-  color: var(--color-text);
 }
 
 .venue__name {
@@ -417,4 +381,15 @@
 .ending img {
   width: 100%;
   aspect-ratio: 2 / 3;
+}
+
+/* Thank-you note near the bottom of the photo, just above where it fades out */
+.ending__thanks {
+  position: absolute;
+  inset: 77% 0 auto;
+  padding: 0 4px;
+  transform: translateY(-50%);
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7), 0 0 14px rgba(0, 0, 0, .6);
 }
